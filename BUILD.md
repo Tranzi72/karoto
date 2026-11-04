@@ -29,3 +29,15 @@ Output: `build/app/outputs/flutter-apk/app-release.apk`
 The release build is currently signed with the debug keystore (template falls back to it when
 `android/key.properties` is absent). That is fine for sideloading/testing, **not** for Play Store.
 Create a real keystore before any store upload.
+
+## APK variants
+
+```bash
+./scripts/build-apk.sh --split-per-abi
+```
+
+- `app-arm64-v8a-release.apk` (~78 MB) — most modern phones, use this one
+- `app-armeabi-v7a-release.apk` (~74 MB) — older 32-bit devices
+- `app-x86_64-release.apk` (~81 MB) — emulators
+
+The universal APK is ~126 MB because it bundles all three ABIs.
