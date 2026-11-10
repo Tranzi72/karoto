@@ -41,3 +41,14 @@ Create a real keystore before any store upload.
 - `app-x86_64-release.apk` (~81 MB) — emulators
 
 The universal APK is ~126 MB because it bundles all three ABIs.
+
+## Подпись
+
+Релизные сборки подписываются ключом `android/keystore/karoto-release.jks`
+(alias `karoto`, RSA 4096, срок 10000 дней). Пароли — в `android/key.properties`.
+Оба файла в `.gitignore` и **не** попадают в репозиторий: сделайте резервную копию
+отдельно. Потеря ключа означает, что обновить приложение в RuStore будет невозможно.
+
+Включены все три схемы подписи (v1 JAR, v2, v3). Без v1 часть установщиков
+и файловых менеджеров отказывается ставить APK с ошибкой
+«Не удалось обработать пакет».
