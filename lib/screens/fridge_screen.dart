@@ -213,9 +213,11 @@ class _FridgeScreenState extends State<FridgeScreen> {
         Positioned(
           right: 16,
           bottom: 16,
-          child: FloatingActionButton(
-            onPressed: _add,
-            child: const Icon(Icons.add),
+          child: SafeArea(
+            child: FloatingActionButton(
+              onPressed: _add,
+              child: const Icon(Icons.add),
+            ),
           ),
         ),
       ],

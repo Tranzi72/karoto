@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
@@ -14,13 +13,32 @@ class AppDatabase {
   static final AppDatabase instance = AppDatabase._();
 
   Database? _db;
+  Future<Database>? _opening;
 
-  Future<Database> get db async => _db ??= await _open();
+  /// Мемоизируем именно Future, а не результат: иначе два одновременных
+  /// обращения на старте открывают базу дважды, оба видят «файла нет»
+  /// и оба пытаются засеять данные — второй падает на UNIQUE-ограничении,
+  /// и экран навсегда остаётся в состоянии загрузки.
+  Future<Database> get db {
+    final existing = _db;
+    if (existing != null) return Future.value(existing);
+    return _opening ??= _open().then(
+      (value) {
+        _db = value;
+        return value;
+      },
+      onError: (Object error, StackTrace stack) {
+        // Сбрасываем кэш неудачного открытия, иначе все последующие
+        // обращения получат ту же ошибку и экран навсегда останется пустым.
+        _opening = null;
+        throw error;
+      },
+    );
+  }
 
   Future<Database> _open() async {
     final dir = await getApplicationDocumentsDirectory();
     final path = p.join(dir.path, 'karoto.db');
-    final exists = await File(path).exists();
     final database = await openDatabase(
       path,
       version: 1,
@@ -28,7 +46,13 @@ class AppDatabase {
         await _createSchema(db);
       },
     );
-    if (!exists) {
+    // Засеваем только если база действительно пустая, а не по факту
+    // отсутствия файла: так повторный запуск после сбоя досеет данные.
+    final count = Sqflite.firstIntValue(
+          await database.rawQuery('SELECT COUNT(*) FROM ingredient'),
+        ) ??
+        0;
+    if (count == 0) {
       await _seed(database);
     }
     return database;

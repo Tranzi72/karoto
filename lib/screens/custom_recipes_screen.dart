@@ -15,7 +15,6 @@ class CustomRecipesScreen extends StatefulWidget {
 class _CustomRecipesScreenState extends State<CustomRecipesScreen> {
   final _db = AppDatabase.instance;
   List<Recipe> _recipes = [];
-  bool _loading = true;
 
   @override
   void initState() {
@@ -28,7 +27,6 @@ class _CustomRecipesScreenState extends State<CustomRecipesScreen> {
     if (!mounted) return;
     setState(() {
       _recipes = recipes;
-      _loading = false;
     });
   }
 
@@ -41,9 +39,8 @@ class _CustomRecipesScreenState extends State<CustomRecipesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) {
-      return const Center(child: CircularProgressIndicator());
-    }
+    // Не блокируем экран спиннером: заглушка и «+» должны быть видны
+    // сразу при запуске, ещё до того как база отдаст список.
     if (_recipes.isEmpty) {
       return Stack(
         children: [
@@ -56,9 +53,11 @@ class _CustomRecipesScreenState extends State<CustomRecipesScreen> {
           Positioned(
             right: 16,
             bottom: 16,
-            child: FloatingActionButton(
-              onPressed: () => _openForm(),
-              child: const Icon(Icons.add),
+            child: SafeArea(
+              child: FloatingActionButton(
+                onPressed: () => _openForm(),
+                child: const Icon(Icons.add),
+              ),
             ),
           ),
         ],
@@ -114,9 +113,11 @@ class _CustomRecipesScreenState extends State<CustomRecipesScreen> {
         Positioned(
           right: 16,
           bottom: 16,
-          child: FloatingActionButton(
-            onPressed: () => _openForm(),
-            child: const Icon(Icons.add),
+          child: SafeArea(
+            child: FloatingActionButton(
+              onPressed: () => _openForm(),
+              child: const Icon(Icons.add),
+            ),
           ),
         ),
       ],

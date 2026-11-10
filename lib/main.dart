@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'db/database.dart';
 import 'notifications.dart';
@@ -64,7 +65,12 @@ class _KarotoAppState extends State<KarotoApp> {
       debugShowCheckedModeBanner: false,
       theme: KarotoTheme.build(accent: _accent, background: _background),
       locale: const Locale('ru'),
-      supportedLocales: const [Locale('ru')],
+      supportedLocales: const [Locale('ru'), Locale('en')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       home: HomeShell(
         accent: _accent,
         background: _background,
@@ -124,7 +130,10 @@ class _HomeShellState extends State<HomeShell> {
 
     return Scaffold(
       key: _scaffoldKey,
-      appBar: AppBar(title: Text(_titles[_index])),
+      appBar: AppBar(
+        title: Text(_titles[_index]),
+        automaticallyImplyLeading: false,
+      ),
       drawer: _buildDrawer(),
       body: Stack(
         children: [
