@@ -1,0 +1,103 @@
+/// Все строки интерфейса. Русский — основной язык приложения.
+/// Вынесено отдельно, чтобы позже можно было добавить перевод.
+class S {
+  static const appName = 'Karoto';
+
+  // Навигация
+  static const menu = 'Меню';
+  static const customRecipes = 'Пользовательские рецепты';
+  static const fridge = 'Виртуальный холодильник';
+  static const inventory = 'Кухонный инвентарь';
+  static const recipeDb = 'База данных рецептов';
+  static const search = 'Поиск';
+  static const settings = 'Настройки';
+
+  // Общее
+  static const add = 'Добавить';
+  static const delete = 'Удалить';
+  static const save = 'Сохранить';
+  static const cancel = 'Отмена';
+  static const close = 'Закрыть';
+  static const back = 'Назад';
+  static const ok = 'Готово';
+  static const name = 'Название';
+  static const amount = 'Количество';
+  static const unit = 'Ед. изм.';
+  static const ingredient = 'Ингредиент';
+  static const ingredients = 'Ингредиенты';
+  static const tools = 'Инвентарь';
+  static const dishTypes = 'Тип блюда';
+  static const steps = 'Шаги приготовления';
+  static const cookTime = 'Время приготовления';
+  static const expiry = 'Срок годности';
+  static const empty = 'Пусто';
+  static const required = 'Обязательное поле';
+
+  // Холодильник
+  static const fridgeEmpty =
+      'Холодильник пуст. Добавьте продукты, чтобы приложение могло подбирать рецепты.';
+  static const addProduct = 'Добавить продукт';
+  static const expiresOn = 'Годен до';
+  static const addedOn = 'Добавлено';
+  static const noExpiry = 'Без срока';
+  static const duplicateAllowed =
+      'Один и тот же продукт можно добавить несколько раз с разными сроками годности.';
+  static const expiringSoon = 'Скоро истекает срок';
+
+  // Инвентарь
+  static const inventoryEmpty =
+      'Отметьте кухонный инвентарь, который у вас есть. Рецепты, требующие отсутствующих инструментов, не будут показываться в поиске.';
+
+  // Пользовательские рецепты
+  static const recipesEmpty =
+      'Пока нет рецептов. Нажмите «+», чтобы создать первый.';
+  static const newRecipe = 'Новый рецепт';
+  static const editRecipe = 'Редактировать рецепт';
+  static const recipeName = 'Название рецепта';
+  static const addIngredientRow = 'Добавить ингредиент';
+  static const pickTools = 'Выбрать инвентарь';
+  static const pickTypes = 'Выбрать тип блюда';
+  static const noSteps = 'Шаги не указаны';
+  static const timeOptional = 'Необязательно, формат дд.чч.мм';
+  static const days = 'д';
+  static const hours = 'ч';
+  static const minutes = 'м';
+
+  // База рецептов
+  static const dbEmpty = 'База рецептов пуста.';
+  static const temporaryRecipe = 'временный';
+
+  // Поиск
+  static const minMatch = 'Минимальное совпадение';
+  static const startSearch = 'Начать поиск';
+  static const noResults = 'Подходящих рецептов не найдено.';
+  static const results = 'Результаты';
+  static const match = 'совпадение';
+  static const usesExpiring = 'Использует продукт, который скоро истекает';
+  static const missing = 'Не хватает';
+  static const notEnough = 'мало';
+  static const searchHint =
+      'Поиск учитывает продукты в холодильнике и имеющийся инвентарь.';
+
+  // Настройки
+  static const customIngredients = 'Свои ингредиенты';
+  static const customTools = 'Свой инвентарь';
+  static const customTypes = 'Свои типы блюд';
+  static const accentColor = 'Цвет акцента';
+  static const background = 'Фон';
+  static const backgroundWhite = 'Белый';
+  static const backgroundDark = 'Тёмный';
+  static const backgroundSepia = 'Тёплый';
+  static const affordability = 'Доступность';
+  static const affordabilityHint =
+      '1 — как килограмм моркови, 10 — как килограмм говядины';
+  static const newIngredient = 'Новый ингредиент';
+  static const newTool = 'Новый инвентарь';
+  static const newType = 'Новый тип блюда';
+  static const notifications = 'Уведомления о сроках годности';
+  static const notificationsHint =
+      'Напоминание приходит, когда до конца срока остаётся 10% времени хранения или один день — что больше.';
+  static const about = 'О приложении';
+  static const aboutText =
+      'Karoto — офлайн-помощник для кухни. Все данные хранятся только на устройстве.';
+}

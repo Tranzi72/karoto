@@ -1,0 +1,106 @@
+[
+ {
+  "id": "nozh",
+  "name": "Нож"
+ },
+ {
+  "id": "doska",
+  "name": "Разделочная доска"
+ },
+ {
+  "id": "skovoroda",
+  "name": "Сковорода"
+ },
+ {
+  "id": "kastryulya",
+  "name": "Кастрюля"
+ },
+ {
+  "id": "duhovka",
+  "name": "Духовка"
+ },
+ {
+  "id": "blender",
+  "name": "Блендер"
+ },
+ {
+  "id": "venchik",
+  "name": "Венчик"
+ },
+ {
+  "id": "terka",
+  "name": "Тёрка"
+ },
+ {
+  "id": "durshlag",
+  "name": "Дуршлаг"
+ },
+ {
+  "id": "protven",
+  "name": "Противень"
+ },
+ {
+  "id": "forma",
+  "name": "Форма для запекания"
+ },
+ {
+  "id": "mikrovolnovka",
+  "name": "Микроволновка"
+ },
+ {
+  "id": "toster",
+  "name": "Тостер"
+ },
+ {
+  "id": "multivarka",
+  "name": "Мультиварка"
+ },
+ {
+  "id": "sito",
+  "name": "Сито"
+ },
+ {
+  "id": "skalka",
+  "name": "Скалка"
+ },
+ {
+  "id": "vesy",
+  "name": "Кухонные весы"
+ },
+ {
+  "id": "polovnik",
+  "name": "Половник"
+ },
+ {
+  "id": "lopatka",
+  "name": "Лопатка"
+ },
+ {
+  "id": "schipcy",
+  "name": "Щипцы"
+ },
+ {
+  "id": "nozhnicy",
+  "name": "Ножницы"
+ },
+ {
+  "id": "stupka",
+  "name": "Ступка"
+ },
+ {
+  "id": "sokovyzhimalka",
+  "name": "Соковыжималка"
+ },
+ {
+  "id": "parovar",
+  "name": "Пароварка"
+ },
+ {
+  "id": "friturnica",
+  "name": "Фритюрница"
+ },
+ {
+  "id": "tolkushka",
+  "name": "Толкушка"
+ }
+]

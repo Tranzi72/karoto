@@ -17,7 +17,7 @@
     </queries>
 
     <application
-        android:label="Sprout"
+        android:label="Karoto"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false">

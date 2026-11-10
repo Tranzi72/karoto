@@ -1,0 +1,394 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../models.dart';
+
+/// Локальная база данных. Всё хранится на устройстве, сети нет.
+class AppDatabase {
+  AppDatabase._();
+  static final AppDatabase instance = AppDatabase._();
+
+  Database? _db;
+
+  Future<Database> get db async => _db ??= await _open();
+
+  Future<Database> _open() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final path = p.join(dir.path, 'karoto.db');
+    final exists = await File(path).exists();
+    final database = await openDatabase(
+      path,
+      version: 1,
+      onCreate: (db, version) async {
+        await _createSchema(db);
+      },
+    );
+    if (!exists) {
+      await _seed(database);
+    }
+    return database;
+  }
+
+  Future<void> _createSchema(Database db) async {
+    await db.execute('''
+      CREATE TABLE ingredient(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL UNIQUE,
+        unit TEXT NOT NULL,
+        affordability INTEGER NOT NULL DEFAULT 5,
+        is_custom INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE tool(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL UNIQUE,
+        is_custom INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE dish_type(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL UNIQUE,
+        is_custom INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE recipe(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        is_custom INTEGER NOT NULL DEFAULT 0,
+        temporary INTEGER NOT NULL DEFAULT 0,
+        cook_time_seconds INTEGER,
+        steps TEXT NOT NULL DEFAULT ''
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE recipe_ingredient(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        recipe_id INTEGER NOT NULL,
+        ingredient_id INTEGER NOT NULL,
+        qty REAL NOT NULL,
+        unit TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE recipe_tool(
+        recipe_id INTEGER NOT NULL,
+        tool_id INTEGER NOT NULL,
+        PRIMARY KEY(recipe_id, tool_id)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE recipe_type(
+        recipe_id INTEGER NOT NULL,
+        dish_type_id INTEGER NOT NULL,
+        PRIMARY KEY(recipe_id, dish_type_id)
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE fridge_item(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ingredient_id INTEGER NOT NULL,
+        qty REAL NOT NULL,
+        unit TEXT NOT NULL,
+        expires_on INTEGER,
+        added_on INTEGER NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE owned_tool(
+        tool_id INTEGER PRIMARY KEY
+      )
+    ''');
+    await db.execute('''
+      CREATE TABLE setting(
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+      )
+    ''');
+  }
+
+  Future<void> _seed(Database db) async {
+    final ingredients = jsonDecode(
+      await rootBundle.loadString('assets/seed/ingredients.json'),
+    ) as List<dynamic>;
+    final tools =
+        jsonDecode(await rootBundle.loadString('assets/seed/tools.json'))
+            as List<dynamic>;
+    final types =
+        jsonDecode(await rootBundle.loadString('assets/seed/dish_types.json'))
+            as List<dynamic>;
+    final recipes =
+        jsonDecode(await rootBundle.loadString('assets/seed/recipes.json'))
+            as List<dynamic>;
+
+    await db.transaction((txn) async {
+      final ingIds = <String, int>{};
+      for (final raw in ingredients) {
+        final m = raw as Map<String, dynamic>;
+        final id = await txn.insert('ingredient', {
+          'name': m['name'] as String,
+          'unit': m['unit'] as String,
+          'affordability': m['affordability'] as int,
+          'is_custom': 0,
+        });
+        ingIds[m['id'] as String] = id;
+      }
+      final toolIds = <String, int>{};
+      for (final raw in tools) {
+        final m = raw as Map<String, dynamic>;
+        final id = await txn.insert('tool', {
+          'name': m['name'] as String,
+          'is_custom': 0,
+        });
+        toolIds[m['id'] as String] = id;
+      }
+      final typeIds = <String, int>{};
+      for (final raw in types) {
+        final m = raw as Map<String, dynamic>;
+        final id = await txn.insert('dish_type', {
+          'name': m['name'] as String,
+          'is_custom': 0,
+        });
+        typeIds[m['id'] as String] = id;
+      }
+      for (final raw in recipes) {
+        final m = raw as Map<String, dynamic>;
+        final recipeId = await txn.insert('recipe', {
+          'name': m['name'] as String,
+          'is_custom': 0,
+          'temporary': m['temporary'] as int? ?? 1,
+          'cook_time_seconds': (m['cook_time_min'] as int?) == null
+              ? null
+              : (m['cook_time_min'] as int) * 60,
+          'steps': m['steps'] as String? ?? '',
+        });
+        for (final ing in (m['ingredients'] as List<dynamic>)) {
+          final im = ing as Map<String, dynamic>;
+          final iid = ingIds[im['ingredient_id'] as String];
+          if (iid == null) continue;
+          await txn.insert('recipe_ingredient', {
+            'recipe_id': recipeId,
+            'ingredient_id': iid,
+            'qty': (im['qty'] as num).toDouble(),
+            'unit': im['unit'] as String,
+          });
+        }
+        for (final t in (m['tools'] as List<dynamic>)) {
+          final tid = toolIds[t as String];
+          if (tid == null) continue;
+          await txn.insert('recipe_tool', {'recipe_id': recipeId, 'tool_id': tid});
+        }
+        for (final t in (m['types'] as List<dynamic>)) {
+          final tid = typeIds[t as String];
+          if (tid == null) continue;
+          await txn.insert('recipe_type', {'recipe_id': recipeId, 'dish_type_id': tid});
+        }
+      }
+    });
+  }
+
+  // ---------- Ингредиенты ----------
+
+  Future<List<Ingredient>> ingredients() async {
+    final d = await db;
+    final rows = await d.query('ingredient', orderBy: 'name COLLATE NOCASE');
+    return rows.map(Ingredient.fromMap).toList();
+  }
+
+  Future<int> insertIngredient(Ingredient i) async {
+    final d = await db;
+    return d.insert('ingredient', i.toMap());
+  }
+
+  Future<void> deleteIngredient(int id) async {
+    final d = await db;
+    await d.delete('ingredient', where: 'id = ? AND is_custom = 1', whereArgs: [id]);
+  }
+
+  // ---------- Инвентарь ----------
+
+  Future<List<Tool>> tools() async {
+    final d = await db;
+    final rows = await d.query('tool', orderBy: 'name COLLATE NOCASE');
+    return rows.map(Tool.fromMap).toList();
+  }
+
+  Future<int> insertTool(Tool t) async {
+    final d = await db;
+    return d.insert('tool', t.toMap());
+  }
+
+  Future<void> deleteTool(int id) async {
+    final d = await db;
+    await d.delete('tool', where: 'id = ? AND is_custom = 1', whereArgs: [id]);
+  }
+
+  Future<Set<int>> ownedTools() async {
+    final d = await db;
+    final rows = await d.query('owned_tool');
+    return rows.map((r) => r['tool_id'] as int).toSet();
+  }
+
+  Future<void> setToolOwned(int toolId, bool owned) async {
+    final d = await db;
+    if (owned) {
+      await d.insert('owned_tool', {'tool_id': toolId},
+          conflictAlgorithm: ConflictAlgorithm.ignore);
+    } else {
+      await d.delete('owned_tool', where: 'tool_id = ?', whereArgs: [toolId]);
+    }
+  }
+
+  // ---------- Типы блюд ----------
+
+  Future<List<DishType>> dishTypes() async {
+    final d = await db;
+    final rows = await d.query('dish_type', orderBy: 'name COLLATE NOCASE');
+    return rows.map(DishType.fromMap).toList();
+  }
+
+  Future<int> insertDishType(DishType t) async {
+    final d = await db;
+    return d.insert('dish_type', t.toMap());
+  }
+
+  Future<void> deleteDishType(int id) async {
+    final d = await db;
+    await d.delete('dish_type', where: 'id = ? AND is_custom = 1', whereArgs: [id]);
+  }
+
+  // ---------- Рецепты ----------
+
+  Future<List<Recipe>> recipes({bool? custom}) async {
+    final d = await db;
+    final rows = await d.query(
+      'recipe',
+      where: custom == null ? null : 'is_custom = ?',
+      whereArgs: custom == null ? null : [custom ? 1 : 0],
+      orderBy: 'name COLLATE NOCASE',
+    );
+    final result = <Recipe>[];
+    for (final row in rows) {
+      result.add(await _hydrateRecipe(d, row));
+    }
+    return result;
+  }
+
+  Future<Recipe> _hydrateRecipe(Database d, Map<String, Object?> row) async {
+    final id = row['id'] as int;
+    final ingRows = await d.query('recipe_ingredient',
+        where: 'recipe_id = ?', whereArgs: [id]);
+    final toolRows =
+        await d.query('recipe_tool', where: 'recipe_id = ?', whereArgs: [id]);
+    final typeRows =
+        await d.query('recipe_type', where: 'recipe_id = ?', whereArgs: [id]);
+    return Recipe(
+      id: id,
+      name: row['name'] as String,
+      isCustom: (row['is_custom'] as int) == 1,
+      temporary: (row['temporary'] as int? ?? 0) == 1,
+      cookTimeSeconds: row['cook_time_seconds'] as int?,
+      steps: row['steps'] as String? ?? '',
+      ingredients: ingRows.map(RecipeIngredient.fromMap).toList(),
+      toolIds: toolRows.map((r) => r['tool_id'] as int).toList(),
+      typeIds: typeRows.map((r) => r['dish_type_id'] as int).toList(),
+    );
+  }
+
+  Future<int> saveRecipe(Recipe recipe) async {
+    final d = await db;
+    return d.transaction((txn) async {
+      int recipeId;
+      final data = {
+        'name': recipe.name,
+        'is_custom': recipe.isCustom ? 1 : 0,
+        'temporary': recipe.temporary ? 1 : 0,
+        'cook_time_seconds': recipe.cookTimeSeconds,
+        'steps': recipe.steps,
+      };
+      if (recipe.id == null) {
+        recipeId = await txn.insert('recipe', data);
+      } else {
+        recipeId = recipe.id!;
+        await txn.update('recipe', data, where: 'id = ?', whereArgs: [recipeId]);
+        await txn.delete('recipe_ingredient',
+            where: 'recipe_id = ?', whereArgs: [recipeId]);
+        await txn.delete('recipe_tool',
+            where: 'recipe_id = ?', whereArgs: [recipeId]);
+        await txn.delete('recipe_type',
+            where: 'recipe_id = ?', whereArgs: [recipeId]);
+      }
+      for (final ing in recipe.ingredients) {
+        await txn.insert('recipe_ingredient', {
+          'recipe_id': recipeId,
+          'ingredient_id': ing.ingredientId,
+          'qty': ing.qty,
+          'unit': ing.unit,
+        });
+      }
+      for (final t in recipe.toolIds) {
+        await txn.insert('recipe_tool', {'recipe_id': recipeId, 'tool_id': t});
+      }
+      for (final t in recipe.typeIds) {
+        await txn.insert('recipe_type', {'recipe_id': recipeId, 'dish_type_id': t});
+      }
+      return recipeId;
+    });
+  }
+
+  Future<void> deleteRecipe(int id) async {
+    final d = await db;
+    await d.transaction((txn) async {
+      await txn.delete('recipe_ingredient', where: 'recipe_id = ?', whereArgs: [id]);
+      await txn.delete('recipe_tool', where: 'recipe_id = ?', whereArgs: [id]);
+      await txn.delete('recipe_type', where: 'recipe_id = ?', whereArgs: [id]);
+      await txn.delete('recipe', where: 'id = ? AND is_custom = 1', whereArgs: [id]);
+    });
+  }
+
+  // ---------- Холодильник ----------
+
+  Future<List<FridgeItem>> fridgeItems() async {
+    final d = await db;
+    final rows = await d.query('fridge_item', orderBy: 'added_on DESC');
+    return rows.map(FridgeItem.fromMap).toList();
+  }
+
+  Future<int> addFridgeItem(FridgeItem item) async {
+    final d = await db;
+    return d.insert('fridge_item', item.toMap());
+  }
+
+  Future<void> deleteFridgeItem(int id) async {
+    final d = await db;
+    await d.delete('fridge_item', where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<void> clearFridge() async {
+    final d = await db;
+    await d.delete('fridge_item');
+  }
+
+  // ---------- Настройки ----------
+
+  Future<String?> getSetting(String key) async {
+    final d = await db;
+    final rows =
+        await d.query('setting', where: 'key = ?', whereArgs: [key], limit: 1);
+    if (rows.isEmpty) return null;
+    return rows.first['value'] as String;
+  }
+
+  Future<void> setSetting(String key, String value) async {
+    final d = await db;
+    await d.insert('setting', {'key': key, 'value': value},
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+}

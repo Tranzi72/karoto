@@ -1,0 +1,662 @@
+[
+ {
+  "id": "morkov",
+  "name": "Морковь",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "luk",
+  "name": "Лук репчатый",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "kartofel",
+  "name": "Картофель",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "kapusta",
+  "name": "Капуста белокочанная",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "svekla",
+  "name": "Свёкла",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "repa",
+  "name": "Репа",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "kabachok",
+  "name": "Кабачок",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "tykva",
+  "name": "Тыква",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "pomidor",
+  "name": "Помидор",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "ogurec",
+  "name": "Огурец",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "perec_bolg",
+  "name": "Перец болгарский",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "chesnok",
+  "name": "Чеснок",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "petrushka",
+  "name": "Петрушка",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "ukrop",
+  "name": "Укроп",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "luk_zelenyy",
+  "name": "Лук зелёный",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "redis",
+  "name": "Редис",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "yabloko",
+  "name": "Яблоко",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "banan",
+  "name": "Банан",
+  "unit": "piece",
+  "affordability": 3
+ },
+ {
+  "id": "apelsin",
+  "name": "Апельсин",
+  "unit": "piece",
+  "affordability": 3
+ },
+ {
+  "id": "limon",
+  "name": "Лимон",
+  "unit": "piece",
+  "affordability": 3
+ },
+ {
+  "id": "ris",
+  "name": "Рис",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "grechka",
+  "name": "Гречка",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "makarony",
+  "name": "Макароны",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "muka",
+  "name": "Мука",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "sahar",
+  "name": "Сахар",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "sol",
+  "name": "Соль",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "voda",
+  "name": "Вода",
+  "unit": "ml",
+  "affordability": 1
+ },
+ {
+  "id": "maslo_rast",
+  "name": "Масло растительное",
+  "unit": "ml",
+  "affordability": 2
+ },
+ {
+  "id": "ovsyanka",
+  "name": "Овсяные хлопья",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "hleb",
+  "name": "Хлеб",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "moloko",
+  "name": "Молоко",
+  "unit": "ml",
+  "affordability": 3
+ },
+ {
+  "id": "kefir",
+  "name": "Кефир",
+  "unit": "ml",
+  "affordability": 3
+ },
+ {
+  "id": "yayca",
+  "name": "Яйца",
+  "unit": "piece",
+  "affordability": 3
+ },
+ {
+  "id": "smetana",
+  "name": "Сметана",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "tvorog",
+  "name": "Творог",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "syr",
+  "name": "Сыр",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "maslo_sliv",
+  "name": "Масло сливочное",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "yogurt",
+  "name": "Йогурт",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "kurica",
+  "name": "Куриное филе",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "farsh",
+  "name": "Фарш свиной",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "svinina",
+  "name": "Свинина",
+  "unit": "g",
+  "affordability": 7
+ },
+ {
+  "id": "mintay",
+  "name": "Минтай",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "seld",
+  "name": "Сельдь",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "tunec",
+  "name": "Тунец консервированный",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "krevetki",
+  "name": "Креветки",
+  "unit": "g",
+  "affordability": 8
+ },
+ {
+  "id": "shampinyon",
+  "name": "Шампиньоны",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "fasol",
+  "name": "Фасоль",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "goroshek",
+  "name": "Горошек зелёный",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "kukuruza",
+  "name": "Кукуруза",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "tomat_pasta",
+  "name": "Томатная паста",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "mayonez",
+  "name": "Майонез",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "ketchup",
+  "name": "Кетчуп",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "soevyy_sous",
+  "name": "Соевый соус",
+  "unit": "ml",
+  "affordability": 5
+ },
+ {
+  "id": "uksus",
+  "name": "Уксус",
+  "unit": "ml",
+  "affordability": 2
+ },
+ {
+  "id": "med",
+  "name": "Мёд",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "orehi_greckie",
+  "name": "Орехи грецкие",
+  "unit": "g",
+  "affordability": 8
+ },
+ {
+  "id": "izyum",
+  "name": "Изюм",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "kuraga",
+  "name": "Курага",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "chernosliv",
+  "name": "Чернослив",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "kakao",
+  "name": "Какао",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "shokolad",
+  "name": "Шоколад",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "drozhzhi",
+  "name": "Дрожжи",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "razryhlitel",
+  "name": "Разрыхлитель",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "soda",
+  "name": "Сода",
+  "unit": "g",
+  "affordability": 1
+ },
+ {
+  "id": "vanilin",
+  "name": "Ванилин",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "korica",
+  "name": "Корица",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "lavr",
+  "name": "Лавровый лист",
+  "unit": "piece",
+  "affordability": 2
+ },
+ {
+  "id": "perec_chernyy",
+  "name": "Перец чёрный",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "paprika",
+  "name": "Паприка",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "kurkuma",
+  "name": "Куркума",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "imbir",
+  "name": "Имбирь",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "bazilik",
+  "name": "Базилик",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "oregano",
+  "name": "Орегано",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "timyan",
+  "name": "Тимьян",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "govyadina",
+  "name": "Говядина",
+  "unit": "g",
+  "affordability": 10
+ },
+ {
+  "id": "baranina",
+  "name": "Баранина",
+  "unit": "g",
+  "affordability": 9
+ },
+ {
+  "id": "indeyka",
+  "name": "Индейка",
+  "unit": "g",
+  "affordability": 7
+ },
+ {
+  "id": "losos",
+  "name": "Лосось",
+  "unit": "g",
+  "affordability": 10
+ },
+ {
+  "id": "forel",
+  "name": "Форель",
+  "unit": "g",
+  "affordability": 9
+ },
+ {
+  "id": "parmezan",
+  "name": "Сыр пармезан",
+  "unit": "g",
+  "affordability": 9
+ },
+ {
+  "id": "mocarella",
+  "name": "Сыр моцарелла",
+  "unit": "g",
+  "affordability": 7
+ },
+ {
+  "id": "slivki",
+  "name": "Сливки",
+  "unit": "ml",
+  "affordability": 5
+ },
+ {
+  "id": "vino_beloe",
+  "name": "Вино белое",
+  "unit": "ml",
+  "affordability": 7
+ },
+ {
+  "id": "mindal",
+  "name": "Миндаль",
+  "unit": "g",
+  "affordability": 9
+ },
+ {
+  "id": "fistashki",
+  "name": "Фисташки",
+  "unit": "g",
+  "affordability": 9
+ },
+ {
+  "id": "kedrovye",
+  "name": "Кедровые орехи",
+  "unit": "g",
+  "affordability": 10
+ },
+ {
+  "id": "maskarpone",
+  "name": "Маскарпоне",
+  "unit": "g",
+  "affordability": 8
+ },
+ {
+  "id": "rikotta",
+  "name": "Рикотта",
+  "unit": "g",
+  "affordability": 8
+ },
+ {
+  "id": "proshutto",
+  "name": "Прошутто",
+  "unit": "g",
+  "affordability": 9
+ },
+ {
+  "id": "bekon",
+  "name": "Бекон",
+  "unit": "g",
+  "affordability": 7
+ },
+ {
+  "id": "kolbasa",
+  "name": "Колбаса",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "sosiski",
+  "name": "Сосиски",
+  "unit": "piece",
+  "affordability": 5
+ },
+ {
+  "id": "vetchina",
+  "name": "Ветчина",
+  "unit": "g",
+  "affordability": 6
+ },
+ {
+  "id": "krahmal",
+  "name": "Крахмал",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "zhelatin",
+  "name": "Желатин",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "sguschenka",
+  "name": "Сгущённое молоко",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "povidlo",
+  "name": "Повидло",
+  "unit": "g",
+  "affordability": 4
+ },
+ {
+  "id": "krupa_mannaya",
+  "name": "Манная крупа",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "perlovka",
+  "name": "Перловка",
+  "unit": "g",
+  "affordability": 2
+ },
+ {
+  "id": "bulgur",
+  "name": "Булгур",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "kuskus",
+  "name": "Кускус",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "chechevica",
+  "name": "Чечевица",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "nori",
+  "name": "Нори",
+  "unit": "piece",
+  "affordability": 8
+ },
+ {
+  "id": "avokado",
+  "name": "Авокадо",
+  "unit": "piece",
+  "affordability": 7
+ },
+ {
+  "id": "tomaty_cherri",
+  "name": "Помидоры черри",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "kukuruza_kons",
+  "name": "Кукуруза консервированная",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "olivki",
+  "name": "Оливки",
+  "unit": "g",
+  "affordability": 5
+ },
+ {
+  "id": "kapari",
+  "name": "Каперсы",
+  "unit": "g",
+  "affordability": 8
+ },
+ {
+  "id": "gorchica",
+  "name": "Горчица",
+  "unit": "g",
+  "affordability": 3
+ },
+ {
+  "id": "hren",
+  "name": "Хрен",
+  "unit": "g",
+  "affordability": 3
+ }
+]

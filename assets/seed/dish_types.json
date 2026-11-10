@@ -1,0 +1,26 @@
+[
+ {
+  "id": "zavtrak",
+  "name": "Завтрак"
+ },
+ {
+  "id": "obed",
+  "name": "Обед"
+ },
+ {
+  "id": "osnovnoe",
+  "name": "Основное блюдо"
+ },
+ {
+  "id": "zakuska",
+  "name": "Закуска"
+ },
+ {
+  "id": "perekus",
+  "name": "Перекус"
+ },
+ {
+  "id": "napitok",
+  "name": "Напиток"
+ }
+]
