@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: android-emu
+  namespace: agents
+  labels:
+    app: android-emu
+spec:
+  nodeName: slacker
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 10
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+  containers:
+    - name: emu
+      image: ghcr.io/openclaw/openclaw:2026.10.9-browser
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sh", "-c"]
+      args:
+        - |
+          set -e
+          export ANDROID_SDK_ROOT=/home/node/android-sdk
+          export ANDROID_HOME=/home/node/android-sdk
+          export ANDROID_AVD_HOME=/home/node/.android/avd
+          export JAVA_HOME=/home/node/tools/jdk
+          export PATH=$ANDROID_SDK_ROOT/emulator:$ANDROID_SDK_ROOT/platform-tools:$PATH
+          export LD_LIBRARY_PATH=$ANDROID_SDK_ROOT/emulator/lib64:$ANDROID_SDK_ROOT/emulator/lib64/qt/lib:/home/node/tools/extralibs
+          echo "kvm: $(ls -l /dev/kvm 2>&1)"
+          adb -a nodaemon server >/tmp/adb.log 2>&1 &
+          sleep 3
+          # Pixel 6 profile reports a 128px cutout inset, but SystemUI sizes the
+          # status bar at 24dp (63px) unless a cutout overlay is enabled, which
+          # clips the clock/battery. Enable it once boot completes.
+          (
+            for i in $(seq 1 60); do
+              sleep 5
+              if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+                adb shell cmd overlay enable --user 0 com.android.internal.display.cutout.emulation.hole
+                echo "cutout overlay enabled"
+                break
+              fi
+            done
+          ) &
+          exec $ANDROID_SDK_ROOT/emulator/emulator -avd tranzi \
+            -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -accel on \
+            -memory 2048 -cores 2 \
+            -netdelay none -netspeed full
+      env:
+        - { name: HOME, value: /home/node }
+      resources:
+        requests:
+          cpu: "2"
+          memory: 3Gi
+          devices.kubevirt.io/kvm: "1"
+        limits:
+          devices.kubevirt.io/kvm: "1"
+      securityContext:
+        allowPrivilegeEscalation: false
+        seccompProfile:
+          type: Unconfined
+      volumeMounts:
+        - { name: home, mountPath: /home/node }
+        - { name: shm, mountPath: /dev/shm }
+  volumes:
+    - name: home
+      hostPath:
+        path: /var/mnt/tank/openclaw/home
+        type: DirectoryOrCreate
+    - name: shm
+      emptyDir:
+        medium: Memory
+        sizeLimit: 2Gi

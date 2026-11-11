@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../models.dart';
+import '../logic/units.dart';
 import '../strings.dart';
+
+export '../logic/units.dart' show unitOptions, unitLabel;
 
 /// Диалог выбора ингредиента с поиском по подстроке.
 class IngredientPicker extends StatefulWidget {
@@ -77,17 +80,4 @@ class _IngredientPickerState extends State<IngredientPicker> {
   }
 }
 
-String _unitLabel(String unit) => switch (unit) {
-      'g' => 'г',
-      'ml' => 'мл',
-      'piece' => 'шт',
-      _ => unit,
-    };
-
-String unitLabel(String unit) => _unitLabel(unit);
-
-const unitOptions = <String, String>{
-  'g': 'г',
-  'ml': 'мл',
-  'piece': 'шт',
-};
+String _unitLabel(String unit) => unitLabel(unit);

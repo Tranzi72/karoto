@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../db/database.dart';
+import '../logic/units.dart';
 import '../models.dart';
 import '../notifications.dart';
 import '../strings.dart';
@@ -65,7 +66,10 @@ class _FridgeScreenState extends State<FridgeScreen> {
                       controller: qtyController,
                       keyboardType: const TextInputType.numberWithOptions(
                           decimal: true),
-                      decoration: const InputDecoration(labelText: S.amount),
+                      decoration: const InputDecoration(
+                        labelText: S.amountShort,
+                        floatingLabelBehavior: FloatingLabelBehavior.always,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -130,8 +134,9 @@ class _FridgeScreenState extends State<FridgeScreen> {
 
     await _db.addFridgeItem(FridgeItem(
       ingredientId: picked.id!,
-      qty: qty,
-      unit: unit,
+      // Храним в базовых единицах: 1 кг -> 1000 г, 1 л -> 1000 мл.
+      qty: toBase(qty, unit),
+      unit: baseUnit(unit),
       expiresOn: expires,
       addedOn: DateTime.now(),
     ));
@@ -169,7 +174,7 @@ class _FridgeScreenState extends State<FridgeScreen> {
               title: Text(ing?.name ?? '—'),
               subtitle: Text(
                 [
-                  '${_fmtQty(item.qty)} ${unitLabel(item.unit)}',
+                  formatQty(item.qty, item.unit),
                   if (item.expiresOn != null)
                     '${S.expiresOn}: ${_fmtDate(item.expiresOn!)}'
                   else
@@ -257,5 +262,3 @@ class _EmptyState extends StatelessWidget {
 String _fmtDate(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year % 100}';
 
-String _fmtQty(double q) =>
-    q == q.roundToDouble() ? q.toInt().toString() : q.toString();

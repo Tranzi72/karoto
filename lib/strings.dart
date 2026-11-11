@@ -22,6 +22,7 @@ class S {
   static const ok = 'Готово';
   static const name = 'Название';
   static const amount = 'Количество';
+  static const amountShort = 'Кол-во';
   static const unit = 'Ед. изм.';
   static const ingredient = 'Ингредиент';
   static const ingredients = 'Ингредиенты';

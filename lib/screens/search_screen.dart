@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../db/database.dart';
 import '../logic/search.dart';
+import '../logic/units.dart';
 import '../models.dart';
 import '../strings.dart';
-import '../widgets/ingredient_picker.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -221,8 +221,7 @@ class _SearchScreenState extends State<SearchScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Text(
-                  '• ${ri.qty == ri.qty.roundToDouble() ? ri.qty.toInt() : ri.qty} '
-                  '${unitLabel(ri.unit)}',
+                  '• ${formatQty(ri.qty, ri.unit)}',
                 ),
               ),
             const SizedBox(height: 16),

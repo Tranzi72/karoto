@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../db/database.dart';
+import '../logic/units.dart';
 import '../models.dart';
 import '../strings.dart';
-import '../widgets/ingredient_picker.dart';
 
 class RecipeDbScreen extends StatefulWidget {
   const RecipeDbScreen({super.key});
@@ -81,7 +81,7 @@ class _RecipeDbScreenState extends State<RecipeDbScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Text(
                   '• ${_ingredients[ri.ingredientId]?.name ?? '—'} — '
-                  '${_fmtQty(ri.qty)} ${unitLabel(ri.unit)}',
+                  '${formatQty(ri.qty, ri.unit)}',
                 ),
               ),
             const SizedBox(height: 16),
@@ -167,9 +167,6 @@ class _RecipeDbScreenState extends State<RecipeDbScreen> {
     );
   }
 }
-
-String _fmtQty(double q) =>
-    q == q.roundToDouble() ? q.toInt().toString() : q.toString();
 
 String _fmtTime(int seconds) {
   final d = seconds ~/ 86400;

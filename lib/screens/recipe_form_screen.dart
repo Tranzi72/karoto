@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../db/database.dart';
+import '../logic/units.dart';
 import '../models.dart';
 import '../strings.dart';
 import '../widgets/ingredient_picker.dart';
@@ -132,6 +133,33 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
     if (result != null) setState(() => _selectedTypes = result);
   }
 
+  Future<void> _confirmDelete() async {
+    final recipe = widget.recipe;
+    final recipeId = recipe?.id;
+    if (recipe == null || recipeId == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(recipe.name),
+        content: const Text('Удалить рецепт?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text(S.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text(S.delete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await _db.deleteRecipe(recipeId);
+    if (!mounted) return;
+    Navigator.of(context).pop(true);
+  }
+
   Future<void> _save() async {
     final name = _nameController.text.trim();
     if (name.isEmpty) {
@@ -149,8 +177,9 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
       ings.add(RecipeIngredient(
         recipeId: widget.recipe?.id ?? 0,
         ingredientId: row.ingredient!.id!,
-        qty: qty,
-        unit: row.unit,
+        // Храним в базовых единицах: 1 кг -> 1000 г, 1 л -> 1000 мл.
+        qty: toBase(qty, row.unit),
+        unit: baseUnit(row.unit),
       ));
     }
 
@@ -196,6 +225,12 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
           onPressed: () => Navigator.of(context).pop(false),
         ),
         actions: [
+          if (widget.recipe != null)
+            IconButton(
+              icon: const Icon(Icons.delete_outline),
+              tooltip: S.delete,
+              onPressed: _confirmDelete,
+            ),
           IconButton(
             icon: const Icon(Icons.check),
             onPressed: _save,
@@ -275,10 +310,17 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
             child: InkWell(
               onTap: () => _pickIngredient(row),
               child: InputDecorator(
-                decoration: const InputDecoration(labelText: S.ingredient),
+                decoration: const InputDecoration(),
                 child: Text(
-                  row.ingredient?.name ?? '—',
+                  row.ingredient?.name ?? S.ingredient,
                   overflow: TextOverflow.ellipsis,
+                  style: row.ingredient == null
+                      ? TextStyle(
+                          color: Theme.of(context)
+                              .hintColor
+                              .withValues(alpha: 0.7),
+                        )
+                      : null,
                 ),
               ),
             ),
@@ -290,7 +332,10 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
               controller: row.qtyController,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: S.amount),
+              decoration: const InputDecoration(
+                labelText: S.amountShort,
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+              ),
             ),
           ),
           const SizedBox(width: 8),
