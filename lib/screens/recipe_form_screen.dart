@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../db/database.dart';
 import '../logic/units.dart';
 import '../models.dart';
 import '../strings.dart';
 import '../widgets/ingredient_picker.dart';
+import '../widgets/karoto_dialog.dart';
 
 /// Форма создания и редактирования пользовательского рецепта.
 class RecipeFormScreen extends StatefulWidget {
@@ -26,7 +28,9 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
   final _db = AppDatabase.instance;
   final _nameController = TextEditingController();
   final _stepsController = TextEditingController();
-  final _timeController = TextEditingController();
+  final _daysController = TextEditingController();
+  final _hoursController = TextEditingController();
+  final _minutesController = TextEditingController();
 
   final List<_IngredientRow> _rows = [];
   List<Ingredient> _ingredients = [];
@@ -54,7 +58,13 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
       _nameController.text = r.name;
       _stepsController.text = r.steps;
       if (r.cookTimeSeconds != null) {
-        _timeController.text = _formatTime(r.cookTimeSeconds!);
+        final total = r.cookTimeSeconds!;
+        final d = total ~/ 86400;
+        final h = (total % 86400) ~/ 3600;
+        final m = (total % 3600) ~/ 60;
+        if (d > 0) _daysController.text = d.toString();
+        if (h > 0) _hoursController.text = h.toString();
+        if (m > 0) _minutesController.text = m.toString();
       }
       _selectedTools = r.toolIds.toSet();
       _selectedTypes = r.typeIds.toSet();
@@ -82,7 +92,9 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
   void dispose() {
     _nameController.dispose();
     _stepsController.dispose();
-    _timeController.dispose();
+    _daysController.dispose();
+    _hoursController.dispose();
+    _minutesController.dispose();
     for (final r in _rows) {
       r.qtyController.dispose();
     }
@@ -131,6 +143,22 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
       ),
     );
     if (result != null) setState(() => _selectedTypes = result);
+  }
+
+  /// Собирает время из трёх полей: дни, часы, минуты.
+  int? _readCookTime() {
+    int? parse(TextEditingController c) {
+      final t = c.text.trim();
+      if (t.isEmpty) return 0;
+      return int.tryParse(t);
+    }
+
+    final d = parse(_daysController);
+    final h = parse(_hoursController);
+    final m = parse(_minutesController);
+    if (d == null || h == null || m == null) return null;
+    final total = d * 86400 + h * 3600 + m * 60;
+    return total == 0 ? null : total;
   }
 
   Future<void> _confirmDelete() async {
@@ -188,7 +216,7 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
       name: name,
       isCustom: true,
       temporary: false,
-      cookTimeSeconds: _parseTime(_timeController.text),
+      cookTimeSeconds: _readCookTime(),
       steps: _stepsController.text.trim(),
       ingredients: ings,
       toolIds: _selectedTools.toList(),
@@ -231,11 +259,6 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
               tooltip: S.delete,
               onPressed: _confirmDelete,
             ),
-          IconButton(
-            icon: const Icon(Icons.check),
-            onPressed: _save,
-            tooltip: S.save,
-          ),
         ],
       ),
       body: ListView(
@@ -273,12 +296,34 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
           ),
           if (typeNames.isNotEmpty) _tags(typeNames),
           const SizedBox(height: 20),
-          TextField(
-            controller: _timeController,
-            decoration: const InputDecoration(
-              labelText: S.cookTime,
-              helperText: S.timeOptional,
-            ),
+          Text(S.cookTime, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _timeField(
+                  controller: _daysController,
+                  hint: 'дд',
+                  label: S.days,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _timeField(
+                  controller: _hoursController,
+                  hint: 'чч',
+                  label: S.hours,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _timeField(
+                  controller: _minutesController,
+                  hint: 'мм',
+                  label: S.minutes,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 20),
           TextField(
@@ -348,7 +393,8 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
             onChanged: (v) => setState(() => row.unit = v ?? row.unit),
           ),
           IconButton(
-            icon: const Icon(Icons.remove_circle_outline),
+            icon: const Icon(Icons.delete_outline),
+            tooltip: S.delete,
             onPressed: _rows.length == 1
                 ? null
                 : () => setState(() {
@@ -356,6 +402,23 @@ class _RecipeFormScreenState extends State<RecipeFormScreen> {
                     }),
           ),
         ],
+      ),
+    );
+  }
+
+    Widget _timeField({
+    required TextEditingController controller,
+    required String hint,
+    required String label,
+  }) {
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      decoration: InputDecoration(
+        hintText: hint,
+        labelText: label,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
       ),
     );
   }
@@ -398,28 +461,8 @@ class _MultiSelectDialogState extends State<_MultiSelectDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(widget.title),
-      content: SizedBox(
-        width: double.maxFinite,
-        height: 400,
-        child: ListView(
-          children: [
-            for (final entry in widget.items.entries)
-              CheckboxListTile(
-                title: Text(entry.value),
-                value: _selected.contains(entry.key),
-                onChanged: (v) => setState(() {
-                  if (v == true) {
-                    _selected.add(entry.key);
-                  } else {
-                    _selected.remove(entry.key);
-                  }
-                }),
-              ),
-          ],
-        ),
-      ),
+    return KarotoDialog(
+      title: widget.title,
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -430,39 +473,27 @@ class _MultiSelectDialogState extends State<_MultiSelectDialog> {
           child: const Text(S.ok),
         ),
       ],
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        children: [
+          for (final entry in widget.items.entries)
+            CheckboxListTile(
+              title: Text(entry.value),
+              value: _selected.contains(entry.key),
+              onChanged: (v) => setState(() {
+                if (v == true) {
+                  _selected.add(entry.key);
+                } else {
+                  _selected.remove(entry.key);
+                }
+              }),
+            ),
+        ],
+      ),
     );
   }
 }
 
 String _fmtQty(double q) =>
     q == q.roundToDouble() ? q.toInt().toString() : q.toString();
-
-String _formatTime(int seconds) {
-  final d = seconds ~/ 86400;
-  final h = (seconds % 86400) ~/ 3600;
-  final m = (seconds % 3600) ~/ 60;
-  return [d, h, m].map((v) => v.toString().padLeft(2, '0')).join('.');
-}
-
-/// Разбирает время в формате дд.чч.мм (или чч.мм, или мм).
-int? _parseTime(String raw) {
-  final t = raw.trim();
-  if (t.isEmpty) return null;
-  final parts = t.split('.').map((p) => int.tryParse(p.trim())).toList();
-  if (parts.any((p) => p == null)) return null;
-  final nums = parts.cast<int>();
-  int d = 0, h = 0, m = 0;
-  if (nums.length == 3) {
-    d = nums[0];
-    h = nums[1];
-    m = nums[2];
-  } else if (nums.length == 2) {
-    h = nums[0];
-    m = nums[1];
-  } else if (nums.length == 1) {
-    m = nums[0];
-  } else {
-    return null;
-  }
-  return d * 86400 + h * 3600 + m * 60;
-}

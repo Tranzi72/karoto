@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models.dart';
-import '../logic/units.dart';
 import '../strings.dart';
+import 'karoto_dialog.dart';
 
 export '../logic/units.dart' show unitOptions, unitLabel;
 
@@ -35,12 +35,18 @@ class _IngredientPickerState extends State<IngredientPicker> {
             i.name.toLowerCase().contains(_query.toLowerCase()))
         .toList();
 
-    return AlertDialog(
-      title: Text(widget.title),
-      content: SizedBox(
-        width: double.maxFinite,
-        height: 400,
+    return KarotoDialog(
+      title: widget.title,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text(S.cancel),
+        ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               autofocus: true,
@@ -51,17 +57,20 @@ class _IngredientPickerState extends State<IngredientPicker> {
               onChanged: (v) => setState(() => _query = v),
             ),
             const SizedBox(height: 8),
-            Expanded(
+            Flexible(
               child: list.isEmpty
-                  ? const Center(child: Text('Ничего не найдено'))
+                  ? const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text('Ничего не найдено'),
+                    )
                   : ListView.builder(
+                      shrinkWrap: true,
                       itemCount: list.length,
                       itemBuilder: (context, i) {
                         final ing = list[i];
                         return ListTile(
+                          contentPadding: EdgeInsets.zero,
                           title: Text(ing.name),
-                          subtitle: Text('${_unitLabel(ing.unit)} · '
-                              'доступность ${ing.affordability}'),
                           onTap: () => Navigator.of(context).pop(ing),
                         );
                       },
@@ -70,14 +79,7 @@ class _IngredientPickerState extends State<IngredientPicker> {
           ],
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text(S.cancel),
-        ),
-      ],
     );
   }
 }
 
-String _unitLabel(String unit) => unitLabel(unit);

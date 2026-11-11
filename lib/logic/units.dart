@@ -10,11 +10,15 @@ const unitOptions = <String, String>{
   'ml': 'мл',
   'l': 'л',
   'piece': 'шт',
+  'tbsp': 'ст. л.',
+  'tsp': 'ч. л.',
 };
 
 String unitLabel(String unit) => unitOptions[unit] ?? unit;
 
 /// Базовая единица для хранения и сравнения.
+/// Ложки не приводятся ни к чему: они несоизмеримы и в поиске
+/// участвуют только по факту наличия продукта.
 String baseUnit(String unit) => switch (unit) {
       'kg' => 'g',
       'l' => 'ml',
