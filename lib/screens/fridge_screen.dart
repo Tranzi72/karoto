@@ -6,6 +6,7 @@ import '../models.dart';
 import '../notifications.dart';
 import '../strings.dart';
 import '../widgets/ingredient_picker.dart';
+import '../widgets/karoto_dialog.dart';
 
 class FridgeScreen extends StatefulWidget {
   const FridgeScreen({super.key});
@@ -46,100 +47,175 @@ class _FridgeScreenState extends State<FridgeScreen> {
       builder: (_) => IngredientPicker(ingredients: _ingredients),
     );
     if (picked == null || !mounted) return;
+    await _editItem(ingredient: picked);
+  }
 
-    final qtyController = TextEditingController(text: '1');
-    var unit = picked.unit;
-    DateTime? expires;
+  Future<void> _edit(FridgeItem item) async {
+    final ing = _byId[item.ingredientId];
+    if (ing == null) return;
+    await _editItem(ingredient: ing, existing: item);
+  }
 
-    final ok = await showDialog<bool>(
+  /// Диалог добавления или изменения записи холодильника.
+  Future<void> _editItem({
+    required Ingredient ingredient,
+    FridgeItem? existing,
+  }) async {
+    final qtyController = TextEditingController(
+      text: existing == null ? '1' : _plainQty(existing.qty),
+    );
+    var unit = existing?.unit ?? ingredient.unit;
+    DateTime? expires = existing?.expiresOn;
+    String? error;
+
+    final saved = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
-          title: Text(picked.name),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
+        builder: (ctx, setLocal) {
+          Future<void> pickDate() async {
+            final picked = await showDatePicker(
+              context: ctx,
+              initialDate: expires ?? DateTime.now().add(const Duration(days: 7)),
+              firstDate: DateTime.now().subtract(const Duration(days: 365)),
+              lastDate: DateTime.now().add(const Duration(days: 3650)),
+            );
+            if (picked != null) setLocal(() => expires = picked);
+          }
+
+          return KarotoDialog(
+            title: ingredient.name,
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(false),
+                child: const Text(S.cancel),
+              ),
+              FilledButton(
+                onPressed: () async {
+                  final qty =
+                      double.tryParse(qtyController.text.replaceAll(',', '.'));
+                  if (qty == null || qty <= 0) {
+                    setLocal(() => error = 'Проверьте количество');
+                    return;
+                  }
+                  final duplicate = await _db.fridgeItemExists(
+                    ingredientId: ingredient.id!,
+                    expiresOn: expires,
+                    exceptId: existing?.id,
+                  );
+                  if (duplicate) {
+                    setLocal(() => error = S.duplicateProduct);
+                    return;
+                  }
+                  if (!ctx.mounted) return;
+                  Navigator.of(ctx).pop(true);
+                },
+                child: Text(existing == null ? S.add : S.save),
+              ),
+            ],
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: TextField(
-                      controller: qtyController,
-                      keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true),
-                      decoration: const InputDecoration(
-                        labelText: S.amountShort,
-                        floatingLabelBehavior: FloatingLabelBehavior.always,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: TextField(
+                          controller: qtyController,
+                          keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true),
+                          decoration: const InputDecoration(
+                            labelText: S.amountShort,
+                            floatingLabelBehavior:
+                                FloatingLabelBehavior.always,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      DropdownButton<String>(
+                        value: unit,
+                        items: unitOptions.entries
+                            .map((e) => DropdownMenuItem(
+                                  value: e.key,
+                                  child: Text(e.value),
+                                ))
+                            .toList(),
+                        onChanged: (v) => setLocal(() => unit = v ?? unit),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    expires == null
+                        ? S.noExpiry
+                        : '${S.expiresOn}: ${_fmtDate(expires!)}',
+                    style: Theme.of(ctx).textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      onPressed: pickDate,
+                      icon: const Icon(Icons.event_outlined, size: 18),
+                      label: Text(
+                        expires == null ? S.setExpiry : S.changeExpiry,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  DropdownButton<String>(
-                    value: unit,
-                    items: unitOptions.entries
-                        .map((e) => DropdownMenuItem(
-                              value: e.key,
-                              child: Text(e.value),
-                            ))
-                        .toList(),
-                    onChanged: (v) => setLocal(() => unit = v ?? unit),
+                  if (expires != null)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        onPressed: () => setLocal(() => expires = null),
+                        child: const Text(S.clearExpiry),
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  Text(
+                    S.duplicateAllowed,
+                    style: Theme.of(ctx)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Theme.of(ctx).hintColor),
                   ),
+                  if (error != null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      error!,
+                      style: TextStyle(
+                        color: Theme.of(ctx).colorScheme.error,
+                      ),
+                    ),
+                  ],
                 ],
               ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(expires == null
-                        ? S.noExpiry
-                        : '${S.expiresOn}: ${_fmtDate(expires!)}'),
-                  ),
-                  TextButton(
-                    onPressed: () async {
-                      final picked = await showDatePicker(
-                        context: ctx,
-                        initialDate: DateTime.now().add(const Duration(days: 7)),
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime.now().add(const Duration(days: 3650)),
-                      );
-                      if (picked != null) setLocal(() => expires = picked);
-                    },
-                    child: const Text(S.expiry),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                S.duplicateAllowed,
-                style: TextStyle(fontSize: 12),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text(S.cancel),
             ),
-            FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text(S.add),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
 
-    if (ok != true) return;
+    if (saved != true) return;
     final qty = double.tryParse(qtyController.text.replaceAll(',', '.'));
     if (qty == null || qty <= 0) return;
 
-    await _db.addFridgeItem(FridgeItem(
-      ingredientId: picked.id!,
+    final item = FridgeItem(
+      id: existing?.id,
+      ingredientId: ingredient.id!,
       // Храним в базовых единицах: 1 кг -> 1000 г, 1 л -> 1000 мл.
       qty: toBase(qty, unit),
       unit: baseUnit(unit),
       expiresOn: expires,
-      addedOn: DateTime.now(),
-    ));
+      addedOn: existing?.addedOn ?? DateTime.now(),
+    );
+
+    if (existing == null) {
+      await _db.addFridgeItem(item);
+    } else {
+      await _db.updateFridgeItem(item);
+    }
     await _load();
   }
 
@@ -181,6 +257,7 @@ class _FridgeScreenState extends State<FridgeScreen> {
                     S.noExpiry,
                 ].join(' · '),
               ),
+              onTap: () => _edit(item),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -262,3 +339,5 @@ class _EmptyState extends StatelessWidget {
 String _fmtDate(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year % 100}';
 
+String _plainQty(double q) =>
+    q == q.roundToDouble() ? q.toInt().toString() : q.toString();

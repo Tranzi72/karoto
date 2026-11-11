@@ -40,7 +40,13 @@ class S {
   static const addProduct = 'Добавить продукт';
   static const expiresOn = 'Годен до';
   static const addedOn = 'Добавлено';
-  static const noExpiry = 'Без срока';
+  static const noExpiry = 'Срок годности не указан';
+  static const setExpiry = 'Указать срок годности...';
+  static const changeExpiry = 'Изменить срок годности...';
+  static const clearExpiry = 'Убрать срок';
+  static const editProduct = 'Изменить продукт';
+  static const duplicateProduct =
+      'Такой продукт с этим сроком годности уже есть в холодильнике.';
   static const duplicateAllowed =
       'Один и тот же продукт можно добавить несколько раз с разными сроками годности.';
   static const expiringSoon = 'Скоро истекает срок';

@@ -390,6 +390,47 @@ class AppDatabase {
     return d.insert('fridge_item', item.toMap());
   }
 
+  Future<void> updateFridgeItem(FridgeItem item) async {
+    final d = await db;
+    await d.update(
+      'fridge_item',
+      item.toMap(),
+      where: 'id = ?',
+      whereArgs: [item.id],
+    );
+  }
+
+  /// Есть ли уже такой продукт с тем же сроком годности (или тоже без срока).
+  /// [exceptId] позволяет исключить редактируемую запись из проверки.
+  Future<bool> fridgeItemExists({
+    required int ingredientId,
+    required DateTime? expiresOn,
+    int? exceptId,
+  }) async {
+    final d = await db;
+    final rows = await d.query(
+      'fridge_item',
+      where: 'ingredient_id = ?',
+      whereArgs: [ingredientId],
+    );
+    bool sameDay(DateTime a, DateTime b) =>
+        a.year == b.year && a.month == b.month && a.day == b.day;
+    for (final row in rows) {
+      final id = row['id'] as int;
+      if (exceptId != null && id == exceptId) continue;
+      final raw = row['expires_on'] as int?;
+      final existing = raw == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(raw);
+      if (existing == null && expiresOn == null) return true;
+      if (existing != null && expiresOn != null &&
+          sameDay(existing, expiresOn)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   Future<void> deleteFridgeItem(int id) async {
     final d = await db;
     await d.delete('fridge_item', where: 'id = ?', whereArgs: [id]);
