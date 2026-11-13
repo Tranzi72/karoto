@@ -32,89 +32,98 @@ class RecipeDetailSheet extends StatelessWidget {
       expand: false,
       initialChildSize: 0.8,
       maxChildSize: 0.95,
-      builder: (context, controller) => Column(
-        children: [
-          Container(
-            width: double.infinity,
-            color: accent,
-            padding: const EdgeInsets.fromLTRB(20, 16, 8, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    recipe.name,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
+      builder: (context, controller) => Material(
+        // Карточка должна быть непрозрачной: под ней затемнённый фон,
+        // и без собственной заливки текст читается поверх него.
+        color: theme.scaffoldBackgroundColor,
+        clipBehavior: Clip.antiAlias,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: accent,
+              padding: const EdgeInsets.fromLTRB(20, 16, 8, 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      recipe.name,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-                if (recipe.temporary)
-                  Container(
-                    margin: const EdgeInsets.only(right: 4),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.22),
-                      borderRadius: BorderRadius.circular(4),
+                  if (recipe.temporary)
+                    Container(
+                      margin: const EdgeInsets.only(right: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: const Text(
+                        S.temporaryRecipe,
+                        style: TextStyle(color: Colors.white, fontSize: 10),
+                      ),
                     ),
-                    child: const Text(
-                      S.temporaryRecipe,
-                      style: TextStyle(color: Colors.white, fontSize: 10),
-                    ),
+                  IconButton(
+                    icon: const Icon(Icons.close, color: Colors.white),
+                    onPressed: () => Navigator.of(context).pop(),
                   ),
-                IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: ListView(
-              controller: controller,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-              children: [
-                if (recipe.cookTimeSeconds != null) ...[
-                  _section(theme, S.cookTime),
-                  Text(formatDuration(recipe.cookTimeSeconds!)),
+            Expanded(
+              child: ListView(
+                controller: controller,
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                children: [
+                  if (recipe.cookTimeSeconds != null) ...[
+                    _section(theme, S.cookTime),
+                    Text(formatDuration(recipe.cookTimeSeconds!)),
+                    const SizedBox(height: 16),
+                  ],
+                  _section(theme, S.ingredients),
+                  const SizedBox(height: 4),
+                  if (lines != null)
+                    for (final line in lines!) _ingredientRow(context, line)
+                  else
+                    for (final ri in recipe.ingredients)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Text('• ${formatQty(ri.qty, ri.unit)}'),
+                      ),
+                  if (recipe.toolIds.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    _section(theme, S.tools),
+                    const SizedBox(height: 6),
+                    _chips([
+                      for (final id in recipe.toolIds) toolNames[id] ?? '—',
+                    ]),
+                  ],
+                  if (recipe.typeIds.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    _section(theme, S.dishTypes),
+                    const SizedBox(height: 6),
+                    _chips([
+                      for (final id in recipe.typeIds) typeNames[id] ?? '—',
+                    ]),
+                  ],
                   const SizedBox(height: 16),
+                  _section(theme, S.steps),
+                  const SizedBox(height: 4),
+                  Text(recipe.steps.trim().isEmpty ? S.noSteps : recipe.steps),
                 ],
-                _section(theme, S.ingredients),
-                const SizedBox(height: 4),
-                if (lines != null)
-                  for (final line in lines!) _ingredientRow(context, line)
-                else
-                  for (final ri in recipe.ingredients)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 3),
-                      child: Text('• ${formatQty(ri.qty, ri.unit)}'),
-                    ),
-                if (recipe.toolIds.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  _section(theme, S.tools),
-                  const SizedBox(height: 6),
-                  _chips([
-                    for (final id in recipe.toolIds) toolNames[id] ?? '—',
-                  ]),
-                ],
-                if (recipe.typeIds.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  _section(theme, S.dishTypes),
-                  const SizedBox(height: 6),
-                  _chips([
-                    for (final id in recipe.typeIds) typeNames[id] ?? '—',
-                  ]),
-                ],
-                const SizedBox(height: 16),
-                _section(theme, S.steps),
-                const SizedBox(height: 4),
-                Text(recipe.steps.trim().isEmpty ? S.noSteps : recipe.steps),
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -154,23 +163,21 @@ class RecipeDetailSheet extends StatelessWidget {
     );
   }
 
-  Widget _section(ThemeData theme, String title) => Text(
-        title,
-        style: theme.textTheme.titleMedium,
-      );
+  Widget _section(ThemeData theme, String title) =>
+      Text(title, style: theme.textTheme.titleMedium);
 
   Widget _chips(List<String> names) => Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        children: [
-          for (final n in names)
-            Chip(
-              label: Text(n),
-              visualDensity: VisualDensity.compact,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-        ],
-      );
+    spacing: 6,
+    runSpacing: 6,
+    children: [
+      for (final n in names)
+        Chip(
+          label: Text(n),
+          visualDensity: VisualDensity.compact,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+    ],
+  );
 }
 
 /// Форматирует длительность: 1 ч 20 м.
