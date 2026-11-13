@@ -12,6 +12,10 @@ class AppDatabase {
   AppDatabase._();
   static final AppDatabase instance = AppDatabase._();
 
+  /// Версия встроенного набора данных. Увеличивайте при изменении
+  /// assets/seed/*.json, чтобы новые записи доехали до существующих установок.
+  static const _seedVersion = 2;
+
   Database? _db;
   Future<Database>? _opening;
 
@@ -46,14 +50,30 @@ class AppDatabase {
         await _createSchema(db);
       },
     );
-    // Засеваем только если база действительно пустая, а не по факту
-    // отсутствия файла: так повторный запуск после сбоя досеет данные.
-    final count = Sqflite.firstIntValue(
-          await database.rawQuery('SELECT COUNT(*) FROM ingredient'),
+    // Засеваем при первом запуске и досеваем при обновлении набора данных.
+    // Версия набора хранится в настройках, поэтому новые рецепты появляются
+    // без переустановки, а уже существующие не дублируются.
+    final seeded = Sqflite.firstIntValue(
+          await database.rawQuery(
+            "SELECT COUNT(*) FROM setting WHERE key = 'seed_version'",
+          ),
         ) ??
         0;
-    if (count == 0) {
+    final storedVersion = seeded == 0
+        ? 0
+        : int.tryParse(
+              (await database.query('setting',
+                      where: "key = 'seed_version'", limit: 1))
+                  .first['value'] as String,
+            ) ??
+            0;
+    if (storedVersion < _seedVersion) {
       await _seed(database);
+      await database.insert(
+        'setting',
+        {'key': 'seed_version', 'value': _seedVersion.toString()},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
     }
     return database;
   }
@@ -138,6 +158,9 @@ class AppDatabase {
     ''');
   }
 
+  /// Идемпотентно засевает встроенный набор данных.
+  /// Вызывается при первом запуске и после повышения [_seedVersion],
+  /// поэтому не должна падать на уже существующих записях.
   Future<void> _seed(Database db) async {
     final ingredients = jsonDecode(
       await rootBundle.loadString('assets/seed/ingredients.json'),
@@ -153,39 +176,68 @@ class AppDatabase {
             as List<dynamic>;
 
     await db.transaction((txn) async {
+      Future<int> idByName(String table, String name) async {
+        final rows =
+            await txn.query(table, where: 'name = ?', whereArgs: [name], limit: 1);
+        return rows.first['id'] as int;
+      }
+
       final ingIds = <String, int>{};
       for (final raw in ingredients) {
         final m = raw as Map<String, dynamic>;
-        final id = await txn.insert('ingredient', {
-          'name': m['name'] as String,
-          'unit': m['unit'] as String,
-          'affordability': m['affordability'] as int,
-          'is_custom': 0,
-        });
-        ingIds[m['id'] as String] = id;
+        final name = m['name'] as String;
+        await txn.insert(
+          'ingredient',
+          {
+            'name': name,
+            'unit': m['unit'] as String,
+            'affordability': m['affordability'] as int,
+            'is_custom': 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+        ingIds[m['id'] as String] = await idByName('ingredient', name);
       }
+
       final toolIds = <String, int>{};
       for (final raw in tools) {
         final m = raw as Map<String, dynamic>;
-        final id = await txn.insert('tool', {
-          'name': m['name'] as String,
-          'is_custom': 0,
-        });
-        toolIds[m['id'] as String] = id;
+        final name = m['name'] as String;
+        await txn.insert(
+          'tool',
+          {'name': name, 'is_custom': 0},
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+        toolIds[m['id'] as String] = await idByName('tool', name);
       }
+
       final typeIds = <String, int>{};
       for (final raw in types) {
         final m = raw as Map<String, dynamic>;
-        final id = await txn.insert('dish_type', {
-          'name': m['name'] as String,
-          'is_custom': 0,
-        });
-        typeIds[m['id'] as String] = id;
+        final name = m['name'] as String;
+        await txn.insert(
+          'dish_type',
+          {'name': name, 'is_custom': 0},
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+        typeIds[m['id'] as String] = await idByName('dish_type', name);
       }
+
       for (final raw in recipes) {
         final m = raw as Map<String, dynamic>;
+        final name = m['name'] as String;
+
+        // Рецепт с таким названием уже есть — не дублируем.
+        final existing = await txn.query(
+          'recipe',
+          where: 'name = ? AND is_custom = 0',
+          whereArgs: [name],
+          limit: 1,
+        );
+        if (existing.isNotEmpty) continue;
+
         final recipeId = await txn.insert('recipe', {
-          'name': m['name'] as String,
+          'name': name,
           'is_custom': 0,
           'temporary': m['temporary'] as int? ?? 1,
           'cook_time_seconds': (m['cook_time_min'] as int?) == null

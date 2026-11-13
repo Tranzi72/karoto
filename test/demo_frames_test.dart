@@ -55,7 +55,12 @@ void main() {
     }
   });
 
-  testWidgets('кадры карточки рецепта', (tester) async {
+  // Это генератор кадров, а не проверка: без --update-goldens он сравнивает
+  // с уже записанными PNG и падает. Пропускаем в обычном прогоне тестов.
+  final renderFrames =
+      Platform.environment['RENDER_DEMO_FRAMES'] == '1';
+
+  testWidgets('кадры карточки рецепта', skip: !renderFrames, (tester) async {
     // Логический размер телефона 360x740 — карточка гарантированно не влезает.
     tester.view.physicalSize = const Size(1080, 1560);
     tester.view.devicePixelRatio = 3.0;
