@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../db/database.dart';
 import '../logic/search.dart';
-import '../logic/units.dart';
 import '../models.dart';
 import '../strings.dart';
+import '../widgets/recipe_detail_sheet.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -21,6 +21,12 @@ class _SearchScreenState extends State<SearchScreen> {
   List<DishType> _types = [];
   List<SearchResult>? _results;
   bool _loading = true;
+
+  // Данные для карточки рецепта.
+  List<FridgeItem> _fridge = [];
+  Map<int, Ingredient> _ingredients = {};
+  Map<int, String> _tools = {};
+  Map<int, String> _typesById = {};
 
   @override
   void initState() {
@@ -43,6 +49,8 @@ class _SearchScreenState extends State<SearchScreen> {
     final fridge = await _db.fridgeItems();
     final owned = await _db.ownedTools();
     final ingredients = await _db.ingredients();
+    final tools = await _db.tools();
+    final types = await _db.dishTypes();
     final byId = {for (final i in ingredients) i.id!: i};
 
     final results = RecipeSearch.run(
@@ -56,6 +64,10 @@ class _SearchScreenState extends State<SearchScreen> {
     if (!mounted) return;
     setState(() {
       _results = results;
+      _fridge = fridge;
+      _ingredients = byId;
+      _tools = {for (final t in tools) t.id!: t.name};
+      _typesById = {for (final t in types) t.id!: t.name};
       _loading = false;
     });
   }
@@ -172,21 +184,28 @@ class _SearchScreenState extends State<SearchScreen> {
                             ),
                           ),
                         ListTile(
-                          title: Text(r.recipe.name),
-                          subtitle: Text(
-                            [
-                              '${r.matchPercent.round()}% ${S.match}',
-                              if (r.missing.isNotEmpty)
-                                '${S.missing}: '
-                                    '${r.missing.map((m) => m.name).join(', ')}',
-                            ].join(' · '),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                          title: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(child: Text(r.recipe.name)),
+                              const SizedBox(width: 12),
+                              Text(
+                                '${r.matchPercent.round()}%',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
+                            ],
                           ),
-                          trailing: r.missing.isEmpty
-                              ? const Icon(Icons.check_circle_outline,
-                                  color: Colors.green)
-                              : null,
+                          subtitle: r.missing.isEmpty
+                              ? null
+                              : Text(
+                                  '${S.missing}: '
+                                  '${r.missing.map((m) => m.name).join(', ')}',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                           onTap: () => _showRecipe(r),
                         ),
                         const Divider(height: 1),
@@ -200,37 +219,20 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _showRecipe(SearchResult result) {
-    final recipe = result.recipe;
+    final lines = RecipeSearch.lines(
+      recipe: result.recipe,
+      fridge: _fridge,
+      ingredientById: _ingredients,
+    );
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (_) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.7,
-        maxChildSize: 0.95,
-        builder: (context, controller) => ListView(
-          controller: controller,
-          padding: const EdgeInsets.all(20),
-          children: [
-            Text(recipe.name,
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text('${result.matchPercent.round()}% ${S.match}'),
-            const SizedBox(height: 16),
-            for (final ri in recipe.ingredients)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Text(
-                  '• ${formatQty(ri.qty, ri.unit)}',
-                ),
-              ),
-            const SizedBox(height: 16),
-            Text(S.steps, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(recipe.steps.isEmpty ? S.noSteps : recipe.steps),
-            const SizedBox(height: 32),
-          ],
-        ),
+      backgroundColor: Colors.transparent,
+      builder: (_) => RecipeDetailSheet(
+        recipe: result.recipe,
+        toolNames: _tools,
+        typeNames: _typesById,
+        lines: lines,
       ),
     );
   }

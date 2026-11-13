@@ -243,3 +243,30 @@ class SearchResult {
   int get missingAffordability =>
       missing.fold<int>(0, (sum, i) => sum + i.affordability);
 }
+
+/// Насколько ингредиент рецепта покрыт холодильником.
+enum IngredientAvailability {
+  /// Есть в достаточном количестве.
+  have,
+
+  /// Есть, но мало или в другой системе измерения.
+  partial,
+
+  /// Нет вообще.
+  missing,
+}
+
+/// Строка ингредиента в карточке рецепта с рассчитанной доступностью.
+class IngredientLine {
+  final Ingredient ingredient;
+  final double qty;
+  final String unit;
+  final IngredientAvailability availability;
+
+  const IngredientLine({
+    required this.ingredient,
+    required this.qty,
+    required this.unit,
+    required this.availability,
+  });
+}

@@ -1,4 +1,5 @@
 import '../models.dart';
+import 'units.dart';
 
 /// Логика подбора рецептов.
 ///
@@ -70,6 +71,91 @@ class RecipeSearch {
     return results;
   }
 
+  /// Раскладывает ингредиенты рецепта по доступности для карточки рецепта.
+  ///
+  /// - зелёный: продукта достаточно;
+  /// - оранжевый: продукт есть, но мало или в другой системе измерения;
+  /// - красный: продукта нет.
+  ///
+  /// Ложки (ст. л./ч. л.) несоизмеримы ни с чем, поэтому для них достаточно
+  /// самого факта наличия продукта в холодильнике.
+  static List<IngredientLine> lines({
+    required Recipe recipe,
+    required List<FridgeItem> fridge,
+    required Map<int, Ingredient> ingredientById,
+  }) {
+    // Суммарное количество по каждому продукту в базовых единицах.
+    final totals = <int, double>{};
+    final units = <int, String>{};
+    final present = <int>{};
+    for (final item in fridge) {
+      present.add(item.ingredientId);
+      final base = baseUnit(item.unit);
+      final existingUnit = units[item.ingredientId];
+      if (existingUnit == null) {
+        units[item.ingredientId] = base;
+        totals[item.ingredientId] = item.qty;
+      } else if (existingUnit == base) {
+        totals[item.ingredientId] = (totals[item.ingredientId] ?? 0) + item.qty;
+      } else {
+        // Разные системы измерения у одного продукта — считаем, что
+        // количество неизвестно, но продукт есть.
+        totals[item.ingredientId] = -1;
+      }
+    }
+
+    return [
+      for (final ri in recipe.ingredients)
+        IngredientLine(
+          ingredient: ingredientById[ri.ingredientId] ??
+              Ingredient(
+                id: ri.ingredientId,
+                name: '—',
+                unit: ri.unit,
+                affordability: 5,
+              ),
+          qty: ri.qty,
+          unit: ri.unit,
+          availability: _availability(
+            ri: ri,
+            present: present,
+            totals: totals,
+            units: units,
+          ),
+        ),
+    ];
+  }
+
+  static IngredientAvailability _availability({
+    required RecipeIngredient ri,
+    required Set<int> present,
+    required Map<int, double> totals,
+    required Map<int, String> units,
+  }) {
+    if (!present.contains(ri.ingredientId)) {
+      return IngredientAvailability.missing;
+    }
+    // Ложки: достаточно факта наличия.
+    if (ri.unit == 'tbsp' || ri.unit == 'tsp') {
+      return IngredientAvailability.have;
+    }
+    final total = totals[ri.ingredientId];
+    final fridgeUnit = units[ri.ingredientId];
+    if (total == null || total < 0) {
+      // Смешанные единицы — точное количество неизвестно.
+      return IngredientAvailability.partial;
+    }
+    final recipeBase = baseUnit(ri.unit);
+    if (fridgeUnit != recipeBase) {
+      // Разные системы измерения (например, штуки против граммов).
+      return IngredientAvailability.partial;
+    }
+    final needed = toBase(ri.qty, ri.unit);
+    return total + 1e-9 >= needed
+        ? IngredientAvailability.have
+        : IngredientAvailability.partial;
+  }
+
   static int _compare(SearchResult a, SearchResult b) {
     // 1. Скоропортящиеся продукты — абсолютный приоритет.
     if (a.usesExpiring != b.usesExpiring) {
@@ -85,8 +171,7 @@ class RecipeSearch {
     }
 
     // 4. Иначе — сначала более дешёвые недостающие продукты.
-    final byCost =
-        a.missingAffordability.compareTo(b.missingAffordability);
+    final byCost = a.missingAffordability.compareTo(b.missingAffordability);
     if (byCost != 0) return byCost;
 
     // 5. Затем по алфавиту.

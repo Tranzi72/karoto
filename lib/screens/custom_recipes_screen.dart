@@ -4,6 +4,7 @@ import '../db/database.dart';
 import '../logic/units.dart';
 import '../models.dart';
 import '../strings.dart';
+import '../widgets/recipe_detail_sheet.dart';
 import 'recipe_form_screen.dart';
 
 class CustomRecipesScreen extends StatefulWidget {
@@ -218,16 +219,4 @@ class _RecipeCard extends StatelessWidget {
             ),
         ],
       );
-}
-
-/// Форматирует длительность: 1 ч 20 м.
-String formatDuration(int seconds) {
-  final d = seconds ~/ 86400;
-  final h = (seconds % 86400) ~/ 3600;
-  final m = (seconds % 3600) ~/ 60;
-  final parts = <String>[];
-  if (d > 0) parts.add('$d${S.days}');
-  if (h > 0) parts.add('$h${S.hours}');
-  if (m > 0 || parts.isEmpty) parts.add('$m${S.minutes}');
-  return parts.join(' ');
 }

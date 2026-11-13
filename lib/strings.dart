@@ -47,6 +47,8 @@ class S {
   static const editProduct = 'Изменить продукт';
   static const duplicateProduct =
       'Такой продукт с этим сроком годности уже есть в холодильнике.';
+  static const searchTool = 'Поиск инвентаря';
+  static const nothingFound = 'Ничего не найдено';
   static const duplicateAllowed =
       'Один и тот же продукт можно добавить несколько раз с разными сроками годности.';
   static const expiringSoon = 'Скоро истекает срок';

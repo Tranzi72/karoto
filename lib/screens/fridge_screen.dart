@@ -284,6 +284,11 @@ class _FridgeScreenState extends State<FridgeScreen> {
                       ),
                     ),
                   IconButton(
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    tooltip: S.editProduct,
+                    onPressed: () => _edit(item),
+                  ),
+                  IconButton(
                     icon: const Icon(Icons.delete_outline),
                     onPressed: () => _delete(item),
                   ),
