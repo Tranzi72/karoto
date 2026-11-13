@@ -5,6 +5,7 @@ import '../models.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/ingredient_picker.dart';
+import '../widgets/karoto_dialog.dart';
 
 class SettingsScreen extends StatefulWidget {
   final Color accent;
@@ -54,59 +55,90 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final nameController = TextEditingController();
     var unit = 'g';
     var affordability = 5.0;
+    String? error;
 
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => AlertDialog(
-          title: const Text(S.newIngredient),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: nameController,
-                autofocus: true,
-                decoration: const InputDecoration(labelText: S.name),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  const Text('${S.unit}: '),
-                  const SizedBox(width: 12),
-                  DropdownButton<String>(
-                    value: unit,
-                    items: unitOptions.entries
-                        .map((e) => DropdownMenuItem(
-                            value: e.key, child: Text(e.value)))
-                        .toList(),
-                    onChanged: (v) => setLocal(() => unit = v ?? unit),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text('${S.affordability}: ${affordability.round()}'),
-              Slider(
-                value: affordability,
-                min: 1,
-                max: 10,
-                divisions: 9,
-                label: affordability.round().toString(),
-                onChanged: (v) => setLocal(() => affordability = v),
-              ),
-              const Text(S.affordabilityHint,
-                  style: TextStyle(fontSize: 11)),
-            ],
-          ),
+        builder: (ctx, setLocal) => KarotoDialog(
+          title: S.newIngredient,
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
               child: const Text(S.cancel),
             ),
             FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
+              onPressed: () {
+                if (nameController.text.trim().isEmpty) {
+                  setLocal(() => error = S.required);
+                  return;
+                }
+                Navigator.of(ctx).pop(true);
+              },
               child: const Text(S.save),
             ),
           ],
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: nameController,
+                  autofocus: true,
+                  decoration: const InputDecoration(labelText: S.name),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    const Text('${S.unit}: '),
+                    const SizedBox(width: 12),
+                    DropdownButton<String>(
+                      value: unit,
+                      items: unitOptions.entries
+                          .map(
+                            (e) => DropdownMenuItem(
+                              value: e.key,
+                              child: Text(e.value),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (v) => setLocal(() => unit = v ?? unit),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  '${S.affordability}: ${affordability.round()}',
+                  style: Theme.of(ctx).textTheme.titleSmall,
+                ),
+                Row(
+                  children: [
+                    const Text('🥕', style: TextStyle(fontSize: 18)),
+                    Expanded(
+                      child: Slider(
+                        value: affordability,
+                        min: 1,
+                        max: 10,
+                        divisions: 9,
+                        label: affordability.round().toString(),
+                        onChanged: (v) => setLocal(() => affordability = v),
+                      ),
+                    ),
+                    const Text('🥩', style: TextStyle(fontSize: 18)),
+                  ],
+                ),
+                if (error != null)
+                  Text(
+                    error!,
+                    style: TextStyle(
+                      color: Theme.of(ctx).colorScheme.error,
+                      fontSize: 12,
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -115,12 +147,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final name = nameController.text.trim();
     if (name.isEmpty) return;
     try {
-      await _db.insertIngredient(Ingredient(
-        name: name,
-        unit: unit,
-        affordability: affordability.round(),
-        isCustom: true,
-      ));
+      await _db.insertIngredient(
+        Ingredient(
+          name: name,
+          unit: unit,
+          affordability: affordability.round(),
+          isCustom: true,
+        ),
+      );
     } catch (_) {
       _snack('Такой ингредиент уже есть');
     }
@@ -134,13 +168,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final controller = TextEditingController();
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: S.name),
-        ),
+      builder: (ctx) => KarotoDialog(
+        title: title,
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -151,6 +180,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: const Text(S.save),
           ),
         ],
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          child: TextField(
+            controller: controller,
+            autofocus: true,
+            decoration: const InputDecoration(labelText: S.name),
+          ),
+        ),
       ),
     );
     if (ok != true) return;
@@ -174,8 +211,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (_loading) {
       return const Center(child: CircularProgressIndicator());
     }
-    final customIngredients =
-        _ingredients.where((i) => i.isCustom).toList();
+    final customIngredients = _ingredients.where((i) => i.isCustom).toList();
     final customTools = _tools.where((t) => t.isCustom).toList();
     final customTypes = _types.where((t) => t.isCustom).toList();
 
@@ -227,7 +263,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             contentPadding: EdgeInsets.zero,
             title: Text(i.name),
             subtitle: Text(
-                '${unitLabel(i.unit)} · ${S.affordability} ${i.affordability}'),
+              '${unitLabel(i.unit)} · ${S.affordability} ${i.affordability}',
+            ),
             trailing: IconButton(
               icon: const Icon(Icons.delete_outline),
               onPressed: () async {
@@ -288,8 +325,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         const SizedBox(height: 24),
         _section(S.notifications),
-        Text(S.notificationsHint,
-            style: Theme.of(context).textTheme.bodySmall),
+        Text(S.notificationsHint, style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 24),
         _section(S.about),
         Text(S.aboutText, style: Theme.of(context).textTheme.bodySmall),
@@ -298,9 +334,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _section(String title) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-      );
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+  );
 
   static const _accentChoices = <Color>[
     KarotoTheme.deepSeaBlue,

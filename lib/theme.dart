@@ -16,28 +16,27 @@ class KarotoTheme {
   static const backgroundStyles = <String, String>{
     'white': 'Белый',
     'dark': 'Тёмный',
-    'sepia': 'Тёплый',
   };
 
-  static ThemeData build({Color accent = deepSeaBlue, String background = 'white'}) {
+  static ThemeData build({
+    Color accent = deepSeaBlue,
+    String background = 'white',
+  }) {
     final isDark = background == 'dark';
-    final bg = switch (background) {
-      'dark' => const Color(0xFF121212),
-      'sepia' => const Color(0xFFF6EFE3),
-      _ => Colors.white,
-    };
+    final bg = background == 'dark' ? const Color(0xFF121212) : Colors.white;
     final fg = isDark ? const Color(0xFFEDEDED) : black;
     final surface = isDark ? const Color(0xFF1E1E1E) : Colors.white;
 
-    final scheme = ColorScheme.fromSeed(
-      seedColor: accent,
-      brightness: isDark ? Brightness.dark : Brightness.light,
-    ).copyWith(
-      primary: accent,
-      onPrimary: Colors.white,
-      surface: surface,
-      onSurface: fg,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: accent,
+          brightness: isDark ? Brightness.dark : Brightness.light,
+        ).copyWith(
+          primary: accent,
+          onPrimary: Colors.white,
+          surface: surface,
+          onSurface: fg,
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -74,13 +73,8 @@ class KarotoTheme {
         backgroundColor: accent,
         foregroundColor: Colors.white,
       ),
-      listTileTheme: ListTileThemeData(
-        textColor: fg,
-        iconColor: fg,
-      ),
-      dividerTheme: DividerThemeData(
-        color: fg.withValues(alpha: 0.12),
-      ),
+      listTileTheme: ListTileThemeData(textColor: fg, iconColor: fg),
+      dividerTheme: DividerThemeData(color: fg.withValues(alpha: 0.12)),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: isDark ? const Color(0xFF262626) : const Color(0xFFF4F6F8),
@@ -88,16 +82,15 @@ class KarotoTheme {
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide.none,
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
       ),
-      textTheme: ThemeData(
-        brightness: isDark ? Brightness.dark : Brightness.light,
-      ).textTheme.apply(
-            fontFamily: 'OpenSans',
-            bodyColor: fg,
-            displayColor: fg,
-          ),
+      textTheme:
+          ThemeData(brightness: isDark ? Brightness.dark : Brightness.light)
+              .textTheme
+              .apply(fontFamily: 'OpenSans', bodyColor: fg, displayColor: fg),
     );
   }
 }

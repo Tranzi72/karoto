@@ -96,10 +96,7 @@ class S {
   static const background = 'Фон';
   static const backgroundWhite = 'Белый';
   static const backgroundDark = 'Тёмный';
-  static const backgroundSepia = 'Тёплый';
   static const affordability = 'Доступность';
-  static const affordabilityHint =
-      '1 — как килограмм моркови, 10 — как килограмм говядины';
   static const newIngredient = 'Новый ингредиент';
   static const newTool = 'Новый инвентарь';
   static const newType = 'Новый тип блюда';
