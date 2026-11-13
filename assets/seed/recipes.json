@@ -1169,6 +1169,160 @@
   ]
  },
  {
+  "id": "r28",
+  "name": "Салат с горчичной заправкой",
+  "is_custom": 0,
+  "temporary": 1,
+  "cook_time_min": 10,
+  "steps": "1. Нарезать огурцы и помидоры, добавить зелень.\n2. Смешать масло, уксус, горчицу и мёд.\n3. Залить заправкой, посолить и перемешать.",
+  "ingredients": [
+   {
+    "ingredient_id": "ogurec",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "uksus",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "gorchica",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "med",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "nozh",
+   "doska",
+   "venchik"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r29",
+  "name": "Маринад для курицы",
+  "is_custom": 0,
+  "temporary": 1,
+  "cook_time_min": 40,
+  "steps": "1. Смешать соевый соус, мёд, чеснок и масло.\n2. Залить курицу маринадом.\n3. Оставить на 30 минут.",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "soevyy_sous",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "med",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "nozh",
+   "doska",
+   "venchik"
+  ],
+  "types": [
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r30",
+  "name": "Соус тартар",
+  "is_custom": 0,
+  "temporary": 1,
+  "cook_time_min": 10,
+  "steps": "1. Мелко нарезать огурец и зелень.\n2. Смешать с майонезом и сметаной.\n3. Добавить горчицу и соль, перемешать.",
+  "ingredients": [
+   {
+    "ingredient_id": "mayonez",
+    "qty": 4,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "ogurec",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "gorchica",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "nozh",
+   "doska",
+   "venchik"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
   "id": "r27",
   "name": "Творожная запеканка",
   "is_custom": 0,

@@ -62,3 +62,6 @@ key.properties
 Sprout.apk
 sprout.apk
 android/build/reports/
+
+# Demo frame output
+test/frames/
