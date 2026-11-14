@@ -5,7 +5,6 @@ import '../models.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/ingredient_picker.dart';
-import '../widgets/affordability_icons.dart';
 import '../widgets/karoto_dialog.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -113,21 +112,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   '${S.affordability}: ${affordability.round()}',
                   style: Theme.of(ctx).textTheme.titleSmall,
                 ),
-                Row(
-                  children: [
-                    const CarrotIcon(size: 20),
-                    Expanded(
-                      child: Slider(
-                        value: affordability,
-                        min: 1,
-                        max: 10,
-                        divisions: 9,
-                        label: affordability.round().toString(),
-                        onChanged: (v) => setLocal(() => affordability = v),
-                      ),
-                    ),
-                    const SteakIcon(size: 20),
-                  ],
+                Slider(
+                  value: affordability,
+                  min: 1,
+                  max: 10,
+                  divisions: 9,
+                  label: affordability.round().toString(),
+                  onChanged: (v) => setLocal(() => affordability = v),
                 ),
                 if (error != null)
                   Text(

@@ -96,7 +96,7 @@ class S {
   static const background = 'Фон';
   static const backgroundWhite = 'Белый';
   static const backgroundDark = 'Тёмный';
-  static const affordability = 'Доступность';
+  static const affordability = 'Дороговизна';
   static const newIngredient = 'Новый ингредиент';
   static const newTool = 'Новый инвентарь';
   static const newType = 'Новый тип блюда';
