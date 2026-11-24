@@ -65,3 +65,6 @@ android/build/reports/
 
 # Demo frame output
 test/frames/
+
+# Local CI secret staging (never commit)
+.ci-secrets/
