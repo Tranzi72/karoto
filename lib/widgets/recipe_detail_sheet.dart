@@ -15,18 +15,26 @@ class RecipeDetailSheet extends StatelessWidget {
   /// Если null — ингредиенты показываются без цветовой разметки.
   final List<IngredientLine>? lines;
 
+  /// Справочник ингредиентов для показа названий, когда [lines] нет
+  /// (например, в базе рецептов).
+  final Map<int, Ingredient> ingredientNames;
+
   const RecipeDetailSheet({
     super.key,
     required this.recipe,
     required this.toolNames,
     required this.typeNames,
     this.lines,
+    this.ingredientNames = const {},
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final accent = theme.colorScheme.primary;
+    // Нижний отступ учитывает системную панель навигации: без него
+    // последние шаги рецепта уходят под неё и не прокручиваются в видимую зону.
+    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
 
     return DraggableScrollableSheet(
       expand: false,
@@ -80,46 +88,52 @@ class RecipeDetailSheet extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: ListView(
+              child: Scrollbar(
                 controller: controller,
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                children: [
-                  if (recipe.cookTimeSeconds != null) ...[
-                    _section(theme, S.cookTime),
-                    Text(formatDuration(recipe.cookTimeSeconds!)),
+                child: ListView(
+                  controller: controller,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(20, 16, 20, 32 + bottomInset),
+                  children: [
+                    if (recipe.cookTimeSeconds != null) ...[
+                      _section(theme, S.cookTime),
+                      Text(formatDuration(recipe.cookTimeSeconds!)),
+                      const SizedBox(height: 16),
+                    ],
+                    _section(theme, S.ingredients),
+                    const SizedBox(height: 4),
+                    if (lines != null)
+                      for (final line in lines!) _ingredientRow(context, line)
+                    else
+                      for (final ri in recipe.ingredients)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          child: Text(_plainLine(ri)),
+                        ),
+                    if (recipe.toolIds.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _section(theme, S.tools),
+                      const SizedBox(height: 6),
+                      _chips([
+                        for (final id in recipe.toolIds) toolNames[id] ?? '—',
+                      ]),
+                    ],
+                    if (recipe.typeIds.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _section(theme, S.dishTypes),
+                      const SizedBox(height: 6),
+                      _chips([
+                        for (final id in recipe.typeIds) typeNames[id] ?? '—',
+                      ]),
+                    ],
                     const SizedBox(height: 16),
+                    _section(theme, S.steps),
+                    const SizedBox(height: 4),
+                    Text(
+                      recipe.steps.trim().isEmpty ? S.noSteps : recipe.steps,
+                    ),
                   ],
-                  _section(theme, S.ingredients),
-                  const SizedBox(height: 4),
-                  if (lines != null)
-                    for (final line in lines!) _ingredientRow(context, line)
-                  else
-                    for (final ri in recipe.ingredients)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 3),
-                        child: Text('• ${formatQty(ri.qty, ri.unit)}'),
-                      ),
-                  if (recipe.toolIds.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    _section(theme, S.tools),
-                    const SizedBox(height: 6),
-                    _chips([
-                      for (final id in recipe.toolIds) toolNames[id] ?? '—',
-                    ]),
-                  ],
-                  if (recipe.typeIds.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    _section(theme, S.dishTypes),
-                    const SizedBox(height: 6),
-                    _chips([
-                      for (final id in recipe.typeIds) typeNames[id] ?? '—',
-                    ]),
-                  ],
-                  const SizedBox(height: 16),
-                  _section(theme, S.steps),
-                  const SizedBox(height: 4),
-                  Text(recipe.steps.trim().isEmpty ? S.noSteps : recipe.steps),
-                ],
+                ),
               ),
             ),
           ],
@@ -161,6 +175,12 @@ class RecipeDetailSheet extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _plainLine(RecipeIngredient ri) {
+    final qty = formatQty(ri.qty, ri.unit);
+    final name = ingredientNames[ri.ingredientId]?.name;
+    return name == null ? '• $qty' : '• $name — $qty';
   }
 
   Widget _section(ThemeData theme, String title) =>

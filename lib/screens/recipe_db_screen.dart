@@ -17,6 +17,7 @@ class _RecipeDbScreenState extends State<RecipeDbScreen> {
   List<Recipe> _recipes = [];
   Map<int, String> _tools = {};
   Map<int, String> _types = {};
+  Map<int, Ingredient> _ingredients = {};
   bool _loading = true;
 
   @override
@@ -29,11 +30,13 @@ class _RecipeDbScreenState extends State<RecipeDbScreen> {
     final recipes = await _db.recipes(custom: false);
     final tools = await _db.tools();
     final types = await _db.dishTypes();
+    final ingredients = await _db.ingredients();
     if (!mounted) return;
     setState(() {
       _recipes = recipes;
       _tools = {for (final t in tools) t.id!: t.name};
       _types = {for (final t in types) t.id!: t.name};
+      _ingredients = {for (final i in ingredients) i.id!: i};
       _loading = false;
     });
   }
@@ -47,6 +50,7 @@ class _RecipeDbScreenState extends State<RecipeDbScreen> {
         recipe: recipe,
         toolNames: _tools,
         typeNames: _types,
+        ingredientNames: _ingredients,
       ),
     );
   }
@@ -72,14 +76,18 @@ class _RecipeDbScreenState extends State<RecipeDbScreen> {
               if (r.temporary)
                 Container(
                   margin: const EdgeInsets.only(left: 8),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.amber.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text(S.temporaryRecipe,
-                      style: TextStyle(fontSize: 10)),
+                  child: const Text(
+                    S.temporaryRecipe,
+                    style: TextStyle(fontSize: 10),
+                  ),
                 ),
             ],
           ),
