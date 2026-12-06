@@ -68,3 +68,6 @@ test/frames/
 
 # Local CI secret staging (never commit)
 .ci-secrets/
+
+# GitVerse runner state (contains runner auth token)
+.runner/
