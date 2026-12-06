@@ -102,5 +102,33 @@
  {
   "id": "tolkushka",
   "name": "Толкушка"
+ },
+ {
+  "id": "miska",
+  "name": "Миска"
+ },
+ {
+  "id": "zharovnya",
+  "name": "Жаровня"
+ },
+ {
+  "id": "mikser",
+  "name": "Миксер"
+ },
+ {
+  "id": "kist",
+  "name": "Кулинарная кисть"
+ },
+ {
+  "id": "formy_keksy",
+  "name": "Формы для кексов"
+ },
+ {
+  "id": "forma_vypechka",
+  "name": "Форма для выпечки"
+ },
+ {
+  "id": "formochki_pechenye",
+  "name": "Формочки для печенья"
  }
 ]

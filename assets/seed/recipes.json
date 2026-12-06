@@ -1,90 +1,11 @@
 [
  {
-  "id": "r01",
-  "name": "Овсяная каша на молоке",
+  "id": "r001",
+  "name": "Ажурные блинчики",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 10,
-  "steps": "1. Довести молоко до кипения.\n2. Всыпать хлопья, варить 7 минут, помешивая.\n3. Добавить соль, сахар и масло, дать постоять 2 минуты.",
-  "ingredients": [
-   {
-    "ingredient_id": "ovsyanka",
-    "qty": 60,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "moloko",
-    "qty": 250,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sahar",
-    "qty": 10,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 2,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_sliv",
-    "qty": 10,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "lopatka"
-  ],
-  "types": [
-   "zavtrak"
-  ]
- },
- {
-  "id": "r02",
-  "name": "Яичница-глазунья",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 5,
-  "steps": "1. Разогреть масло на сковороде.\n2. Аккуратно разбить яйца.\n3. Готовить 3 минуты на среднем огне, посолить.",
-  "ingredients": [
-   {
-    "ingredient_id": "yayca",
-    "qty": 2,
-    "unit": "piece"
-   },
-   {
-    "ingredient_id": "maslo_sliv",
-    "qty": 15,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 2,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "perec_chernyy",
-    "qty": 1,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "skovoroda",
-   "lopatka"
-  ],
-  "types": [
-   "zavtrak"
-  ]
- },
- {
-  "id": "r03",
-  "name": "Омлет с сыром",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 10,
-  "steps": "1. Взбить яйца с молоком и солью.\n2. Вылить на разогретую сковороду.\n3. Посыпать тёртым сыром, накрыть крышкой на 4 минуты.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста соединить все ингредиенты, вода должна быть кипятком\n2. Оставить тесто на 30 минут\n3. Начать выпекать блинчики",
   "ingredients": [
    {
     "ingredient_id": "yayca",
@@ -92,29 +13,44 @@
     "unit": "piece"
    },
    {
-    "ingredient_id": "moloko",
-    "qty": 60,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "syr",
+    "ingredient_id": "sahar",
     "qty": 50,
     "unit": "g"
    },
    {
-    "ingredient_id": "maslo_sliv",
-    "qty": 10,
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 200,
     "unit": "g"
    },
    {
-    "ingredient_id": "sol",
-    "qty": 2,
+    "ingredient_id": "voda",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "soda",
+    "qty": 1,
     "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 80,
+    "unit": "ml"
    }
   ],
   "tools": [
-   "skovoroda",
    "venchik",
+   "skovoroda",
    "lopatka"
   ],
   "types": [
@@ -122,699 +58,161 @@
   ]
  },
  {
-  "id": "r04",
-  "name": "Сырники",
+  "id": "r002",
+  "name": "Арбузный лимонад",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 25,
-  "steps": "1. Смешать творог, яйцо, сахар и ванилин.\n2. Всыпать муку, замесить.\n3. Сформировать лепёшки и обжарить по 3 минуты с каждой стороны.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать арбуз, полить лаймовым соком\n2. Измельчить и процедить\n3. Добавить газированной воды\n4. При подаче в стакан добавить дольку лайма и лёд",
   "ingredients": [
    {
-    "ingredient_id": "tvorog",
-    "qty": 400,
-    "unit": "g"
+    "ingredient_id": "arbuz",
+    "qty": 1,
+    "unit": "kg"
    },
    {
-    "ingredient_id": "yayca",
-    "qty": 1,
+    "ingredient_id": "laym",
+    "qty": 2,
     "unit": "piece"
    },
    {
-    "ingredient_id": "muka",
-    "qty": 60,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sahar",
-    "qty": 40,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "vanilin",
-    "qty": 2,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 30,
-    "unit": "ml"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "skovoroda",
-   "lopatka"
-  ],
-  "types": [
-   "zavtrak",
-   "perekus"
-  ]
- },
- {
-  "id": "r05",
-  "name": "Блины",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 30,
-  "steps": "1. Взбить яйца с сахаром и солью.\n2. Влить молоко, всыпать муку, размешать до однородности.\n3. Жарить тонкие блины по 1 минуте с каждой стороны.",
-  "ingredients": [
-   {
-    "ingredient_id": "muka",
-    "qty": 250,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "moloko",
+    "ingredient_id": "gazirovannaya_voda",
     "qty": 500,
     "unit": "ml"
    },
    {
-    "ingredient_id": "yayca",
-    "qty": 2,
-    "unit": "piece"
-   },
-   {
-    "ingredient_id": "sahar",
-    "qty": 20,
+    "ingredient_id": "led",
+    "qty": 200,
     "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 3,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 30,
-    "unit": "ml"
    }
   ],
   "tools": [
-   "venchik",
-   "skovoroda",
-   "lopatka"
+   "blender",
+   "sito",
+   "doska",
+   "nozh"
   ],
   "types": [
-   "zavtrak",
-   "perekus"
+   "napitok"
   ]
  },
  {
-  "id": "r06",
-  "name": "Борщ",
+  "id": "r003",
+  "name": "Бефстроганов",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 120,
-  "steps": "1. Сварить бульон из говядины, 90 минут.\n2. Добавить картофель и капусту.\n3. Обжарить лук, морковь и свёклу с томатной пастой.\n4. Добавить зажарку в бульон, варить 15 минут.\n5. Подать со сметаной.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать говядину\n2. Смешать говядину, муку, соль и специи в миске\n3. Порционно обжарить до золотистости на масле\n4. Обжарить лук и 2 зубчика чеснока до золотистости на масле\n5. Соединить лук и чеснок с мясом, добавить томатную пасту, сливочное масло и обжарить\n6. Добавить сметану\n7. Добавить воду\n8. Тушить на медленном огне до готовности мяса",
   "ingredients": [
-   {
-    "ingredient_id": "svekla",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kapusta",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kartofel",
-    "qty": 300,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "morkov",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "tomat_pasta",
-    "qty": 40,
-    "unit": "g"
-   },
    {
     "ingredient_id": "govyadina",
-    "qty": 400,
+    "qty": 550,
     "unit": "g"
    },
    {
-    "ingredient_id": "sol",
-    "qty": 5,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "lavr",
-    "qty": 2,
-    "unit": "piece"
-   },
-   {
-    "ingredient_id": "smetana",
-    "qty": 50,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "nozh",
-   "doska",
-   "terka",
-   "polovnik"
-  ],
-  "types": [
-   "obed",
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r07",
-  "name": "Щи из свежей капусты",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 50,
-  "steps": "1. Вскипятить воду.\n2. Добавить нарезанный картофель, варить 10 минут.\n3. Добавить капусту и зажарку из лука с морковью.\n4. Варить 15 минут, посолить.",
-  "ingredients": [
-   {
-    "ingredient_id": "kapusta",
-    "qty": 300,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kartofel",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "morkov",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "voda",
-    "qty": 1500,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 5,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "lavr",
-    "qty": 2,
-    "unit": "piece"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "obed",
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r08",
-  "name": "Куриный суп с лапшой",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 45,
-  "steps": "1. Сварить курицу 25 минут, снимая пену.\n2. Добавить картофель и зажарку.\n3. Через 10 минут всыпать лапшу, варить 5 минут.",
-  "ingredients": [
-   {
-    "ingredient_id": "kurica",
-    "qty": 300,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "makarony",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kartofel",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "morkov",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 60,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "voda",
-    "qty": 1500,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 5,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "obed"
-  ]
- },
- {
-  "id": "r09",
-  "name": "Гречка с маслом",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 25,
-  "steps": "1. Промыть крупу.\n2. Залить водой, посолить, довести до кипения.\n3. Варить под крышкой 15 минут.\n4. Добавить масло.",
-  "ingredients": [
-   {
-    "ingredient_id": "grechka",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "voda",
-    "qty": 400,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "maslo_sliv",
-    "qty": 20,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 3,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya"
-  ],
-  "types": [
-   "obed",
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r10",
-  "name": "Макароны с сыром",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 20,
-  "steps": "1. Отварить макароны в подсоленной воде.\n2. Слить воду.\n3. Смешать с маслом и тёртым сыром.",
-  "ingredients": [
-   {
-    "ingredient_id": "makarony",
-    "qty": 250,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "syr",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_sliv",
-    "qty": 30,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
+    "ingredient_id": "muka",
     "qty": 4,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "durshlag",
-   "terka"
-  ],
-  "types": [
-   "obed",
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r11",
-  "name": "Картофельное пюре",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 30,
-  "steps": "1. Отварить картофель 20 минут.\n2. Слить воду.\n3. Добавить горячее молоко и масло, размять.",
-  "ingredients": [
-   {
-    "ingredient_id": "kartofel",
-    "qty": 800,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "moloko",
-    "qty": 150,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "maslo_sliv",
-    "qty": 50,
-    "unit": "g"
+    "unit": "tbsp"
    },
    {
     "ingredient_id": "sol",
-    "qty": 5,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "tolkushka",
-   "durshlag"
-  ],
-  "types": [
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r12",
-  "name": "Жареная картошка",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 30,
-  "steps": "1. Нарезать картофель соломкой.\n2. Обжарить на разогретом масле 20 минут.\n3. Добавить лук за 5 минут до готовности.",
-  "ingredients": [
-   {
-    "ingredient_id": "kartofel",
-    "qty": 700,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 50,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 5,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "skovoroda",
-   "nozh",
-   "doska",
-   "lopatka"
-  ],
-  "types": [
-   "obed",
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r13",
-  "name": "Салат овощной",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 10,
-  "steps": "1. Нарезать помидоры и огурцы.\n2. Добавить зелень, посолить, заправить маслом.",
-  "ingredients": [
-   {
-    "ingredient_id": "pomidor",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "ogurec",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk_zelenyy",
-    "qty": 30,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 20,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 2,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "zakuska"
-  ]
- },
- {
-  "id": "r14",
-  "name": "Винегрет",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 60,
-  "steps": "1. Отварить свёклу, картофель и морковь.\n2. Остудить и нарезать кубиком.\n3. Добавить капусту и огурец, заправить маслом.",
-  "ingredients": [
-   {
-    "ingredient_id": "svekla",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kartofel",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "morkov",
-    "qty": 150,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "ogurec",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kapusta",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 40,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 3,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "zakuska",
-   "obed"
-  ]
- },
- {
-  "id": "r15",
-  "name": "Куриное филе на сковороде",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 20,
-  "steps": "1. Натереть филе специями.\n2. Обжарить по 6 минут с каждой стороны под крышкой.",
-  "ingredients": [
-   {
-    "ingredient_id": "kurica",
-    "qty": 500,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 30,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "paprika",
-    "qty": 5,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 4,
+    "qty": 1,
     "unit": "g"
    },
    {
     "ingredient_id": "perec_chernyy",
-    "qty": 2,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "skovoroda",
-   "lopatka"
-  ],
-  "types": [
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r16",
-  "name": "Котлеты домашние",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 40,
-  "steps": "1. Замочить хлеб в воде.\n2. Смешать фарш, хлеб, тёртый лук и яйцо.\n3. Сформировать котлеты и обжарить по 5 минут с каждой стороны.",
-  "ingredients": [
-   {
-    "ingredient_id": "farsh",
-    "qty": 500,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "hleb",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "yayca",
     "qty": 1,
-    "unit": "piece"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 5,
     "unit": "g"
    },
    {
-    "ingredient_id": "maslo_rast",
-    "qty": 40,
-    "unit": "ml"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "skovoroda",
-   "nozh",
-   "doska",
-   "lopatka"
-  ],
-  "types": [
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r17",
-  "name": "Плов с курицей",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 60,
-  "steps": "1. Обжарить курицу с луком и морковью.\n2. Всыпать рис, залить водой на 2 см выше крупы.\n3. Тушить под крышкой 25 минут, добавить чеснок.",
-  "ingredients": [
-   {
-    "ingredient_id": "ris",
-    "qty": 300,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kurica",
-    "qty": 500,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "morkov",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 150,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 60,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 6,
+    "ingredient_id": "hlopya_chili",
+    "qty": 1,
     "unit": "g"
    },
    {
     "ingredient_id": "chesnok",
-    "qty": 20,
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 50,
     "unit": "g"
+   },
+   {
+    "ingredient_id": "smetana_20",
+    "qty": 5,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 350,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
    }
   ],
   "tools": [
-   "kastryulya",
-   "nozh",
+   "miska",
+   "zharovnya",
    "doska",
-   "lopatka"
+   "nozh"
   ],
   "types": [
    "obed",
+   "uzhin",
    "osnovnoe"
   ]
  },
  {
-  "id": "r18",
-  "name": "Макароны по-флотски",
+  "id": "r004",
+  "name": "Блинный торт",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 30,
-  "steps": "1. Отварить макароны.\n2. Обжарить фарш с луком.\n3. Смешать и прогреть 3 минуты.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста вместе взбить яйца, сахар, соль, молоко, воду, муку и подсолнечное масло\n2. Испечь блинчики\n3. Для крема вместе взбить сливки, пудру и творожный сыр\n4. Нарезать клубнику маленькими дольками\n5. Чередовать слои блинов и крема + клубники\n6. Убрать в холодильник на несколько часов",
   "ingredients": [
    {
-    "ingredient_id": "makarony",
-    "qty": 300,
-    "unit": "g"
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
    },
    {
-    "ingredient_id": "farsh",
-    "qty": 400,
-    "unit": "g"
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tbsp"
    },
    {
-    "ingredient_id": "luk",
-    "qty": 100,
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 700,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 310,
     "unit": "g"
    },
    {
@@ -823,16 +221,163 @@
     "unit": "ml"
    },
    {
-    "ingredient_id": "sol",
-    "qty": 5,
+    "ingredient_id": "slivki_33",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "saharnaya_pudra",
+    "qty": 130,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tvorozhno_slivochnyy_syr",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "klubnika",
+    "qty": 250,
     "unit": "g"
    }
   ],
   "tools": [
+   "venchik",
+   "miska",
+   "skovoroda",
+   "doska",
+   "nozh",
+   "lopatka"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r005",
+  "name": "Блинчики с зеленью",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Взбить яйца\n2. Влить молоко, добавить соль и сахар, взбить\n3. Добавить муку и разрыхлитель, взбить\n4. Добавить тёртый сыр и измельчённый укроп, перемешать\n5. Обжарить на масле с двух сторон до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 140,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skovoroda",
+   "terka",
+   "venchik",
+   "lopatka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r006",
+  "name": "Борщ",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Говядину отварить\n2. На сковороде стушить нарезанный лук, натёртую морковь и томатную пасту\n3. В бульон добавить картофель нарезанный кубиками, тушеные овощи и тёртую капусту\n4. Добавить лавровый лист, посолить и поперчить, варить до готовности",
+  "ingredients": [
+   {
+    "ingredient_id": "govyadina",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kapusta",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "lavr",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "doska",
    "kastryulya",
    "skovoroda",
-   "durshlag",
-   "lopatka"
+   "terka",
+   "nozh"
   ],
   "types": [
    "obed",
@@ -840,16 +385,220 @@
   ]
  },
  {
-  "id": "r19",
-  "name": "Рыба запечённая",
+  "id": "r007",
+  "name": "Булочки с маком",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 35,
-  "steps": "1. Разогреть духовку до 200 °C.\n2. Выложить рыбу на противень, сбрызнуть лимоном и маслом.\n3. Запекать 25 минут.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Добавить в миску молоко, 5 ст. л сахара, дрожжи, соль, яйцо, муку и взбить\n2. Ввести мягкое сливочное масло, замешать тесто и убрать в тёплое место на 1 час\n3. Для начинки сварить и оставить мак и изюм в кипятке на 10 минут, потом слить воду\n4. Добавить оставшийся сахар, цедру лимона, белок и мёд в начинку, пробить миксером\n5. Тесто разделить на две части и раскатать в прямоугольник\n6. Выложить начинку\n7. Свернуть в рулет, нарезать маленькие рулетики и оставить на 30 минут\n8. Выпекать 20 минут при 180 °C",
   "ingredients": [
    {
-    "ingredient_id": "mintay",
-    "qty": 600,
+    "ingredient_id": "moloko",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "drozhzhi",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mak",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "izyum",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "med",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "venchik",
+   "mikser",
+   "duhovka",
+   "miska",
+   "kastryulya",
+   "skalka"
+  ],
+  "types": [
+   "desert",
+   "zavtrak",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r008",
+  "name": "Ватрушки с сыром и зеленью",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста смешать 200 г творога, яйцо, соль, перец, разрыхлитель и муку\n2. Тесто разделить на четыре части\n3. Сформировать ватрушки с бортиками\n4. Для начинки смешать оставшийся творог, зелень, специи и тёртый сыр\n5. Выложить начинку на ватрушки\n6. Выпекать 15-20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tvorog",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 90,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 10,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "miska",
+   "terka",
+   "protven",
+   "duhovka",
+   "nozh"
+  ],
+  "types": [
+   "zakuska",
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r009",
+  "name": "Винегрет",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить и нарезать картофель, морковь и свеклу\n2. Добавить нарезанный лук и солёный огурец\n3. Добавить квашеную капусту\n4. Посолить и заправить оливковым маслом",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 170,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "svekla",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "solenye_ogurcy",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kvashenaya_kapusta",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "olivkovoe_maslo",
+    "qty": 1.5,
+    "unit": "tbsp"
+   }
+  ],
+  "tools": [
+   "miska",
+   "doska",
+   "kastryulya",
+   "nozh"
+  ],
+  "types": [
+   "salat"
+  ]
+ },
+ {
+  "id": "r010",
+  "name": "Витаминный напиток",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Лимон очистить от кожуры\n2. Смешать ингредиенты в блендере\n3. Заварить кипятком",
+  "ingredients": [
+   {
+    "ingredient_id": "imbir",
+    "qty": 50,
     "unit": "g"
    },
    {
@@ -858,42 +607,2144 @@
     "unit": "piece"
    },
    {
-    "ingredient_id": "maslo_rast",
+    "ingredient_id": "kurkuma",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "med",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "blender",
+   "nozh"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r011",
+  "name": "Горячие бутерброды (1)",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Взбить яйца, обмакнуть хлеб\n2. Отрезать несколько ломтиков сыра, остальное натереть на тёрке\n3. Нарезать колбасу ломтиками\n4. Выложить колбасу и сыр на хлеб, накрыть ещё ломтиком хлеба и посыпать тёртым сыром\n5. Выпекать 15 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kolbasa",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "hleb",
+    "qty": 500,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "venchik",
+   "terka",
+   "duhovka",
+   "protven",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r012",
+  "name": "Горячие бутерброды (2)",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать маслины, петрушку и колбасу\n2. Добавить тёртый сыр\n3. Заправить сметаной и перемешать\n4. Выложить хлеб на противень, ложкой выдавить углубление в мякише\n5. Выложить начинку\n6. Запекать 10 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "olivki",
+    "qty": 45,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kolbasa",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
     "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "hleb",
+    "qty": 400,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "miska",
+   "protven",
+   "duhovka",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r013",
+  "name": "Гречка по-купечески",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать лук и обжарить на подсолнечном масле до мягкости\n2. Добавить фарш и обжаривать пару минут\n3. Добавить натёртую морковь\n4. Добавить томатную пасту и три измельчённых зубчика чеснока\n5. Посолить и поперчить, перемешать\n6. Высыпать промытую гречку, разравнять по поверхности\n7. Залить кипятком\n8. Накрыть крышкой и готовить 15-20 минут или до испарения жидкости",
+  "ingredients": [
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "grechka",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "terka",
+   "skovoroda",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r014",
+  "name": "Грибной крем-суп",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Лук нарезать и обжарить\n2. Добавить нарезанные шампиньоны и картофель\n3. Залить водой и варить до готовности\n4. Пробить блендером и добавить сливки\n5. Добавить специи\n6. Прогреть",
+  "ingredients": [
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "shampinyon",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "slivki_33",
+    "qty": 100,
     "unit": "ml"
    },
    {
     "ingredient_id": "sol",
-    "qty": 5,
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "skovoroda",
+   "blender",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r015",
+  "name": "Гуляш из говядины",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Обжарить говядину на масле\n2. Добавить нарезанный лук и натёртую морковь, жарить около 7 минут\n3. Посолить и поперчить\n4. Добавить томатную пасту и воду\n5. Тушить под крышкой 1 час\n6. В миске соединить муку и 1 ст. л воды, размешать и влить\n7. Добавить лавровый лист и тушить 10 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "govyadina",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "lavr",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "zharovnya",
+   "terka",
+   "doska",
+   "miska",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r016",
+  "name": "Домашнее печенье с кремом",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Замешать тесто (яйца, сахар, соль, какао, мука и разрыхлитель)\n2. Поставить тесто в холодильник на 30 минут\n3. Достать тесто из холодильника и сформировать печенье\n4. Выпекать 12-15 минут при 180 °C\n5. Для крема смешать творожный сыр, сливки и сахарную пудру\n6. Покрыть печенье кремом",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kakao",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "tvorozhno_slivochnyy_syr",
+    "qty": 140,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "slivki",
+    "qty": 20,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "saharnaya_pudra",
+    "qty": 35,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "protven",
+   "duhovka",
+   "venchik"
+  ],
+  "types": [
+   "desert",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r017",
+  "name": "Домашние блинчики",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста смешать все ингредиенты, вода должна быть кипятком\n2. Обжарить блинчики с обеих сторон",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "skovoroda",
+   "lopatka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r018",
+  "name": "Домашний майонез",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Из лимона выдавить 1 ст. л. лимонного сока\n2. Все ингредиенты взбить до густоты в блендере (взбивать примерно минуту)",
+  "ingredients": [
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "gorchica",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "blender"
+  ],
+  "types": [
+   "sous"
+  ]
+ },
+ {
+  "id": "r019",
+  "name": "Драники",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Натереть очищенный картофель, добавить сок лимона\n2. Добавить нарезанный лук\n3. Снять лишнюю жидкость\n4. Добавить яйцо и муку, перемешать\n5. Обжаривать на медленном огне под крышкой до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "miska",
+   "doska",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r020",
+  "name": "Драники с ветчиной и сыром",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Картофель натереть на тёрке и отжать\n2. Добавить яйца и соль\n3. Нарезать и добавить ветчину и сыр\n4. Разогреть сковородку и поставить средний огонь\n5. Жарить на масле 3 минуты на каждой стороне\n6. Оставить на минимальном огне под крышкой на 5 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "vetchina",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "terka",
+   "miska",
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r021",
+  "name": "Жареный картофель с курицей",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Курицу нарезать соломкой, обжаривать на масле 7 минут\n2. Снять мясо со сковороды\n3. Нарезать овощи соломкой, обжаривать 15 минут\n4. Соединить мясо с овощами, добавить специи и измельчённый чеснок\n5. Перемешать, закрыть крышкой и дать настояться 15 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 40,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r022",
+  "name": "Закуска из лаваша",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для начинки нарезать отваренные яйца, крабовые палочки, огурцы, натереть сыр и измельчить зубчик чеснока\n2. Заправить майонезом и перемешать\n3. Выложить на лаваш\n4. Накрыть вторым листом лаваша и свернуть в рулет",
+  "ingredients": [
+   {
+    "ingredient_id": "lavash",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "krabovye_palochki",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ogurec",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "doska",
+   "terka",
+   "miska",
+   "nozh"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r023",
+  "name": "Закуска с крабовыми палочками",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить яйца\n2. Натереть яйца на тёрке\n3. Нарезать огурец вертикально, тонкими слоями\n4. Тонко нарезать крабовые палочки\n5. Смешать плавленный сырок и майонез, смазать лаваш\n6. Выложить огурцы, яйца и крабовые палочки, свернуть и нарезать",
+  "ingredients": [
+   {
+    "ingredient_id": "plavlenyy_syrok",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "ogurec",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "krabovye_palochki",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "lavash",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "doska",
+   "terka",
+   "miska",
+   "nozh"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r024",
+  "name": "Запеканка из лаваша",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Лаваш сложить мелкой гармошкой и положить в форму\n2. Между слоями положить кусочки колбасы\n3. В миске смешать яйца, специи, сливки, тёртый сыр и нарезанный зелёный лук\n4. Залить лаваш смесью\n5. Выпекать 15-20 минут при 200 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "lavash",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kolbasa",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "slivki",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 50,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "terka",
+   "doska",
+   "forma",
+   "duhovka",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r025",
+  "name": "Запеканка с пюре и фаршем",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить картофель до готовности, растолкать в пюре, смешать с молоком и яйцом\n2. На масле обжарить фарш, добавить нарезанный лук, соль, перец и паприку, жарить до готовности\n3. Сметану смешать с двумя измельчёнными зубчиками чеснока и сушёной зеленью\n4. В форму первым слоем выложить пюре, вторым слоем выложить фарш, третьим опять выложить пюре\n5. Верхним слоем выложить сметану, посыпать тёртым сыром\n6. Запекать 20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 1.3,
+    "unit": "kg"
+   },
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
     "unit": "g"
    },
    {
     "ingredient_id": "paprika",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sushenaya_zelen",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "skovoroda",
+   "tolkushka",
+   "forma",
+   "duhovka",
+   "doska",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r026",
+  "name": "Запечённый картофель с сосисками",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать чищенный картофель и сосиски и положить в форму\n2. Добавить сметану, паприку и сушеный чеснок\n3. Добавить тёртый сыр\n4. Выпекать 15-20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
     "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sosiski",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sushenyy_chesnok",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "terka",
+   "doska",
+   "forma",
+   "duhovka",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r027",
+  "name": "Запечённый омлет",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Лаваш распределить по форме\n2. Добавить яйца и творог\n3. Добавить нарезанный томат и зелёный лук\n4. Перемешать и добавить специи\n5. Сверху покрыть тёртым сыром\n6. Выпекать 15-20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "lavash",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tvorog",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "forma",
+   "duhovka",
+   "doska",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r028",
+  "name": "Йогуртовые оладьи",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. В миску налить йогурт, положить яйцо, соду, соль, муку и столовую ложку масла\n2. Взбить венчиком\n3. Обжаривать на масле на небольшом огне",
+  "ingredients": [
+   {
+    "ingredient_id": "sladkiy_yogurt",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "soda",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "skovoroda"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r029",
+  "name": "Йогуртовый десерт без желатина",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Влить в кастрюлю молоко и добавить агар-агар, перемешать до загустения\n2. Добавить сгущёнки\n3. Влить йогурт и готовить на медленном огне 1-2 минуты\n4. Нарезать киви, банан и мандарин и дольками выложить на дно формы\n5. Слоями чередовать нарезанные фрукты и смесь\n6. Убрать в холодильник на 1 час",
+  "ingredients": [
+   {
+    "ingredient_id": "moloko",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "agar_agar",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sguschenka",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yogurt",
+    "qty": 350,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "kivi",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "banan",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mandariny",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "venchik",
+   "forma",
+   "nozh"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r030",
+  "name": "Картофель по-деревенски",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Почистить картофель и нарезать на дольки, переложить в кастрюлю\n2. Добавить специи и соль, полить оливковым маслом\n3. Переложить на противень\n4. Выпекать 25 минут при 220 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 1,
+    "unit": "kg"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sushenyy_chesnok",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "olivkovoe_maslo",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "protven",
+   "kastryulya",
+   "duhovka",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r031",
+  "name": "Картофельные зразы",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Картофель отварить в подсоленной воде\n2. Перетереть в пюре\n3. Добавить яйцо, соль, перец, сушёный чеснок, муку и перемешать\n4. Для начинки обжарить грибы до золотистости\n5. Выложить начинку и сформировать котлеты\n6. Обжарить на масле до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 1,
+    "unit": "kg"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 2.5,
+    "unit": "l"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sushenyy_chesnok",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "griby",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "miska",
+   "tolkushka",
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r032",
+  "name": "Картофельные оладьи с сыром",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Сварить картофель и растолочь в пюре\n2. Добавить яйца, тёртый сыр, соль и перец\n3. Сформировать оладьи\n4. Жарить на масле до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "miska",
+   "tolkushka",
+   "kastryulya",
+   "terka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r033",
+  "name": "Картошка фри",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Картофель нарезать на брусочки\n2. Залить водой на 1 час, после чего промокнуть салфеткой\n3. Добавить муку и специи\n4. Выложить на противень и полить подсолнечным маслом\n5. Запекать 25 минут при 200 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 1,
+    "unit": "kg"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "duhovka",
+   "protven",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r034",
+  "name": "Кекс с овсянкой и бананом",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. В блендере вместе взбить банан, крупу, яйца, разрыхлитель, молоко и сахар\n2. Перелить в небольшую ёмкость для запекания\n3. Добавить кусочки шоколада\n4. Запекать 20-25 минут при 170 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "banan",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ovsyanka",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "shokolad",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "blender",
+   "forma",
+   "duhovka",
+   "nozh"
+  ],
+  "types": [
+   "vypechka",
+   "desert"
+  ]
+ },
+ {
+  "id": "r035",
+  "name": "Клубничный лимонад",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать клубнику\n2. Положить клубнику в блендер, добавить сгущёное молоко\n3. Взбить блендером\n4. Добавить лёд и холодное молоко",
+  "ingredients": [
+   {
+    "ingredient_id": "klubnika",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sguschenka",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "led",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 400,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "blender",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r036",
+  "name": "Кокосовое печенье",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Яичные белки, сахар, соль и кокосовую стружку взбить миксером\n2. Сформировать шарики и выложить на пергамент\n3. Слегка придавить сформированные шарики\n4. Запекать 15-20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kokosovaya_struzhka",
+    "qty": 180,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "mikser",
+   "miska",
+   "protven",
+   "duhovka"
+  ],
+  "types": [
+   "vypechka",
+   "desert"
+  ]
+ },
+ {
+  "id": "r037",
+  "name": "Кокосовый кекс",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать все ингредиенты\n2. Выложить в форму\n3. Выпекать в разогретой духовке 45 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 145,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 125,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kokosovaya_struzhka",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "miska",
+   "forma",
+   "duhovka",
+   "venchik"
+  ],
+  "types": [
+   "vypechka",
+   "desert"
+  ]
+ },
+ {
+  "id": "r038",
+  "name": "Кокосовый торт без выпечки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Добавить в кастрюлю яйцо, сахар, муку и молоко\n2. Варить до загустения\n3. Добавить кокосовую стружку, перемешать и дать смеси остынуть\n4. Окунуть печенье в молоке и выложить на форму\n5. Чередовать слои печенья и полученной смеси\n6. Оставить в холодильнике на ночь",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 1,
+    "unit": "l"
+   },
+   {
+    "ingredient_id": "kokosovaya_struzhka",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pechene",
+    "qty": 500,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "venchik",
+   "forma"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r039",
+  "name": "Коктейль с голубикой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Взбить все ингредиенты в блендере",
+  "ingredients": [
+   {
+    "ingredient_id": "golubika",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morozhenoe",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "blender"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r040",
+  "name": "Коктейль с зефиром",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Налить кефир\n2. Добавить клубнику и зефир, перебить блендером",
+  "ingredients": [
+   {
+    "ingredient_id": "kefir",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "klubnika",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "zefir",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "blender"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r041",
+  "name": "Крабовые котлетки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Натереть сыр и крабовые палочки\n2. Добавить яйца, муку, соль и специи, перемешать\n3. Сформировать котлеты\n4. Обжаривать на масле до золотистой корочки",
+  "ingredients": [
+   {
+    "ingredient_id": "krabovye_palochki",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "terka",
+   "skovoroda",
+   "miska",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r042",
+  "name": "Крабовый салат",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать огурцы\n2. Отварить яйца и нарезать, добавить к огурцам\n3. Нарезать крабовые палочки и зеленый лук\n4. Добавить кукурузу\n5. Добавить специи\n6. Заправить майонезом и перемешать",
+  "ingredients": [
+   {
+    "ingredient_id": "ogurec",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "krabovye_palochki",
+    "qty": 230,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kukuruza_kons",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "doska",
+   "kastryulya",
+   "nozh"
+  ],
+  "types": [
+   "salat",
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r043",
+  "name": "Кукурузная каша",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Промыть кукурузную крупу\n2. Залить водой\n3. Варить, помешивая, до испарения жидкости\n4. Залить молоком, добавить соль и сахар\n5. Варить под крышкой 20 минут\n6. Добавить сливочное масло",
+  "ingredients": [
+   {
+    "ingredient_id": "kukuruznaya_krupa",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r044",
+  "name": "Куриные котлеты",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. К фаршу добавить яйцо и соль\n2. Натереть сыр и добавить\n3. Нарезать лук и добавить\n4. Добавить муку и растопленное сливочное масло, перемешать\n5. Обжарить на масле с двух сторон до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "kurinyy_farsh",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "terka",
+   "doska",
+   "skovoroda",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r045",
+  "name": "Куриный суп",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Куриные бёдра посолить, поперчить и обжарить\n2. Лапшу отварить отдельно до готовности\n3. В кастрюлю добавить тёртую морковь, нарезанный лук и измельчённый зубчик чеснока\n4. Переложить бёдра в кастрюлю, залить водой или бульоном при наличии\n5. Варить 30 минут на слабом огне\n6. Соединить с лапшой",
+  "ingredients": [
+   {
+    "ingredient_id": "kurinye_bedra",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "lapsha_bystrogo_prigotovleniya",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 50,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "skovoroda",
+   "terka",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r046",
+  "name": "Курица по-капитански",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Картофель нарезать кружочками, выложить на противень, добавить специи и подсолнечное масло\n2. Нарезать филе и добавить, также добавить специи\n3. Добавить нарезанный лук и томат\n4. Смазать сметаной\n5. Запекать 40 минут при 180 °C\n6. Посыпать тёртым сыром и запекать еще 5 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sushenyy_chesnok",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "kurica",
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 150,
     "unit": "g"
    }
   ],
   "tools": [
    "duhovka",
    "protven",
+   "doska",
+   "terka",
    "nozh"
   ],
   "types": [
+   "uzhin",
    "osnovnoe"
   ]
  },
  {
-  "id": "r20",
-  "name": "Сырный соус",
+  "id": "r047",
+  "name": "Курица с сыром",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 15,
-  "steps": "1. Растопить масло, добавить муку.\n2. Влить молоко, помешивая.\n3. Добавить сыр и соль, прогреть до загустения.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Яйца отварить и натереть на тёрке\n2. Натереть сыр и добавить к яйцам\n3. Добавить сметану и специи\n4. Разрезать филе на три части\n5. Выложить филе на противень, сверху выложить сырную массу\n6. Выпекать 35 минут при 200 °C",
   "ingredients": [
    {
+    "ingredient_id": "kurica",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
     "ingredient_id": "syr",
-    "qty": 150,
+    "qty": 100,
     "unit": "g"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "terka",
+   "miska",
+   "protven",
+   "duhovka",
+   "doska",
+   "kastryulya",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r048",
+  "name": "Лапша со специями",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать лук и томат, обжарить на масле\n2. Выложить лапшу и залить водой, тушить 5-7 минут под крышкой\n3. Перевернуть и тушить ещё 2 минуты\n4. Добавить яйца\n5. Добавить соль и перец\n6. Тушить до готовности яиц\n7. Подавать с зеленью",
+  "ingredients": [
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "lapsha_bystrogo_prigotovleniya",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r049",
+  "name": "Латте",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Растворимый кофе, сахар и кипяток взбить вместе\n2. Залить горячим молоком",
+  "ingredients": [
+   {
+    "ingredient_id": "rastvorimyy_kofe",
+    "qty": 4,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 300,
+    "unit": "ml"
+   }
+  ],
+  "tools": [],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r050",
+  "name": "Ленивые хачапури",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать яйцо, соль и молоко\n2. Добавить разрыхлитель, муку, опять смешать\n3. Добавить тёртый сыр и брынзу, перемешать\n4. На разогретую сковородку с маслом выложить тесто\n5. Обжарить с двух сторон под крышкой",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
    },
    {
     "ingredient_id": "moloko",
@@ -901,240 +2752,51 @@
     "unit": "ml"
    },
    {
-    "ingredient_id": "maslo_sliv",
-    "qty": 30,
-    "unit": "g"
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
    },
    {
     "ingredient_id": "muka",
-    "qty": 20,
+    "qty": 160,
     "unit": "g"
    },
    {
-    "ingredient_id": "sol",
-    "qty": 2,
+    "ingredient_id": "tertyy_syr",
+    "qty": 100,
     "unit": "g"
+   },
+   {
+    "ingredient_id": "brynza",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
    }
   ],
   "tools": [
-   "kastryulya",
+   "miska",
    "venchik",
-   "terka"
+   "skovoroda"
   ],
   "types": [
-   "osnovnoe"
-  ]
- },
- {
-  "id": "r21",
-  "name": "Компот из яблок",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 20,
-  "steps": "1. Нарезать яблоки.\n2. Вскипятить воду с сахаром.\n3. Добавить яблоки и варить 10 минут.",
-  "ingredients": [
-   {
-    "ingredient_id": "yabloko",
-    "qty": 4,
-    "unit": "piece"
-   },
-   {
-    "ingredient_id": "sahar",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "voda",
-    "qty": 1500,
-    "unit": "ml"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "nozh"
-  ],
-  "types": [
-   "napitok"
-  ]
- },
- {
-  "id": "r22",
-  "name": "Чай с лимоном",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 5,
-  "steps": "1. Вскипятить воду.\n2. Заварить чай, добавить лимон и сахар.",
-  "ingredients": [
-   {
-    "ingredient_id": "voda",
-    "qty": 250,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "limon",
-    "qty": 0.5,
-    "unit": "piece"
-   },
-   {
-    "ingredient_id": "sahar",
-    "qty": 10,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya"
-  ],
-  "types": [
-   "napitok"
-  ]
- },
- {
-  "id": "r23",
-  "name": "Бутерброд с сыром",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 3,
-  "steps": "1. Намазать хлеб маслом.\n2. Положить ломтик сыра.",
-  "ingredients": [
-   {
-    "ingredient_id": "hleb",
-    "qty": 60,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "syr",
-    "qty": 40,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_sliv",
-    "qty": 10,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "perekus",
    "zavtrak"
   ]
  },
  {
-  "id": "r24",
-  "name": "Овощной суп",
+  "id": "r051",
+  "name": "Лепёшка с беконом и омлетом",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 40,
-  "steps": "1. Вскипятить воду.\n2. Добавить картофель и кабачок.\n3. Через 10 минут добавить зажарку из лука и моркови.\n4. Варить 10 минут.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Полоски бекона обжарить на масле\n2. Из яиц сделать омлет\n3. На омлет положить тортилью, далее перевернуть\n4. Добавить бекон и посыпать тёртым сыром\n5. Завернуть",
   "ingredients": [
    {
-    "ingredient_id": "kartofel",
-    "qty": 300,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "morkov",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "kabachok",
+    "ingredient_id": "bekon",
     "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "voda",
-    "qty": 1500,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 5,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 20,
-    "unit": "ml"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "obed"
-  ]
- },
- {
-  "id": "r25",
-  "name": "Гречка с грибами",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 35,
-  "steps": "1. Отварить гречку.\n2. Обжарить лук и грибы 10 минут.\n3. Смешать.",
-  "ingredients": [
-   {
-    "ingredient_id": "grechka",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "shampinyon",
-    "qty": 250,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk",
-    "qty": 100,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
-    "qty": 40,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "sol",
-    "qty": 4,
-    "unit": "g"
-   }
-  ],
-  "tools": [
-   "kastryulya",
-   "skovoroda",
-   "nozh",
-   "doska"
-  ],
-  "types": [
-   "osnovnoe",
-   "obed"
-  ]
- },
- {
-  "id": "r26",
-  "name": "Оладьи",
-  "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 30,
-  "steps": "1. Смешать кефир, яйца и сахар.\n2. Всыпать муку и соду, размешать.\n3. Жарить оладьи по 2 минуты с каждой стороны.",
-  "ingredients": [
-   {
-    "ingredient_id": "kefir",
-    "qty": 400,
-    "unit": "ml"
-   },
-   {
-    "ingredient_id": "muka",
-    "qty": 300,
     "unit": "g"
    },
    {
@@ -1143,24 +2805,24 @@
     "unit": "piece"
    },
    {
-    "ingredient_id": "sahar",
-    "qty": 30,
-    "unit": "g"
+    "ingredient_id": "tortilya",
+    "qty": 1,
+    "unit": "piece"
    },
    {
-    "ingredient_id": "soda",
-    "qty": 5,
+    "ingredient_id": "syr",
+    "qty": 200,
     "unit": "g"
    },
    {
     "ingredient_id": "maslo_rast",
-    "qty": 40,
+    "qty": 25,
     "unit": "ml"
    }
   ],
   "tools": [
-   "venchik",
    "skovoroda",
+   "terka",
    "lopatka"
   ],
   "types": [
@@ -1169,45 +2831,20 @@
   ]
  },
  {
-  "id": "r28",
-  "name": "Салат с горчичной заправкой",
+  "id": "r052",
+  "name": "Лепёшки с ветчиной и зеленью",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 10,
-  "steps": "1. Нарезать огурцы и помидоры, добавить зелень.\n2. Смешать масло, уксус, горчицу и мёд.\n3. Залить заправкой, посолить и перемешать.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста смешать тёплый кефир, яйца, сахар, соль, муку и разрыхлитель\n2. Нарезать кубиками болгарский перец и ветчину и добавить в тесто\n3. Нарезать зелёный лук и натереть сыр, тоже добавить в тесто\n4. Обжарить на сковороде смазанной подсолнечным маслом, на среднем огне под крышкой\n5. Перед тем как перевернуть на другую сторону, смазать лепёшку подсолнечным маслом\n6. Обжарить с другой стороны до готовности",
   "ingredients": [
    {
-    "ingredient_id": "ogurec",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "pomidor",
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "luk_zelenyy",
-    "qty": 30,
-    "unit": "g"
-   },
-   {
-    "ingredient_id": "maslo_rast",
+    "ingredient_id": "yayca",
     "qty": 2,
-    "unit": "tbsp"
+    "unit": "piece"
    },
    {
-    "ingredient_id": "uksus",
-    "qty": 1,
-    "unit": "tbsp"
-   },
-   {
-    "ingredient_id": "gorchica",
-    "qty": 1,
-    "unit": "tsp"
-   },
-   {
-    "ingredient_id": "med",
+    "ingredient_id": "sahar",
     "qty": 1,
     "unit": "tsp"
    },
@@ -1215,77 +2852,750 @@
     "ingredient_id": "sol",
     "qty": 1,
     "unit": "tsp"
+   },
+   {
+    "ingredient_id": "kefir",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "vetchina",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_bolg",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 60,
+    "unit": "ml"
    }
   ],
   "tools": [
-   "nozh",
+   "miska",
+   "venchik",
+   "kist",
+   "skovoroda",
+   "terka",
    "doska",
-   "venchik"
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r053",
+  "name": "Лимонад с клубникой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать клубнику\n2. Добавить листья мяты, сахар и 5 долек лимона\n3. Залить горячей водой\n4. Перемешать и дать настояться",
+  "ingredients": [
+   {
+    "ingredient_id": "klubnika",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "myata",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 400,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "nozh"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r054",
+  "name": "Луковые гренки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать лук и добавить яйцо\n2. Добавить тёртый сыр, соль и муку, перемешать\n3. Намазать на хлеб\n4. Жарить в небольшом количестве масла на хорошо разогретой сковороде на малом огне",
+  "ingredients": [
+   {
+    "ingredient_id": "luk",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tostovyy_hleb",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "doska",
+   "miska",
+   "skovoroda",
+   "terka",
+   "nozh"
   ],
   "types": [
    "zakuska"
   ]
  },
  {
-  "id": "r29",
-  "name": "Маринад для курицы",
+  "id": "r055",
+  "name": "Макароны в сливочном соусе с ветчиной",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 40,
-  "steps": "1. Смешать соевый соус, мёд, чеснок и масло.\n2. Залить курицу маринадом.\n3. Оставить на 30 минут.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить макароны до готовности\n2. Обжарить ветчину на масле\n3. Добавить сливки, соль и воду\n4. Переложить макароны и прогреть в течение 5 минут\n5. Посыпать тёртым сыром",
   "ingredients": [
    {
-    "ingredient_id": "kurica",
-    "qty": 600,
+    "ingredient_id": "makarony",
+    "qty": 200,
     "unit": "g"
    },
    {
-    "ingredient_id": "soevyy_sous",
-    "qty": 3,
-    "unit": "tbsp"
-   },
-   {
-    "ingredient_id": "med",
-    "qty": 1,
-    "unit": "tbsp"
-   },
-   {
-    "ingredient_id": "chesnok",
-    "qty": 2,
-    "unit": "tsp"
-   },
-   {
     "ingredient_id": "maslo_rast",
-    "qty": 1,
-    "unit": "tbsp"
+    "qty": 10,
+    "unit": "ml"
    },
    {
-    "ingredient_id": "perec_chernyy",
+    "ingredient_id": "vetchina",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "slivki",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
     "qty": 1,
-    "unit": "tsp"
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
    }
   ],
   "tools": [
-   "nozh",
+   "skovoroda",
+   "kastryulya",
+   "terka",
    "doska",
-   "venchik"
+   "nozh"
   ],
   "types": [
+   "obed",
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r056",
+  "name": "Макароны по-флотски",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. На масле обжарить фарш до золотистости\n2. Нарезать лук и добавить вместе со специями\n3. Добавить томатную пасту\n4. Тушить под крышкой 10 минут\n5. Отварить макароны и переложить в жаровню\n6. Добавить петрушку",
+  "ingredients": [
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "makarony",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 30,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "zharovnya",
+   "kastryulya",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed",
    "osnovnoe"
   ]
  },
  {
-  "id": "r30",
-  "name": "Соус тартар",
+  "id": "r057",
+  "name": "Малиновое смузи",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 10,
-  "steps": "1. Мелко нарезать огурец и зелень.\n2. Смешать с майонезом и сметаной.\n3. Добавить горчицу и соль, перемешать.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать банан\n2. Все ингредиенты смешать в блендере",
   "ingredients": [
    {
+    "ingredient_id": "banan",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "malina",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "med",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 300,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "doska",
+   "blender"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r058",
+  "name": "Мандариновая газировка",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать мандарины и измельчить в блендере\n2. Переложить и смешать с сахаром и лимонной кислотой\n3. Залить кипятком и перемешать\n4. Убрать в холодильник на 7 часов\n5. Процедить\n6. Разбавить газированной водой",
+  "ingredients": [
+   {
+    "ingredient_id": "mandariny",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "limonnaya_kislota",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "gazirovannaya_voda",
+    "qty": 2.5,
+    "unit": "l"
+   }
+  ],
+  "tools": [
+   "miska",
+   "blender",
+   "sito",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r059",
+  "name": "Мандариновое тирамису",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Сливки взбить до стойкой массы\n2. Смешать с сахарной пудрой и с маскарпоне\n3. Пробить 400 г очищенных мандаринов блендером\n4. Окунуть печенье в получившийся сок\n5. Выложить печенье по краям формы вертикально\n6. Оставшееся печенье чередовать горизонтально вместе с кремом\n7. Украсить дольками мандарина и оставить в холодильнике на ночь",
+  "ingredients": [
+   {
+    "ingredient_id": "slivki_33",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "saharnaya_pudra",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maskarpone",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mandariny",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pechene_savoyardi",
+    "qty": 450,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "blender",
+   "forma",
+   "mikser"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r060",
+  "name": "Маффины с вишней",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать яйца с сахаром\n2. Добавить молоко и растопленное сливочное масло\n3. Всыпать муку и разрыхлитель, взбить\n4. Убрать вишнёвые кости, добавить вишню в тесто\n5. Выложить в формочки\n6. Выпекать 30 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 170,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 90,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "vishnya",
+    "qty": 130,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "formy_keksy",
+   "miska",
+   "duhovka",
+   "venchik"
+  ],
+  "types": [
+   "vypechka",
+   "desert"
+  ]
+ },
+ {
+  "id": "r061",
+  "name": "Мини-панкейки с бананом",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Взбить яйцо венчиком\n2. Добавить муку, разрыхлитель и сметану\n3. Смешать до однородной консистенции\n4. Нарезать банан, полностью обмакнуть кусочки в тесто\n5. Обжаривать на малом огне пока кусочки внутри не начнут шипеть",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 110,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "banan",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "skovoroda",
+   "lopatka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r062",
+  "name": "Мини-пицца",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Слоёное тесто нарезать\n2. Смазать яйцом и кетчупом\n3. Добавить колбасу и маринованные огурцы, нарезанные кубиками\n4. Полить майонезом и добавить тёртый сыр\n5. Выпекать 20 минут при 200 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "sloenoe_testo",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ketchup",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kolbasa",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "marinovannye_ogurcy",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
     "ingredient_id": "mayonez",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kist",
+   "protven",
+   "miska",
+   "doska",
+   "duhovka",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r063",
+  "name": "Намазка с тунцом",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Сварить яйца и тонко нарезать\n2. Добавить нарезанный кубиком огурец\n3. Добавить тунца, сливочный творожный сыр, специи и перемешать",
+  "ingredients": [
+   {
+    "ingredient_id": "ogurec",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tunec",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tvorozhno_slivochnyy_syr",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "doska",
+   "kastryulya",
+   "nozh"
+  ],
+  "types": [
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r064",
+  "name": "Овсяная каша",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Высыпать крупу в кастрюлю, залить кипятком\n2. Варить под крышкой 10 минут\n3. Залить молоком и варить ещё 20 минут\n4. Добавить сливочное масло и сахар, перемешать\n5. Оставить под крышкой на 10 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "ovsyanka",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 350,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r065",
+  "name": "Оладушки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Соединить тёплое молоко, дрожжи, муку, сахар и соль\n2. Поставить в тёплое место на один час\n3. Добавить яйца и взбить, оставить в тёплом месте еще на час\n4. Жарить на раскалённой сковороде с большим количеством масла",
+  "ingredients": [
+   {
+    "ingredient_id": "moloko",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "suhie_drozhzhi",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 55,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "skovoroda"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r066",
+  "name": "Осетинский пирог",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Замешать тесто: мука, дрожжи, вода, сахар, подсолнечное масло\n2. Нарезать лук и ботву\n3. Сделать клубок из теста, накрыть полотенцем и оставить на 8 минут\n4. Смешать брынзу с зеленью, добавить сметану\n5. Раскатать тесто, добавить начинку\n6. Закрыть пирог слоем теста, сделать дырочку посередине\n7. Запекать 10-15 минут при максимальной температуре духовки (250-290 °C)\n8. Смазать пирог сливочным маслом",
+  "ingredients": [
+   {
+    "ingredient_id": "muka",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "suhie_drozhzhi",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
     "qty": 4,
     "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "svekolnaya_botva",
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "brynza",
+    "qty": 350,
+    "unit": "g"
    },
    {
     "ingredient_id": "smetana",
@@ -1293,46 +3603,1604 @@
     "unit": "tbsp"
    },
    {
-    "ingredient_id": "ogurec",
-    "qty": 80,
+    "ingredient_id": "maslo_sliv",
+    "qty": 50,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "duhovka",
+   "miska",
+   "kist",
+   "skalka",
+   "forma_vypechka",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "uzhin",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r067",
+  "name": "Паста с ветчиной и грибами",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Спагетти отварить в подсолённой воде\n2. Чищенные и нарезанные шампиньоны обжарить до испарения жидкости\n3. Добавить ветчину, обжарить до золотистости\n4. Залить сливками, посолить и поперчить, тушить пару минут\n5. Соединить со спагетти\n6. Посыпать тёртым сыром",
+  "ingredients": [
+   {
+    "ingredient_id": "spagetti",
+    "qty": 250,
     "unit": "g"
    },
    {
-    "ingredient_id": "gorchica",
-    "qty": 1,
-    "unit": "tsp"
+    "ingredient_id": "shampinyon",
+    "qty": 400,
+    "unit": "g"
    },
    {
-    "ingredient_id": "luk_zelenyy",
-    "qty": 20,
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "vetchina",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "slivki",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "zharovnya",
+   "doska",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r068",
+  "name": "Пельмени с грибами",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Обжарить пельмени пока не появятся следы\n2. Добавить нарезанный лук, обжаривать 2 минуты\n3. Добавить чищенные и нарезанные шампиньоны, жарить еще 3 минуты\n4. Добавить соль и перец\n5. Добавить сметану, перемешать, томить на малом огне под крышкой примерно 10 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "pelmeni",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "shampinyon",
+    "qty": 200,
     "unit": "g"
    },
    {
     "ingredient_id": "sol",
     "qty": 1,
-    "unit": "tsp"
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "g"
    }
   ],
   "tools": [
-   "nozh",
+   "skovoroda",
    "doska",
-   "venchik"
+   "nozh"
   ],
   "types": [
+   "obed",
+   "uzhin",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r069",
+  "name": "Печенье с шоколадной крошкой и фундуком",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать тёплое сливочное масло, сахар, яйцо, соль и муку\n2. Нарезать фундук и шоколад, добавить в тесто и перемешать\n3. Сформировать шарики и оставить в холодильнике на полчаса\n4. Выпекать 15-20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "temnyy_shokolad",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "funduk",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "protven",
+   "duhovka",
+   "nozh"
+  ],
+  "types": [
+   "desert",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r070",
+  "name": "Пирожки с картошкой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Замешать тесто (молоко должно быть тёплым, добавить 60 мл масла) и убрать его в теплое место на час\n2. Тесто раскатать и вырезать кружочками\n3. Для начинки отварить картофель, выложить в тесто и защипнуть края\n4. Обжаривать на оставшемся масле до золотистой корочки",
+  "ingredients": [
+   {
+    "ingredient_id": "moloko",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "drozhzhi",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 700,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skalka",
+   "skovoroda"
+  ],
+  "types": [
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r071",
+  "name": "Пицца на сковороде",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста смешать яйца, сметану, майонез и муку\n2. Выложить тесто на сковороду с подсолнечным маслом\n3. Смазать томатной пастой\n4. Положить колбасу, сыр, томат и укроп\n5. Готовить на медленном огне под крышкой",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kolbasa",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r072",
+  "name": "Плов",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Обжарить на масле куриное филе\n2. Нарезать морковь и луковицу, добавить к мясу и жарить до золотистости лука\n3. Добавить измельчённый чеснок, соль и перец\n4. Добавить остальные специи\n5. Засыпать рисом и залить водой\n6. Варить под крышкой на малом огне 20-25 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "kurkuma",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "molotyy_krasnyy_perec",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "kumin",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "kurica",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "ris",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 350,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "zharovnya",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r073",
+  "name": "Простой брауни",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Размять бананы\n2. Добавить яйца и какао\n3. Украсить кусочками клубники\n4. Готовить в микроволновке периодами в минуту, пока поверхность не станет твёрдой",
+  "ingredients": [
+   {
+    "ingredient_id": "banan",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kakao",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "klubnika",
+    "qty": 3,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "forma_vypechka",
+   "mikrovolnovka",
+   "nozh"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r074",
+  "name": "Простой десерт",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для крема в миске смешать сметану и сгущенку\n2. Смазать низ формы кремом, выложить слой печенья\n3. Чередовать слои\n4. Убрать в холодильник на ночь\n5. Посыпать крошкой",
+  "ingredients": [
+   {
+    "ingredient_id": "smetana",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "varenaya_sguschenka",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pesochnoe_pechene",
+    "qty": 500,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "forma"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r075",
+  "name": "Простой сэндвич",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. На два ломтика хлеба положить по одному ломтику сыра и ломтику ветчины\n2. На ломтики ветчины опять положить ломтики сыра\n3. У оставшихся ломтиков хлеба вырезать отверстие посередине, положить ломтики на сэндвичи\n4. В отверстия положить тонко нарезанный томат и добавить по яйцу\n5. Посолить, накрыть фольгой, выпекать 15 минут при 180 °C\n6. Снять фольгу и выпекать ещё 5 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "tostovyy_hleb",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "vetchina",
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "protven",
+   "duhovka",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r076",
+  "name": "Простые котлеты",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Картофель очистить, натереть на тёрке, отжать жидкость\n2. Добавить к тёртому картофелю фарш и специи, перемешать\n3. Сформировать котлеты\n4. Обжарить на масле с двух сторон до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "kartofel",
+    "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 450,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sushenyy_chesnok",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "terka",
+   "miska",
+   "skovoroda"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r077",
+  "name": "Рассыпчатое печенье",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. В миску положить яйцо, 70 г сахара, соль, растительное масло и взбить\n2. Добавить разрыхлитель и муку, опять взбить\n3. Сформировать шарики, одну сторону окунуть в оставшийся сахар\n4. На сахарной стороне сделать узор вилкой\n5. Выпекать 10-15 минут при 200 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 70,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "protven",
+   "duhovka"
+  ],
+  "types": [
+   "vypechka",
+   "desert"
+  ]
+ },
+ {
+  "id": "r078",
+  "name": "Рис с овощами и мясным соусом",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. На подсолнечном масле обжарить грудку\n2. После испарения жидкости добавить 1 нарезанный лук, жарить до золотистости\n3. Добавить перец, соль, томатную пасту и 200 мл кипятка\n4. Добавить сливки\n5. Томить на медленном огне под крышкой 25 минут\n6. Добавить пару измельчённых зубчиков чеснока\n7. Отдельно приготовить рис с овощами: на сливочном масле обжарить морковь, лук и половину болгарского перца\n8. Добавить консервированную кукурузу и тщательно промытый рис\n9. Добавить специи и залить кипятком\n10. Томить на медленном огне под крышкой 25 минут\n11. Подавать рис вместе с мясом",
+  "ingredients": [
+   {
+    "ingredient_id": "kurinaya_grudka",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 35,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 500,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "slivki",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "perec_bolg",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kukuruza_kons",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ris",
+    "qty": 200,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "doska",
+   "skovoroda",
+   "nozh"
+  ],
+  "types": [
+   "uzhin",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r079",
+  "name": "Рисовая каша",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Залить рис водой\n2. Варить до испарения жидкости\n3. Добавить молоко\n4. Варить до готовности\n5. Добавить сахар и сливочное масло",
+  "ingredients": [
+   {
+    "ingredient_id": "ris",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 4,
+    "unit": "tbsp"
+   }
+  ],
+  "tools": [
+   "kastryulya"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r080",
+  "name": "Рисовая каша с тыквой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Тыкву отварить до мягкости\n2. Пробить тыкву блендером\n3. Добавить сгущенку и промытый рис\n4. Варить до готовности",
+  "ingredients": [
+   {
+    "ingredient_id": "tykva",
+    "qty": 260,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sguschenka",
+    "qty": 85,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ris",
+    "qty": 130,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "blender",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r081",
+  "name": "Рублёные котлеты",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать филе\n2. Добавить сыр, томат, петрушку, майонез, яйцо, муку, соль, перец и перемешать\n3. Обжарить на масле до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r082",
+  "name": "Салат \"Красное море\"",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать перец и крабовые палочки соломкой\n2. У томата удалить мякоть и тоже нарезать соломкой\n3. Сыр натереть на тёрке\n4. Добавить два измельчённых зубчиков чеснока, заправить майонезом",
+  "ingredients": [
+   {
+    "ingredient_id": "perec_bolg",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "krabovye_palochki",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "terka",
+   "doska",
+   "miska",
+   "nozh"
+  ],
+  "types": [
+   "salat"
+  ]
+ },
+ {
+  "id": "r083",
+  "name": "Салат с ананасами",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить и нарезать куриное филе и яйца\n2. Натереть сыр на терке\n3. Нарезать болгарский перец\n4. Добавить консервированные ананасы и кукурузу\n5. Добавить майонез, зелень и специи, перемешать",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ananas_konservirovannyy",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kukuruza_kons",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "perec_bolg",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 15,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "kastryulya",
+   "terka",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "salat",
    "zakuska"
   ]
  },
  {
-  "id": "r27",
-  "name": "Творожная запеканка",
+  "id": "r084",
+  "name": "Салат с ветчиной и оливками",
   "is_custom": 0,
-  "temporary": 1,
-  "cook_time_min": 60,
-  "steps": "1. Смешать творог, яйца, сахар и муку.\n2. Выложить в форму.\n3. Запекать при 180 °C 40 минут.",
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать ветчину и сыр кубиками\n2. Нарезать оливки половинками\n3. Нарезать болгарский перец\n4. Смешать вместе, добавить 2 измельченных зубчика чеснока\n5. Заправить майонезом и перемешать",
+  "ingredients": [
+   {
+    "ingredient_id": "vetchina",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "olivki",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "perec_bolg",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "salat"
+  ]
+ },
+ {
+  "id": "r085",
+  "name": "Салат с куриным филе и кукурузой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить и нарезать куриное филе и яйца\n2. Нарезать огурцы и добавить в миску\n3. Добавить кукурузу и зелень\n4. Добавить специи и заправить майонезом, перемешать",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ogurec",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kukuruza_kons",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "kastryulya",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "salat",
+   "zakuska"
+  ]
+ },
+ {
+  "id": "r086",
+  "name": "Салат с шампиньонами",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Очистить шампиньоны и жарить до испарения жидкости, добавить соль и перец\n2. Нарезать огурцы, варёные яйца, сыр и зелёный лук, выложить в миску\n3. Выложить шампиньоны в миску и посолить\n4. Заправить майонезом",
+  "ingredients": [
+   {
+    "ingredient_id": "shampinyon",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "ogurec",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 100,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "miska",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "salat",
+   "obed"
+  ]
+ },
+ {
+  "id": "r087",
+  "name": "Селёдка под шубой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Отварить яйца, свеклу, картофель и морковь\n2. Нарезать красный лук и сельдь\n3. Натереть отваренные овощи и яйца\n4. 1 слой - картофель, соль, майонез\n5. 2 слой - сельдь и красный лук\n6. 3 слой - яйца, соль, майонез\n7. 4 слой - морковь, соль, майонез\n8. 5 слой - свекла, соль, майонез",
+  "ingredients": [
+   {
+    "ingredient_id": "krasnyy_luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "seld",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 3,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 5,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "svekla",
+    "qty": 2,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "terka",
+   "miska",
+   "kastryulya",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "salat",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r088",
+  "name": "Сливочная паста с курицей и томатом",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Кусочки филе посыпать мукой\n2. Обжарить на подсолнечном и сливочном масле\n3. Добавить нарезанный лук, обжарить еще 3-5 минут\n4. Добавить специи и перемешать\n5. Добавить нарезанный томат без кожицы и тушить 10 минут\n6. Отварить спагетти\n7. Влить сливки в филе\n8. Добавить пару зубчиков чеснока в филе\n9. Выложить спагетти в сковороду, перемешать",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pomidor",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "spagetti",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "slivki",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 200,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "kastryulya",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "uzhin",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r089",
+  "name": "Соус \"Шашлычный\"",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Очистить чеснок\n2. Все ингредиенты вместе перебить в блендере",
+  "ingredients": [
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 100,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "blender"
+  ],
+  "types": [
+   "sous"
+  ]
+ },
+ {
+  "id": "r090",
+  "name": "Соус Тартар",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Добавить солёные огурцы, 3 зубчика чеснока, укроп и майонез в блендер\n2. Измельчить",
+  "ingredients": [
+   {
+    "ingredient_id": "solenye_ogurcy",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "blender"
+  ],
+  "types": [
+   "sous"
+  ]
+ },
+ {
+  "id": "r091",
+  "name": "Спагетти с сосисками",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать сосиски кружочками и обжарить в сливочном масле, потом снять со сковороды\n2. Обжарить на сливочном масле нарезанный лук и три измельчённых зубчика чеснока вместе\n3. В это же время отварить спагетти\n4. В обжаренный лук и чеснок влить томатный сок и добавить специи\n5. Добавить обжаренные сосиски и спагетти, перемешать\n6. Посыпать нарезанной петрушкой",
+  "ingredients": [
+   {
+    "ingredient_id": "sosiski",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "spagetti",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tomatnyy_sok",
+    "qty": 350,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 30,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "kastryulya",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r092",
+  "name": "Сырная лепёшка",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Натереть сыр\n2. Смешать все ингредиенты вместе\n3. Сформировать лепёшку на пергаменте\n4. Запекать 15 минут при 200 °C",
   "ingredients": [
    {
     "ingredient_id": "tvorog",
-    "qty": 500,
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "terka",
+   "protven",
+   "duhovka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r093",
+  "name": "Сырники",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. В миске смешать творог, яйцо, сахар и муку, добавить немного цедры лимона\n2. Сформировать сырники\n3. Обжарить на масле с двух сторон до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "tvorog",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skovoroda"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r094",
+  "name": "Сырные блинчики",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Натереть сыр\n2. Соединить яйца, кефир, муку, тёртый сыр и добавить зелёный лук\n3. Жарить на разогретой сковородке с маслом",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 4,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kefir",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 110,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk_zelenyy",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 30,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "terka",
+   "venchik",
+   "skovoroda",
+   "lopatka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r095",
+  "name": "Сырные гренки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Натереть сыр\n2. Смешать яйца, тёртый сыр, молоко, соль и зеленый лук\n3. Обмакнуть хлеб в смеси\n4. Запекать 10 минут при 200 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
     "unit": "g"
    },
    {
@@ -1341,18 +5209,788 @@
     "unit": "piece"
    },
    {
-    "ingredient_id": "sahar",
-    "qty": 60,
+    "ingredient_id": "moloko",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
     "unit": "g"
    },
    {
-    "ingredient_id": "muka",
+    "ingredient_id": "luk_zelenyy",
     "qty": 50,
     "unit": "g"
    },
    {
+    "ingredient_id": "tostovyy_hleb",
+    "qty": 500,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "terka",
+   "duhovka",
+   "venchik",
+   "protven",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r096",
+  "name": "Сырный куриный суп",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. На подсолнечном масле обжарить нарезанные лук и морковь\n2. Переложить в кастрюлю\n3. Добавить специи, куриное филе и картофель\n4. Залить водой и варить до готовности\n5. Добавить плавленный сыр и варить ещё 5 минут\n6. Добавить зелень",
+  "ingredients": [
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kurica",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 2,
+    "unit": "l"
+   },
+   {
+    "ingredient_id": "plavlenyy_syrok",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "ukrop",
+    "qty": 20,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "doska",
+   "kastryulya",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r097",
+  "name": "Творожная запеканка",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Соединить творог, яйца, крупу, сахар, разрыхлитель, сливочное масло и изюм\n2. Выложить в форму и смазать сметаной\n3. Выпекать 45 минут при температуре 170-180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "tvorog",
+    "qty": 340,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
     "ingredient_id": "krupa_mannaya",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "izyum",
     "qty": 40,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "smetana",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "forma",
+   "duhovka"
+  ],
+  "types": [
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r098",
+  "name": "Творожно-сырные бублики",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Замешать тесто (творог, яйца, рисовая мука, сыр, разрыхлитель и соль)\n2. Сформировать бублики и посыпать кунжутом\n3. Запекать 30 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "tvorog",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "risovaya_muka",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kunzhut",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "protven",
+   "duhovka",
+   "terka"
+  ],
+  "types": [
+   "zavtrak",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r099",
+  "name": "Творожное печенье",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать творог, яйцо, сахар и подсолнечное масло\n2. Добавить муку и разрыхлитель, замесить однородное тесто\n3. Раскатать тесто, вырезать печенье\n4. Выпекать 12-15 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "tvorog",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 170,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "mikser",
+   "protven",
+   "formochki_pechenye",
+   "duhovka",
+   "skalka"
+  ],
+  "types": [
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r100",
+  "name": "Творожный кекс",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Взбить сливочное масло комнатной температуры\n2. Добавить сахар и взбить\n3. Добавить яйца и взбить\n4. Добавить творог и разрыхлитель, опять взбить\n5. Добавить муку и взбить\n6. Переложить в форму, выпекать 50 минут при 170 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 75,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "tvorog",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 150,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "mikser",
+   "forma",
+   "duhovka"
+  ],
+  "types": [
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r101",
+  "name": "Тефтели с подливой",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Рис отварить в 200 мл кипятка до полуготового состояния\n2. Остудить рис\n3. Фарш смешать с солью и нарезанной половинкой лука\n4. Добавить яйцо, перец и рис\n5. Перемешать и слепить тефтели\n6. На масле обжарить морковь и вторую половинку лука\n7. Добавить муку в обжарку, перемешать и добавить томатную пасту\n8. Залить обжарку водой, добавить лавровый лист и специи по вкусу\n9. Довести соус до кипения\n10. Положить тефтели в соус, накрыть крышкой и готовить на малом огне 25-30 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "ris",
+    "qty": 90,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 1,
+    "unit": "l"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "lavr",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "skovoroda",
+   "miska",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r102",
+  "name": "Тирамису без яиц",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Убедиться что сливки холодные, взбить\n2. Добавить сахарную пудру и ванилин, взбить\n3. Добавить маскарпоне, взбить до плотности\n4. Печенье савоярди опустить в заваренный кофе на пару секунд\n5. Выложить в форму, чередовать печенье и крем\n6. Убрать в холодильник на 6 часов\n7. Посыпать какао",
+  "ingredients": [
+   {
+    "ingredient_id": "slivki_33",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "saharnaya_pudra",
+    "qty": 170,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "vanilin",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maskarpone",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "pechene_savoyardi",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kofe",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "kakao",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "forma",
+   "venchik"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r103",
+  "name": "Тушеный картофель с курицей и овощами",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать куриное филе, морковь, лук и картофель\n2. Добавить все ингредиенты в жаровню\n3. Тушить под крышкой 50 минут",
+  "ingredients": [
+   {
+    "ingredient_id": "kurica",
+    "qty": 700,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "morkov",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chesnok",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kartofel",
+    "qty": 1.3,
+    "unit": "kg"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 2,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tomat_pasta",
+    "qty": 2,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 1.5,
+    "unit": "l"
+   }
+  ],
+  "tools": [
+   "doska",
+   "zharovnya",
+   "nozh"
+  ],
+  "types": [
+   "obed",
+   "osnovnoe"
+  ]
+ },
+ {
+  "id": "r104",
+  "name": "Фаршированные грибы",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Очистить шампиньоны\n2. Положить на противень и выложить в шампиньоны фарш\n3. В миске смешать тёртый сыр с майонезом\n4. Выложить смесь на шампиньоны\n5. Выпекать 15-20 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "shampinyon",
+    "qty": 10,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "syr",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "mayonez",
+    "qty": 1,
+    "unit": "tbsp"
+   }
+  ],
+  "tools": [
+   "doska",
+   "miska",
+   "protven",
+   "duhovka",
+   "terka",
+   "nozh"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r105",
+  "name": "Фрикадельки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать петрушку и лук\n2. В миске перемешать фарш, лук, зелень, яйцо, сухари и специи\n3. Сформировать фрикадельки\n4. Обжарить до золотистости",
+  "ingredients": [
+   {
+    "ingredient_id": "govyazhiy_farsh",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "luk",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "petrushka",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "panirovochnye_suhari",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "perec_chernyy",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 50,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skovoroda",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "obed"
+  ]
+ },
+ {
+  "id": "r106",
+  "name": "Фруктовый салат",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Нарезать фрукты\n2. Заправить йогуртом",
+  "ingredients": [
+   {
+    "ingredient_id": "yabloko",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kivi",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "mandariny",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "banan",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yogurt",
+    "qty": 100,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "salat",
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r107",
+  "name": "Хачапури",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста соединить: яйцо, кефир, муку, подсолнечное масло, разрыхлитель, соль и сахар\n2. Для начинки натереть сулугуни, соединить с яйцом и солью\n3. Само тесто разделить на 4 части и раскатать их в лепёшки\n4. В лепёшки положить начинку, затем скрепить концы у теста и слегка раскатать\n5. Обжаривать на сухой сковороде под крышкой с двух сторон, по пять минут на каждую сторону\n6. После обжарки смазать лепёшки сливочным маслом",
+  "ingredients": [
+   {
+    "ingredient_id": "kefir",
+    "qty": 300,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 3,
+    "unit": "tbsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 450,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "suluguni",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "skovoroda",
+   "terka",
+   "venchik",
+   "skalka",
+   "kist"
+  ],
+  "types": [
+   "uzhin"
+  ]
+ },
+ {
+  "id": "r108",
+  "name": "Хачапури по-аджарски",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Для теста соединить яйцо, молоко, сливочное масло, воду, сахар и соль\n2. Добавить муку и дрожжи, замешивать тесто 10 минут\n3. Убрать в тёплое место на час\n4. Для начинки смешать сулугуни, брынзу и сливки\n5. Разделить тесто на 4 части, раскатать и выложить начинку на края, завернуть лодочкой\n6. Выложить начинку в центр\n7. Выпекать 20 минут при 200 °C\n8. Вытащить из духовки, добавить желток на середину и выпекать ещё минуту при этой же температуре",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 2,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 150,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "drozhzhi",
+    "qty": 7,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "suluguni",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "brynza",
+    "qty": 400,
     "unit": "g"
    },
    {
@@ -1362,13 +6000,646 @@
    }
   ],
   "tools": [
+   "kastryulya",
+   "miska",
    "duhovka",
+   "protven",
+   "terka"
+  ],
+  "types": [
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r109",
+  "name": "Хрустящие сосиски в тесте",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Натереть сыр\n2. Нарезать лаваш шириной в сосиску\n3. Выложить на лаваш сосиску и тёртый сыр, завернуть\n4. В чашку разбить яйца, добавить паприку и соль\n5. Окунуть рулетики в смесь\n6. Обжарить со всех сторон до золотистой корочки",
+  "ingredients": [
+   {
+    "ingredient_id": "syr",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "lavash",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "paprika",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "sosiski",
+    "qty": 7,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "miska",
+   "doska",
+   "terka",
+   "skovoroda",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r110",
+  "name": "Чай с облепихой и яблоком",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Залить облепиху, половинку яблока, имбирь и лимон водой\n2. Довести до кипения\n3. Снять с огня и дать настояться 5 минут\n4. Добавить мёд",
+  "ingredients": [
+   {
+    "ingredient_id": "oblepiha",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "yabloko",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "imbir",
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "med",
+    "qty": 1,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "nozh"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r111",
+  "name": "Чай с чёрной смородиной",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Добавить смородину и дольки фруктов\n2. Добавить палочку корицы\n3. Залить кипятком",
+  "ingredients": [
+   {
+    "ingredient_id": "chernaya_smorodina",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "apelsin",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "greypfrut",
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "korica",
+    "qty": 5,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 500,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "doska",
+   "nozh"
+  ],
+  "types": [
+   "napitok"
+  ]
+ },
+ {
+  "id": "r112",
+  "name": "Черничный чизкейк без выпечки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Измельчить печенье в блендере\n2. Растопить сливочное масло и соединить с крошкой\n3. Сформировать основу и убрать в холодильник\n4. Смешать творожно-сливочный сыр с 2 ст. л лимонного сока и сахарной пудрой\n5. Желатин отдельно залить водой и оставить набухать 10 минут\n6. Растопить желатин, в миску с желатином добавить несколько ст. л. получившегося крема\n7. Вмешать желатин в основную массу\n8. Вмешать чернику в крем\n9. Вытащить основу из холодильника, распределить по ней крем и поставить в холодильник на ночь",
+  "ingredients": [
+   {
+    "ingredient_id": "pechene",
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tvorozhno_slivochnyy_syr",
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "saharnaya_pudra",
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "zhelatin",
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "voda",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "chernika",
+    "qty": 300,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "blender",
+   "venchik",
+   "miska"
+  ],
+  "types": [
+   "desert"
+  ]
+ },
+ {
+  "id": "r113",
+  "name": "Чизкейк",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Измельчить печенье в блендере\n2. Растопить сливочное масло и соединить с крошкой\n3. Высыпать в форму\n4. Сделать ровный слой и бортики, убрать в холодильник\n5. Соединить творожно-сливочный сыр с сахарной пудрой\n6. Добавить яйцо и перемешать, повторить с вторым яйцом\n7. Добавить сливки и сок лимона\n8. Достать форму из холодильника, выложить на неё смесь\n9. Сначала выпекать 10 минут при 200 °C\n10. Убавить до 110 °C, оставить на час",
+  "ingredients": [
+   {
+    "ingredient_id": "pechene",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "tvorozhno_slivochnyy_syr",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "saharnaya_pudra",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "slivki_33",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "limon",
+    "qty": 1,
+    "unit": "piece"
+   }
+  ],
+  "tools": [
+   "blender",
+   "venchik",
    "forma",
+   "duhovka",
+   "miska"
+  ],
+  "types": [
+   "desert",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r114",
+  "name": "Шарлотка",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Тонко нарезать яблоки\n2. Соединить яйца и сахар, добавить муку, разрыхлитель и ванильный сахар\n3. Смазать форму сливочным маслом, выложить на неё тесто\n4. Выложить дольки яблок\n5. Выпекать 30 минут при 190 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "yabloko",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "vanilnyy_sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 25,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "forma",
+   "duhovka",
    "venchik"
   ],
   "types": [
-   "zavtrak",
-   "perekus"
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r115",
+  "name": "Шоколадный брауни",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Растопить шоколад и сливочное масло в первой миске\n2. Добавить во вторую миску яйца, сахар, ванильный сахар, соль, далее взбить\n3. Добавить муки во вторую миску, опять взбить\n4. Добавить содержимое первой миски во вторую, перемешать\n5. Вылить в форму, выпекать 25 минут при 160 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "temnyy_shokolad",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 3,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "vanilnyy_sahar",
+    "qty": 1,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.25,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 90,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "miska",
+   "venchik",
+   "forma",
+   "duhovka"
+  ],
+  "types": [
+   "desert",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r116",
+  "name": "Шоколадный кекс",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать сахар, сливочное масло, какао и молоко\n2. Довести до кипения, постоянно помешивая\n3. Остудить до комнатной температуры\n4. Соединить с яйцами, мукой и разрыхлителем\n5. Выложить в форму\n6. Выпекать 30-40 минут при 180 °C",
+  "ingredients": [
+   {
+    "ingredient_id": "sahar",
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "kakao",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 1.5,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "kastryulya",
+   "venchik",
+   "forma",
+   "duhovka"
+  ],
+  "types": [
+   "vypechka",
+   "desert"
+  ]
+ },
+ {
+  "id": "r117",
+  "name": "Шоколадный фондан",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Растопить шоколад и сливочное масло в первой миске\n2. Во второй миске взбить яйца вместе с сахаром\n3. Добавить в миску остывшую шоколадную массу, взбить\n4. Добавить муку и взбить\n5. Распределить массу в формочки для кексов\n6. Выпекать 7-10 минут при температуре 200 °C\n7. Посыпать пудрой при желании",
+  "ingredients": [
+   {
+    "ingredient_id": "shokolad",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_sliv",
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 40,
+    "unit": "g"
+   }
+  ],
+  "tools": [
+   "formy_keksy",
+   "venchik",
+   "miska",
+   "duhovka"
+  ],
+  "types": [
+   "desert",
+   "vypechka"
+  ]
+ },
+ {
+  "id": "r118",
+  "name": "Шпинатные блинчики",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Мелко нарезать шпинат\n2. Шпинат смешать с яйцом, маслом и молоком\n3. Пробить блендером\n4. Добавить муку и соль, перебить до однородности\n5. Жарить на сухой разогретой сковороде",
+  "ingredients": [
+   {
+    "ingredient_id": "shpinat",
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 1,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "sol",
+    "qty": 0.5,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "blender",
+   "skovoroda",
+   "miska",
+   "doska",
+   "venchik",
+   "nozh",
+   "lopatka"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r119",
+  "name": "Яблочные оладьи",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Яблоки очистить от кожуры и натереть на тёрке\n2. Соединить с остальными ингредиентами\n3. Жарить на масле с двух сторон под крышкой",
+  "ingredients": [
+   {
+    "ingredient_id": "yabloko",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "kefir",
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 0.5,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "soda",
+    "qty": 1,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 25,
+    "unit": "ml"
+   }
+  ],
+  "tools": [
+   "doska",
+   "terka",
+   "skovoroda",
+   "nozh"
+  ],
+  "types": [
+   "zavtrak"
+  ]
+ },
+ {
+  "id": "r120",
+  "name": "Японские панкейки",
+  "is_custom": 0,
+  "temporary": 0,
+  "cook_time_min": null,
+  "steps": "1. Смешать яйца, сахар, молоко и половину муки\n2. Добавить подсолнечное масло, соду и разрыхлитель\n3. Добавить вторую половину муки и опять взбить\n4. Жарить на антипригарной сковороде до появления пузырьков",
+  "ingredients": [
+   {
+    "ingredient_id": "yayca",
+    "qty": 2,
+    "unit": "piece"
+   },
+   {
+    "ingredient_id": "sahar",
+    "qty": 110,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "muka",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "ingredient_id": "moloko",
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "maslo_rast",
+    "qty": 80,
+    "unit": "ml"
+   },
+   {
+    "ingredient_id": "soda",
+    "qty": 0.33,
+    "unit": "tsp"
+   },
+   {
+    "ingredient_id": "razryhlitel",
+    "qty": 2,
+    "unit": "tsp"
+   }
+  ],
+  "tools": [
+   "sito",
+   "venchik",
+   "skovoroda"
+  ],
+  "types": [
+   "desert",
+   "zavtrak"
   ]
  }
 ]

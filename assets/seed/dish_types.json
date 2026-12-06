@@ -22,5 +22,25 @@
  {
   "id": "napitok",
   "name": "Напиток"
+ },
+ {
+  "id": "uzhin",
+  "name": "Ужин"
+ },
+ {
+  "id": "desert",
+  "name": "Десерт"
+ },
+ {
+  "id": "vypechka",
+  "name": "Выпечка"
+ },
+ {
+  "id": "salat",
+  "name": "Салат"
+ },
+ {
+  "id": "sous",
+  "name": "Соус"
  }
 ]

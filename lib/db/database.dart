@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -14,7 +15,7 @@ class AppDatabase {
 
   /// Версия встроенного набора данных. Увеличивайте при изменении
   /// assets/seed/*.json, чтобы новые записи доехали до существующих установок.
-  static const _seedVersion = 2;
+  static const _seedVersion = 3;
 
   Database? _db;
   Future<Database>? _opening;
@@ -38,6 +39,16 @@ class AppDatabase {
         throw error;
       },
     );
+  }
+
+  /// Закрывает базу и сбрасывает кэш, чтобы тест мог «перезапустить»
+  /// приложение поверх того же файла.
+  @visibleForTesting
+  Future<void> closeForTest() async {
+    final existing = _db ?? await _opening;
+    _db = null;
+    _opening = null;
+    await existing?.close();
   }
 
   Future<Database> _open() async {
@@ -180,6 +191,37 @@ class AppDatabase {
         final rows =
             await txn.query(table, where: 'name = ?', whereArgs: [name], limit: 1);
         return rows.first['id'] as int;
+      }
+
+      // Временные встроенные рецепты заменены постоянными — убираем их
+      // у существующих установок. Пользовательские рецепты не трогаем.
+      const temporaryBuiltIns =
+          'SELECT id FROM recipe WHERE is_custom = 0 AND temporary = 1';
+      for (final table in ['recipe_ingredient', 'recipe_tool', 'recipe_type']) {
+        await txn.delete(table, where: 'recipe_id IN ($temporaryBuiltIns)');
+      }
+      await txn.delete('recipe', where: 'is_custom = 0 AND temporary = 1');
+
+      // Встроенные ингредиенты, переименованные в наборе данных, переименовываем
+      // на месте: так продукты в холодильнике остаются привязаны к рецептам,
+      // а не превращаются в дубль со старым названием.
+      for (final raw in ingredients) {
+        final m = raw as Map<String, dynamic>;
+        final formerly = (m['formerly'] as List<dynamic>?) ?? const [];
+        if (formerly.isEmpty) continue;
+        final name = m['name'] as String;
+        final taken = await txn.query('ingredient',
+            where: 'name = ?', whereArgs: [name], limit: 1);
+        if (taken.isNotEmpty) continue;
+        for (final old in formerly) {
+          final renamed = await txn.update(
+            'ingredient',
+            {'name': name},
+            where: 'name = ? AND is_custom = 0',
+            whereArgs: [old as String],
+          );
+          if (renamed > 0) break;
+        }
       }
 
       final ingIds = <String, int>{};
