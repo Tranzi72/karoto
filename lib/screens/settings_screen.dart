@@ -1,7 +1,12 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../db/database.dart';
+import '../logic/backup.dart';
 import '../models.dart';
+import '../notifications.dart';
 import '../strings.dart';
 import '../theme.dart';
 import '../widgets/ingredient_picker.dart';
@@ -198,6 +203,269 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
+  // ---------- Экспорт ----------
+
+  Future<void> _export() async {
+    final kind = await showDialog<BackupKind>(
+      context: context,
+      builder: (ctx) => KarotoDialog(
+        title: S.exportData,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text(S.cancel),
+          ),
+        ],
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            _choiceTile(
+              ctx,
+              icon: Icons.person_outline,
+              title: S.exportUserContent,
+              subtitle: S.exportUserHint,
+              onTap: () => Navigator.of(ctx).pop(BackupKind.userContent),
+            ),
+            _choiceTile(
+              ctx,
+              icon: Icons.inventory_2_outlined,
+              title: S.exportFull,
+              subtitle: S.exportFullHint,
+              onTap: () => Navigator.of(ctx).pop(BackupKind.full),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (kind == null || !mounted) return;
+
+    try {
+      final backup = Backup(_db);
+      final json = await backup.export(kind);
+      final uri = await FilePicker.saveFile(
+        fileName: Backup.fileNameFor(kind),
+        bytes: utf8.encode(json),
+        mimeType: 'application/json',
+        dialogTitle: S.exportData,
+      );
+      if (uri == null) return; // пользователь отменил
+      _snack(S.exportDone);
+    } catch (e) {
+      _snack('${S.exportFailed}: $e');
+    }
+  }
+
+  // ---------- Импорт ----------
+
+  Future<void> _import() async {
+    final kind = await showDialog<BackupKind>(
+      context: context,
+      builder: (ctx) => KarotoDialog(
+        title: S.importData,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text(S.cancel),
+          ),
+        ],
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            _choiceTile(
+              ctx,
+              icon: Icons.playlist_add,
+              title: S.importUserContent,
+              subtitle: S.importUserHint,
+              onTap: () => Navigator.of(ctx).pop(BackupKind.userContent),
+            ),
+            _choiceTile(
+              ctx,
+              icon: Icons.restore,
+              title: S.importFull,
+              subtitle: S.importFullHint,
+              onTap: () => Navigator.of(ctx).pop(BackupKind.full),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (kind == null || !mounted) return;
+
+    // Полный импорт затирает данные — предупреждаем до выбора файла.
+    if (kind == BackupKind.full) {
+      final ok = await _confirm(
+        title: S.importFull,
+        message: S.importFullWarning,
+        confirmLabel: S.importFull,
+      );
+      if (ok != true) return;
+    }
+
+    List<PlatformFile> files;
+    try {
+      files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ['json'],
+        dialogTitle: S.importData,
+      );
+    } catch (e) {
+      _snack('${S.importFailed}: $e');
+      return;
+    }
+    if (files.isEmpty) return;
+
+    try {
+      final bytes = await files.first.readAsBytes();
+      final raw = utf8.decode(bytes);
+      final backup = Backup(_db);
+      final payload = backup.parse(raw, kind);
+
+      final summary = kind == BackupKind.full
+          ? await backup.importFull(payload)
+          : await backup.importAdditive(payload);
+
+      await _afterDataChange();
+      if (!mounted) return;
+      await _showImportSummary(summary);
+    } on BackupException catch (e) {
+      _snack(e.message);
+    } catch (e) {
+      _snack('${S.importFailed}: $e');
+    }
+  }
+
+  // ---------- Удаление ----------
+
+  Future<void> _deleteAll() async {
+    final ok = await _confirm(
+      title: S.deleteData,
+      message: S.deleteWarning,
+      confirmLabel: S.deleteConfirm,
+    );
+    if (ok != true) return;
+
+    await _db.clearUserData();
+    await _afterDataChange();
+    if (!mounted) return;
+    _snack(S.deleteDone);
+  }
+
+  /// Перечитывает экран и подтягивает тему с уведомлениями после
+  /// импорта или удаления.
+  Future<void> _afterDataChange() async {
+    await _load();
+    final accent = await _db.getSetting(KarotoTheme.accentKey);
+    final background = await _db.getSetting(KarotoTheme.backgroundKey);
+    if (accent != null) {
+      widget.onAccentChanged(Color(int.parse(accent)));
+    }
+    if (background != null) {
+      widget.onBackgroundChanged(background);
+    }
+    final items = await _db.fridgeItems();
+    final ingredients = await _db.ingredients();
+    await Notifications.reschedule(
+      items,
+      {for (final i in ingredients) i.id!: i},
+    );
+  }
+
+  Future<bool?> _confirm({
+    required String title,
+    required String message,
+    required String confirmLabel,
+  }) {
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => KarotoDialog(
+        title: title,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text(S.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(confirmLabel),
+          ),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          child: Text(message),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showImportSummary(ImportSummary summary) async {
+    final rows = <String>[];
+    if (summary.ingredients > 0) {
+      rows.add('${S.addedIngredients}: ${summary.ingredients}');
+    }
+    if (summary.tools > 0) rows.add('${S.addedTools}: ${summary.tools}');
+    if (summary.dishTypes > 0) {
+      rows.add('${S.addedTypes}: ${summary.dishTypes}');
+    }
+    if (summary.recipes > 0) rows.add('${S.addedRecipes}: ${summary.recipes}');
+    if (summary.fridgeItems > 0) {
+      rows.add('${S.addedFridge}: ${summary.fridgeItems}');
+    }
+    if (summary.ownedTools > 0) {
+      rows.add('${S.addedOwnedTools}: ${summary.ownedTools}');
+    }
+    if (summary.settingsApplied) rows.add(S.settingsRestored);
+
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => KarotoDialog(
+        title: S.importDone,
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text(S.ok),
+          ),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+          child: rows.isEmpty
+              ? const Text(S.importNothingNew)
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final row in rows)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Text('• $row'),
+                      ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _choiceTile(
+    BuildContext ctx, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(subtitle),
+      onTap: onTap,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_loading) {
@@ -318,6 +586,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: 24),
         _section(S.notifications),
         Text(S.notificationsHint, style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 24),
+        _section(S.dataSection),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.upload_file_outlined),
+          title: const Text(S.exportData),
+          onTap: _export,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.download_outlined),
+          title: const Text(S.importData),
+          onTap: _import,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(
+            Icons.delete_forever_outlined,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          title: Text(
+            S.deleteData,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+          onTap: _deleteAll,
+        ),
         const SizedBox(height: 24),
         _section(S.about),
         Text(S.aboutText, style: Theme.of(context).textTheme.bodySmall),

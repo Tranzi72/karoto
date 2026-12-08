@@ -535,6 +535,52 @@ class AppDatabase {
     await d.delete('fridge_item');
   }
 
+  /// Стирает всё, что создал пользователь: свои рецепты, ингредиенты,
+  /// инвентарь и типы блюд, содержимое холодильника и отметки владения.
+  /// Встроенные справочники и рецепты остаются нетронутыми.
+  Future<void> clearUserData() async {
+    final d = await db;
+    await d.transaction((txn) async {
+      // Связи пользовательских рецептов удаляем до самих рецептов.
+      final custom = await txn.query(
+        'recipe',
+        columns: ['id'],
+        where: 'is_custom = 1',
+      );
+      final ids = custom.map((r) => r['id'] as int).toList();
+      for (final id in ids) {
+        await txn.delete('recipe_ingredient',
+            where: 'recipe_id = ?', whereArgs: [id]);
+        await txn.delete('recipe_tool',
+            where: 'recipe_id = ?', whereArgs: [id]);
+        await txn.delete('recipe_type',
+            where: 'recipe_id = ?', whereArgs: [id]);
+      }
+      await txn.delete('recipe', where: 'is_custom = 1');
+
+      // Ингредиент, на который ссылается встроенный рецепт, удалить нельзя:
+      // это осиротит рецепт. Такие оставляем, остальные пользовательские — убираем.
+      await txn.rawDelete('''
+        DELETE FROM ingredient
+        WHERE is_custom = 1
+          AND id NOT IN (SELECT ingredient_id FROM recipe_ingredient)
+      ''');
+      await txn.rawDelete('''
+        DELETE FROM tool
+        WHERE is_custom = 1
+          AND id NOT IN (SELECT tool_id FROM recipe_tool)
+      ''');
+      await txn.rawDelete('''
+        DELETE FROM dish_type
+        WHERE is_custom = 1
+          AND id NOT IN (SELECT dish_type_id FROM recipe_type)
+      ''');
+
+      await txn.delete('fridge_item');
+      await txn.delete('owned_tool');
+    });
+  }
+
   // ---------- Настройки ----------
 
   Future<String?> getSetting(String key) async {

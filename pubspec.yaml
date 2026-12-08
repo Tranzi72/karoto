@@ -1,7 +1,7 @@
 name: karoto
 description: "Karoto — офлайн-помощник для кухни: виртуальный холодильник, инвентарь и поиск рецептов."
 publish_to: "none"
-version: 0.1.11+12
+version: 0.1.12+13
 
 environment:
   sdk: ^3.13.0
@@ -17,6 +17,7 @@ dependencies:
   flutter_local_notifications: ^19.4.2
   timezone: ^0.10.1
   flutter_timezone: ^4.1.1
+  file_picker: ^13.6.0
 
 dev_dependencies:
   flutter_test:

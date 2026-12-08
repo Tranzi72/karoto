@@ -106,4 +106,48 @@ class S {
   static const about = 'О приложении';
   static const aboutText =
       'Karoto — офлайн-помощник для кухни. Все данные хранятся только на устройстве.';
+
+  // Данные
+  static const dataSection = 'Данные';
+  static const exportData = 'Экспорт данных';
+  static const importData = 'Импорт данных';
+  static const deleteData = 'Удалить данные';
+  static const exportUserContent = 'Экспортировать пользовательский контент';
+  static const exportFull = 'Полный экспорт';
+  static const importUserContent = 'Импорт пользовательского контента';
+  static const importFull = 'Полный импорт';
+  static const exportUserHint =
+      'Свои рецепты, ингредиенты, инвентарь и типы блюд.';
+  static const exportFullHint =
+      'Всё из пользовательского контента плюс настройки, отметки инвентаря '
+      'и содержимое холодильника.';
+  static const importUserHint =
+      'Добавит то, чего ещё нет. Существующие записи не изменит.';
+  static const importFullHint =
+      'Заменит все ваши данные содержимым файла.';
+  static const importFullWarning =
+      'Полный импорт удалит текущие пользовательские данные: свои рецепты, '
+      'ингредиенты, инвентарь, типы блюд, настройки, отметки инвентаря и '
+      'содержимое холодильника. Встроенные рецепты останутся.\n\n'
+      'Продолжить?';
+  static const deleteWarning =
+      'Все ваши данные будут стёрты безвозвратно: свои рецепты, ингредиенты, '
+      'инвентарь, типы блюд, настройки, отметки инвентаря и содержимое '
+      'холодильника. Встроенные рецепты останутся.\n\n'
+      'Если эти данные вам ещё нужны, сначала сделайте экспорт.\n\n'
+      'Удалить всё?';
+  static const deleteConfirm = 'Удалить';
+  static const exportDone = 'Файл сохранён';
+  static const exportFailed = 'Не удалось сохранить файл';
+  static const importFailed = 'Не удалось прочитать файл';
+  static const importDone = 'Импорт завершён';
+  static const importNothingNew = 'Новых данных нет — всё уже было в приложении.';
+  static const deleteDone = 'Данные удалены';
+  static const addedIngredients = 'Ингредиентов';
+  static const addedTools = 'Инвентаря';
+  static const addedTypes = 'Типов блюд';
+  static const addedRecipes = 'Рецептов';
+  static const addedFridge = 'Продуктов в холодильнике';
+  static const addedOwnedTools = 'Отметок инвентаря';
+  static const settingsRestored = 'Настройки восстановлены';
 }
