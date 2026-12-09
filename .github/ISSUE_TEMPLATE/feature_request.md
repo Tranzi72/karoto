@@ -1,23 +1,30 @@
 ---
-name: Feature Request
-about: Suggest an idea or feature for Sprout
+name: Предложение функции
+about: Предложите идею или улучшение
 title: '[FEAT] '
 labels: enhancement
 assignees: ''
 
 ---
 
-### Is your feature request related to a problem? Please describe.
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+### Какую проблему это решает
 
-### Describe the solution you'd like
-A clear and concise description of what you want to happen.
+Опишите ситуацию, в которой текущего поведения не хватает. Например: «неудобно,
+когда ...».
 
-### Describe alternatives you've considered
-A clear and concise description of any alternative solutions or features you've considered.
+### Предлагаемое решение
 
-### UI / UX Mockups or Screenshots
-If applicable, attach design references or mockups.
+Что, по вашему мнению, должно происходить.
 
-### Additional context
-Add any other context or references about the feature request here.
+### Альтернативы
+
+Какие ещё варианты вы рассматривали и почему они хуже.
+
+### Макеты или скриншоты
+
+Если есть наброски интерфейса — приложите.
+
+### Дополнительно
+
+Важно: приложение работает полностью офлайн, без аккаунтов и сетевых запросов.
+Предложения, которым нужен сервер или внешний сервис, противоречат модели проекта.

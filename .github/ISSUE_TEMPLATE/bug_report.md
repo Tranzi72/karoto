@@ -1,31 +1,38 @@
 ---
-name: Bug Report
-about: Create a report to help us improve Sprout
+name: Сообщение об ошибке
+about: Расскажите о проблеме, чтобы мы могли её исправить
 title: '[BUG] '
 labels: bug
 assignees: ''
 
 ---
 
-### Describe the Bug
-A clear and concise description of what the bug is.
+### Что происходит
 
-### Steps to Reproduce
-1. Go to '...'
-2. Tap on '....'
-3. Scroll down to '....'
-4. See error
+Коротко и понятно опишите проблему.
 
-### Expected Behavior
-A clear and concise description of what you expected to happen.
+### Как воспроизвести
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+1. Открыть «...»
+2. Нажать на «...»
+3. Прокрутить до «...»
+4. Увидеть ошибку
 
-### Device Information
-- **Device**: [e.g. Pixel 7, Samsung Galaxy S23, iPhone 14]
-- **OS**: [e.g. Android 14, iOS 17]
-- **App Version**: [e.g. 1.0.0+1]
+### Что ожидалось
 
-### Additional Context
-Add any other context about the problem here (e.g. offline mode, camera permission state).
+Опишите, что должно было произойти.
+
+### Скриншоты
+
+Если есть — приложите скриншот или запись экрана.
+
+### Устройство
+
+- **Модель**: [например, Pixel 7, Samsung Galaxy S23]
+- **Версия Android**: [например, Android 14]
+- **Версия приложения**: [например, 0.1.12+13]
+
+### Дополнительно
+
+Всё, что может помочь: было ли приложение установлено поверх старой версии,
+импортировались ли данные, какие разрешения выданы.

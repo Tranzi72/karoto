@@ -1,46 +1,46 @@
-# Security Policy
+# Безопасность
 
-## Supported Versions
+## Модель угроз
 
-We release patches and security updates for the current major version of the Sprout Recipe App.
+Karoto — полностью офлайн-приложение. У него нет сервера, аккаунтов и сетевых запросов:
+все данные лежат в локальной SQLite на устройстве пользователя. Поэтому классические
+векторы вроде утечки токенов, SSRF или компрометации бэкенда к нему неприменимы —
+компрометировать нечего, кроме самого устройства.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+Что это означает на практике:
 
----
+- **Нет передачи данных наружу.** Приложение не отправляет содержимое холодильника,
+  рецепты или что-либо ещё на внешние сервисы.
+- **Нет секретов в сборке.** В APK не зашито ни одного ключа или токена: обращаться
+  не к чему.
+- **Данные не шифруются.** Это осознанное решение, а не недосмотр: SQLite-файл лежит
+  в приватном каталоге приложения и защищён штатной изоляцией Android. Если на
+  устройстве есть root или включена отладка по USB, данные доступны — как и у любого
+  локального приложения без собственного шифрования.
 
-## Security Architecture & Design Principles
+## Что действительно важно
 
-Sprout is engineered with a strict **Defense in Depth** approach:
+- **Экспорт данных.** Пользователь может выгрузить свои данные в JSON-файл. Этот файл
+  содержит всё, что он ввёл, и дальше живёт своей жизнью — при пересылке он не защищён.
+- **Подпись релиза.** Релизные APK подписываются ключом `karoto-release.jks`. Ключ и
+  пароли не в репозитории; в CI они приходят из секретов. Потеря или утечка ключа —
+  единственный по-настоящему серьёзный инцидент для этого проекта.
 
-1. **Zero Client-Side Secrets**:
-   - AI service API keys (`GEMINI_API_KEY`, `GROQ_API_KEY`) are **never bundled in client binaries** or exposed to client-side reverse engineering.
-   - All AI inference (vision scanning, nutrition breakdown, recipe translation, and culinary substitutions) is routed through secure **Supabase Edge Functions** (`supabase/functions/sprout-ai`), where keys reside safely as server-side environment secrets.
+## Поддерживаемые версии
 
-2. **Row-Level Security (RLS)**:
-   - All database tables in Supabase enforce granular RLS policies.
-   - Client requests use public, publishable anonymous keys (`sb_publishable_...`) that only permit access to authorized rows and public recipe records.
+Обновления безопасности выпускаются для текущей версии. Приложение распространяется
+сайдлоадом, поэтому обновиться можно только установив новый APK поверх старого —
+с тем же ключом подписи.
 
-3. **Secure Local Storage**:
-   - Sensitive user preferences and cached tokens are encrypted on-device via `flutter_secure_storage` (Android Keystore / iOS Keychain).
+## Как сообщить об уязвимости
 
-4. **Input Sanitization & AI Prompt Hardening**:
-   - System prompts in edge functions enforce strict JSON schema output parsing to prevent prompt injection and malformed model hallucination payloads.
+Не открывайте публичный issue, если проблема связана с безопасностью.
 
----
+Напишите мейнтейнеру проекта напрямую (контакт указан в профиле репозитория) и опишите:
 
-## Reporting a Vulnerability
+- что именно позволяет сделать уязвимость;
+- шаги воспроизведения;
+- версию приложения и модель устройства.
 
-If you discover a security vulnerability in Sprout, please follow responsible disclosure:
-
-1. **Do NOT report security issues via public GitHub issues.**
-2. Send an email to the project maintainer at **krishh19.dev@gmail.com** with:
-   - A clear description of the vulnerability.
-   - Steps to reproduce or proof-of-concept (PoC) code.
-   - Potential impact of the issue.
-3. You will receive an acknowledgment within **48 hours**.
-4. We will coordinate a timeline for remediation and public advisory release.
-
-Thank you for helping keep Sprout and our users safe!
+Ответ придёт в течение нескольких дней. Дальше договоримся о сроках исправления и о том,
+когда и как раскрывать информацию публично.

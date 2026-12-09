@@ -1,90 +1,71 @@
-# Contributing to Sprout
+# Участие в разработке Karoto
 
-First off, thank you for considering contributing to **Sprout**! Community contributions help make Sprout the best companion for mindful, delicious cooking.
+Спасибо за интерес к проекту. Karoto — офлайн-приложение для кухни, и любая помощь
+приветствуется: сообщения об ошибках, идеи по интерфейсу, правки в базе рецептов.
 
----
+## С чего начать
 
-## Code of Conduct
+Перед тем как писать код, загляните в документацию:
 
-This project and everyone participating in it is governed by the [Sprout Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+- `docs/spec/Kitchen_App_Spec.md` — что приложение должно делать;
+- `docs/PLAN.md` — принятые архитектурные решения;
+- `BUILD.md` — как собрать APK;
+- `RELEASE.md` — как выпускается версия.
 
----
+## Принципы проекта
 
-## Development Workflow
+Их стоит держать в голове при любой правке:
 
-### 1. Prerequisites
+- **Всё работает офлайн.** Никаких сетевых запросов, аккаунтов, аналитики и внешних API.
+  Если функциональность требует сервера — это не сюда.
+- **Данные пользователя — его данные.** Всё лежит в локальной SQLite на устройстве.
+- **Русский интерфейс.** Строки живут в `lib/strings.dart`, хардкод текста в виджетах не нужен.
+- **Встроенная база — из таблицы.** Рецепты, ингредиенты и инвентарь правятся в
+  `docs/recipes/Recipes_list.xlsx` и импортируются скриптом, а не руками в JSON.
 
-Make sure you have installed:
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (v3.13.0 or higher)
-- [Dart SDK](https://dart.dev/get-dart)
-- Android Studio / VS Code with Flutter extensions
-- [Supabase CLI](https://supabase.com/docs/guides/cli) (optional, for edge function development)
+## Рабочий процесс
 
-### 2. Fork and Clone
+1. Создайте ветку от `main`:
 
-1. Fork the repository on GitHub: `https://github.com/Krishh19/Sprout-Recipe-app`
-2. Clone your fork locally:
    ```bash
-   git clone https://github.com/<your-username>/Sprout-Recipe-app.git
-   cd Sprout-Recipe-app
-   ```
-3. Fetch dependencies:
-   ```bash
-   flutter pub get
+   git checkout -b feature/короткое-название
    ```
 
-### 3. Branching Strategy
+2. Внесите изменения.
+3. Прогоните проверки — ровно их выполняет CI:
 
-Create a feature branch from `main`:
+   ```bash
+   dart analyze --fatal-infos --fatal-warnings
+   flutter test
+   ```
+
+4. Закоммитьте и отправьте ветку, затем откройте pull request в `main`.
+
+Прямые пуши в `main` допустимы для мелких правок документации, но код лучше через PR:
+CI на пуше в `main` всё равно запустит анализ, тесты и сборку.
+
+## Правки во встроенной базе
+
+Встроенные рецепты, ингредиенты, инвентарь и типы блюд живут в таблице
+`docs/recipes/Recipes_list.xlsx`. После правки таблицы пересоберите JSON:
+
 ```bash
-git checkout -b feature/your-feature-name
-# or for bug fixes:
-git checkout -b fix/issue-description
+python3 tool/import_recipes.py
 ```
 
----
+Затем поднимите `_seedVersion` в `lib/db/database.dart` — иначе обновление не доедет
+до уже установленных приложений. Как это работает, описано в комментариях рядом с
+`_seedVersion`.
 
-## Code Quality & Standards
+## Стиль кода
 
-Before opening a pull request, ensure all linting checks and test suites pass:
+- Форматирование — `dart format` (стандартные 80 колонок).
+- Линтер — `analysis_options.yaml`, отступать от него не нужно.
+- Комментарии и названия — по-английски в коде, интерфейс — по-русски.
+- Тесты: `test/` рядом с логикой, которую они покрывают. Для работы с БД в тестах
+  используется `sqflite_common_ffi`.
 
-```bash
-# 1. Run static analysis (must report zero warnings/errors)
-dart analyze
+## Сообщения об ошибках
 
-# 2. Run unit and widget test suite
-flutter test
-
-# 3. Optional: Verify release build compilation
-flutter build apk --release
-```
-
-### Coding Guidelines
-
-- **Architecture**: We follow a clean layered architecture (`lib/core`, `lib/design`, `lib/features`, `lib/models`, `lib/repositories`, `lib/services`).
-- **State Management**: Use `flutter_riverpod` providers for reactive state.
-- **Design Tokens**: Rely on design system constants in `lib/design/` (`SproutColors`, `SproutTextStyles`, `SproutRadii`, `SproutAssets`).
-- **Accessibility**: Ensure tap targets are at least 48x48dp, contrast ratios meet WCAG AA, and interactive controls provide semantic labels.
-- **AI Keys**: Never commit client-side API keys or secrets to git.
-
----
-
-## Submitting Pull Requests
-
-1. Commit your changes with clear, descriptive commit messages following the Conventional Commits specification:
-   ```bash
-   git commit -m "feat(scanner): add auto-focus animation on viewfinder tap"
-   git commit -m "fix(nutrition): handle missing micronutrient fields safely"
-   ```
-2. Push your branch to GitHub:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-3. Open a Pull Request against the `main` branch.
-4. Fill out the PR template with context, screenshots (if UI changes), and testing details.
-
----
-
-## Need Help?
-
-Feel free to open an issue or reach out via GitHub discussions. Happy cooking and coding!
+Присылайте через issue-шаблон: что делали, что ожидали, что получилось, версия
+приложения и модель устройства. Скриншот приветствуется.

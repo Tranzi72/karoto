@@ -1,24 +1,27 @@
-## Description
-Briefly describe the intent and changes introduced in this pull request.
+## Описание
 
-## Type of Change
-- [ ] :bug: Bug fix (non-breaking change which fixes an issue)
-- [ ] :sparkles: New feature (non-breaking change which adds functionality)
-- [ ] :recycle: Refactor / Code quality enhancement
-- [ ] :art: UI / UX design enhancement
-- [ ] :pencil: Documentation update
-- [ ] :zap: Performance improvement
+Коротко: что меняется и зачем.
 
-## Checklist
-- [ ] My code adheres to the project style guidelines.
-- [ ] I have performed a self-review of my own code.
-- [ ] I have commented my code where necessary, particularly in hard-to-understand areas.
-- [ ] `dart analyze` passes with 0 issues.
-- [ ] `flutter test` passes all tests.
-- [ ] New and existing unit/widget tests pass locally with my changes.
-- [ ] I have attached screenshots / screen recordings for UI changes.
+## Тип изменения
 
-## Screenshots (if applicable)
-| Light Mode | Dark Mode |
+- [ ] :bug: Исправление ошибки
+- [ ] :sparkles: Новая функциональность
+- [ ] :recycle: Рефакторинг / качество кода
+- [ ] :art: Интерфейс / UX
+- [ ] :pencil: Документация
+- [ ] :zap: Производительность
+
+## Чек-лист
+
+- [ ] Код соответствует стилю проекта (`dart format`).
+- [ ] Я сам просмотрел свои изменения.
+- [ ] Сложные места прокомментированы.
+- [ ] `dart analyze --fatal-infos --fatal-warnings` проходит без замечаний.
+- [ ] `flutter test` проходит полностью.
+- [ ] Для изменений интерфейса приложены скриншоты или запись экрана.
+
+## Скриншоты (если применимо)
+
+| Светлая тема | Тёмная тема |
 | :---: | :---: |
-| *(Image)* | *(Image)* |
+| *(изображение)* | *(изображение)* |
