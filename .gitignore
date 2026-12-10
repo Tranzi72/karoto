@@ -47,9 +47,6 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Supabase CLI temp files
-supabase/.temp/
-assets/sprout_scan.mp4
 security-audit/
 
 # Security and Credentials
@@ -59,8 +56,6 @@ key.properties
 *.jks
 *.keystore
 *.apk
-Sprout.apk
-sprout.apk
 android/build/reports/
 
 # Demo frame output

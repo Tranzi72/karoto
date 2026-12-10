@@ -7,19 +7,15 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Sprout</string>
+	<string>Karoto</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Sprout uses your microphone so you can control cooking hands-free with voice commands.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Sprout uses speech recognition to understand hands-free cooking commands like next step or repeat.</string>
 	<key>CFBundleName</key>
-	<string>sprout</string>
+	<string>karoto</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

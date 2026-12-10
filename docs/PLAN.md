@@ -3,12 +3,15 @@
 Status: awaiting direction on the open questions at the bottom.
 Spec: `docs/spec/Kitchen_App_Spec.md` (Tranzi, 2026-11-07).
 
-## 1. Relationship to the current template
+## 1. Relationship to the original template
 
-The repo currently holds the Sprout template (MIT, Flutter 3.47). The spec describes a
-different product:
+The repo was bootstrapped from an MIT-licensed Flutter cooking template, which supplied the
+Flutter/Android toolchain, `scripts/build-apk.sh`, the signing setup and CI. That template's
+application code and artwork have since been removed; Karoto's `lib/` and assets are its own.
 
-| | Sprout (current) | Spec (target) |
+The product this repo now implements is fully offline:
+
+| | Template | Karoto (current) |
 | --- | --- | --- |
 | Backend | Supabase + edge functions | none, fully offline |
 | AI | Gemini/Groq vision, substitutions | none |
@@ -16,9 +19,8 @@ different product:
 | Theme | dark glassmorphism | light, white + deep sea blue |
 | Scope | scan/plan/shop/cook-along | fridge, inventory, recipes, search |
 
-Roughly 95% of `lib/` (111 files, ~31k lines) is irrelevant. **Recommendation: keep the
-repository and the build pipeline, delete `lib/` and rebuild.** What we keep is the part that
-actually cost time: the Flutter/Android toolchain, `scripts/build-apk.sh`, signing setup, CI.
+What was kept is the part that actually cost time: the Flutter/Android toolchain,
+`scripts/build-apk.sh`, signing setup, CI.
 
 ## 2. Architecture
 
@@ -70,8 +72,8 @@ from the date the item was added to the fridge to its expiry date.
 
 ## 6. Open questions
 
-1. **App name and package id.** Currently `com.example.sprout` / "Sprout". Needs a real
-   identity before any more work, because it touches Android, iOS, and the launcher icon.
+1. **App name and package id.** Resolved: `com.karoto.app` / "Karoto" on Android, with the
+desktop and web runners renamed to match.
 2. **Git remote.** Forgejo at `codehenilol` was mentioned. Need credentials or a push URL;
    GitHub mirror can follow.
 3. **Seed recipe database.** Do I write 20–30 recipes to start, or build the schema and leave

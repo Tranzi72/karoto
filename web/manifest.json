@@ -1,11 +1,11 @@
 {
-    "name": "sprout",
-    "short_name": "sprout",
+    "name": "karoto",
+    "short_name": "karoto",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Karoto — офлайн-помощник для кухни.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
