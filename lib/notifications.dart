@@ -69,30 +69,30 @@ class Notifications {
     final now = DateTime.now();
     var id = 0;
     for (final item in items) {
-      final when = reminderTimeFor(item, now);
-      if (when == null) continue;
+      final expiry = item.expiresOn;
+      if (expiry == null) continue;
 
       final name = byId[item.ingredientId]?.name ?? 'Продукт';
-      await _plugin.zonedSchedule(
-        id++,
-        'Скоро истекает срок',
-        '$name — срок годности истекает ${_fmt(item.expiresOn!)}.',
-        tz.TZDateTime.from(when, tz.local),
-        const NotificationDetails(
-          android: AndroidNotificationDetails(
-            _channelId,
-            'Сроки годности',
-            channelDescription: 'Напоминания о продуктах, которые скоро испортятся',
-            icon: 'ic_notification',
-            importance: Importance.defaultImportance,
-            priority: Priority.defaultPriority,
+      for (final reminder in remindersFor(item, now)) {
+        await _plugin.zonedSchedule(
+          id++,
+          reminderTitle(reminder.kind),
+          reminderBody(reminder.kind, expiry, name),
+          tz.TZDateTime.from(reminder.when, tz.local),
+          const NotificationDetails(
+            android: AndroidNotificationDetails(
+              _channelId,
+              'Сроки годности',
+              channelDescription:
+                  'Напоминания о продуктах, которые скоро испортятся',
+              icon: 'ic_notification',
+              importance: Importance.defaultImportance,
+              priority: Priority.defaultPriority,
+            ),
           ),
-        ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      );
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        );
+      }
     }
   }
-
-  static String _fmt(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year % 100}';
 }
