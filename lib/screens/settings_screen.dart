@@ -36,6 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   List<Tool> _tools = [];
   List<DishType> _types = [];
   bool _loading = true;
+  bool? _notificationsEnabled;
 
   @override
   void initState() {
@@ -47,13 +48,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final i = await _db.ingredients();
     final t = await _db.tools();
     final d = await _db.dishTypes();
+    final notif = await Notifications.areEnabled();
     if (!mounted) return;
     setState(() {
       _ingredients = i;
       _tools = t;
       _types = d;
+      _notificationsEnabled = notif;
       _loading = false;
     });
+  }
+
+  /// Просит разрешение и перечитывает статус.
+  Future<void> _requestNotifications() async {
+    await Notifications.requestPermission();
+    final enabled = await Notifications.areEnabled();
+    if (!mounted) return;
+    setState(() => _notificationsEnabled = enabled);
+    if (enabled) {
+      final items = await _db.fridgeItems();
+      final ingredients = await _db.ingredients();
+      await Notifications.reschedule(
+        items,
+        {for (final i in ingredients) i.id!: i},
+      );
+    }
   }
 
   Future<void> _addIngredient() async {
@@ -586,6 +605,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: 24),
         _section(S.notifications),
         Text(S.notificationsHint, style: Theme.of(context).textTheme.bodySmall),
+        if (_notificationsEnabled == false) ...[
+          const SizedBox(height: 12),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              Icons.notifications_off_outlined,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: const Text(S.notificationsBlocked),
+            subtitle: const Text(S.notificationsBlockedHint),
+            trailing: TextButton(
+              onPressed: _requestNotifications,
+              child: const Text(S.notificationsAllow),
+            ),
+          ),
+        ] else if (_notificationsEnabled == true) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(
+                Icons.notifications_active_outlined,
+                size: 18,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                S.notificationsEnabled,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 24),
         _section(S.dataSection),
         ListTile(

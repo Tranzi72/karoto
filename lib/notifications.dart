@@ -3,6 +3,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'logic/reminders.dart';
 import 'models.dart';
 
 /// Локальные уведомления о скором истечении срока годности.
@@ -12,6 +13,8 @@ import 'models.dart';
 class Notifications {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
+
+  static const _channelId = 'karoto_expiry';
 
   static Future<void> init() async {
     if (_ready) return;
@@ -23,7 +26,7 @@ class Notifications {
       tz.setLocalLocation(tz.getLocation('UTC'));
     }
 
-    const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const android = AndroidInitializationSettings('ic_notification');
     const ios = DarwinInitializationSettings();
     await _plugin.initialize(
       const InitializationSettings(android: android, iOS: ios),
@@ -36,41 +39,45 @@ class Notifications {
     _ready = true;
   }
 
+  /// Включены ли уведомления на уровне системы (разрешение выдано).
+  static Future<bool> areEnabled() async {
+    final impl = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (impl == null) return false;
+    return await impl.areNotificationsEnabled() ?? false;
+  }
+
+  /// Повторно запрашивает разрешение (показывается системный диалог).
+  static Future<void> requestPermission() async {
+    final impl = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    await impl?.requestNotificationsPermission();
+  }
+
   /// Пересоздаёт расписание для всех продуктов холодильника.
   static Future<void> reschedule(List<FridgeItem> items,
       Map<int, Ingredient> byId) async {
     if (!_ready) return;
     await _plugin.cancelAll();
 
+    final now = DateTime.now();
     var id = 0;
     for (final item in items) {
-      final expiry = item.expiresOn;
-      if (expiry == null) continue;
-
-      // День, когда нужно напомнить: срок минус порог.
-      final notifyDay = expiry.subtract(Duration(days: item.notifyThresholdDays));
-      final now = DateTime.now();
-      var when = DateTime(notifyDay.year, notifyDay.month, notifyDay.day, 10);
-      if (when.isBefore(now)) {
-        // Если порог уже прошёл, но срок ещё не истёк — напомнить сейчас.
-        if (expiry.isAfter(now)) {
-          when = now.add(const Duration(seconds: 5));
-        } else {
-          continue;
-        }
-      }
+      final when = reminderTimeFor(item, now);
+      if (when == null) continue;
 
       final name = byId[item.ingredientId]?.name ?? 'Продукт';
       await _plugin.zonedSchedule(
         id++,
         'Скоро истекает срок',
-        '$name — срок годности истекает ${_fmt(expiry)}.',
+        '$name — срок годности истекает ${_fmt(item.expiresOn!)}.',
         tz.TZDateTime.from(when, tz.local),
         const NotificationDetails(
           android: AndroidNotificationDetails(
-            'karoto_expiry',
+            _channelId,
             'Сроки годности',
             channelDescription: 'Напоминания о продуктах, которые скоро испортятся',
+            icon: 'ic_notification',
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
           ),

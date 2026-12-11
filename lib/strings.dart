@@ -103,6 +103,11 @@ class S {
   static const notifications = 'Уведомления о сроках годности';
   static const notificationsHint =
       'Напоминание приходит, когда до конца срока остаётся 10% времени хранения или один день — что больше.';
+  static const notificationsBlocked = 'Уведомления запрещены в системе';
+  static const notificationsBlockedHint =
+      'Разрешите уведомления для Karoto в настройках Android, иначе напоминания не появятся.';
+  static const notificationsAllow = 'Разрешить';
+  static const notificationsEnabled = 'Уведомления разрешены';
   static const about = 'О приложении';
   static const aboutText =
       'Karoto — офлайн-помощник для кухни. Все данные хранятся только на устройстве.';
