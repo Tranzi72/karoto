@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -14,8 +16,25 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Notifications.init();
   runApp(const KarotoApp());
+  // Инициализация уведомлений не должна задерживать первый кадр: раньше
+  // main() ждал её, и любая ошибка плагина оставляла белый экран вместо UI.
+  unawaited(_initNotifications());
+}
+
+Future<void> _initNotifications() async {
+  await Notifications.init();
+  try {
+    final db = AppDatabase.instance;
+    final items = await db.fridgeItems();
+    final ingredients = await db.ingredients();
+    await Notifications.reschedule(
+      items,
+      {for (final i in ingredients) i.id!: i},
+    );
+  } catch (_) {
+    // Напоминания — не повод не открыть приложение.
+  }
 }
 
 class KarotoApp extends StatefulWidget {

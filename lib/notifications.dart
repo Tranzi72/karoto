@@ -26,17 +26,23 @@ class Notifications {
       tz.setLocalLocation(tz.getLocation('UTC'));
     }
 
-    const android = AndroidInitializationSettings('ic_notification');
-    const ios = DarwinInitializationSettings();
-    await _plugin.initialize(
-      const InitializationSettings(android: android, iOS: ios),
-    );
+    // Инициализация не должна ронять запуск: при ошибке плагина (например,
+    // вырезанной иконке) приложение обязано открыться без напоминаний.
+    try {
+      const android = AndroidInitializationSettings('ic_notification');
+      const ios = DarwinInitializationSettings();
+      await _plugin
+          .initialize(const InitializationSettings(android: android, iOS: ios))
+          .timeout(const Duration(seconds: 5));
 
-    final androidImpl = _plugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
-    await androidImpl?.requestNotificationsPermission();
-    _ready = true;
+      final androidImpl = _plugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+      await androidImpl?.requestNotificationsPermission();
+      _ready = true;
+    } catch (_) {
+      _ready = false;
+    }
   }
 
   /// Включены ли уведомления на уровне системы (разрешение выдано).
