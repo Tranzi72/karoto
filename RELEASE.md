@@ -43,6 +43,31 @@ The keystore and `key.properties` are gitignored on purpose. Keep an offline bac
 key means you can never update an already-published app (RuStore, Play, or sideloaded installs)
 under the same identity.
 
+### Current signing identity
+
+| | |
+| --- | --- |
+| Keystore | `android/keystore/karoto-release.jks`, alias `karoto`, RSA 4096, SHA384withRSA |
+| SHA-256 | `52:83:AC:72:92:7B:2E:A2:40:79:B9:3E:9E:31:5B:D6:3B:23:63:D2:CD:0A:DC:65:C9:FA:08:9B:FD:1A:A0:61` |
+| Created | 2026-12-11 |
+| Superseded | `86:D0:63:8D:…:67` (2026-11-10, used for 0.1.0–0.1.14) |
+
+**Key rotation (2026-12-11).** The key was rotated, so builds from 0.1.15 onward cannot update an
+install signed with the old key. Android rejects the install with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`
+until the old app is uninstalled. The previous keystore is archived offline as
+`karoto-keystore-backup-20261211T154705Z`; keep it if you ever need to ship one more build to the
+old-key install base.
+
+After rotating, the four repository secrets below must be replaced with values from the new
+keystore, or `release.yml` will sign releases with the retired key:
+
+```bash
+base64 -w0 android/keystore/karoto-release.jks   # -> ANDROID_KEYSTORE_BASE64
+grep '^storePassword=' android/key.properties     # -> ANDROID_KEYSTORE_PASSWORD
+grep '^keyPassword='   android/key.properties     # -> ANDROID_KEY_PASSWORD
+# ANDROID_KEY_ALIAS stays `karoto`
+```
+
 ## Notes and gotchas
 
 - `ci.yml` builds a **debug** APK only. It needs no secrets, so it works on forks and PRs from

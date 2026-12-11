@@ -1,7 +1,7 @@
 name: karoto
 description: "Karoto — офлайн-помощник для кухни: виртуальный холодильник, инвентарь и поиск рецептов."
 publish_to: "none"
-version: 0.1.14+15
+version: 0.1.15+16
 
 environment:
   sdk: ^3.13.0
