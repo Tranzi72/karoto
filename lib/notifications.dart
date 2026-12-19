@@ -13,6 +13,7 @@ import 'models.dart';
 class Notifications {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
+  static Future<void> _rescheduling = Future.value();
 
   static const _channelId = 'karoto_expiry';
 
@@ -37,7 +38,8 @@ class Notifications {
 
       final androidImpl = _plugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       await androidImpl?.requestNotificationsPermission();
       _ready = true;
     } catch (_) {
@@ -47,33 +49,80 @@ class Notifications {
 
   /// Включены ли уведомления на уровне системы (разрешение выдано).
   static Future<bool> areEnabled() async {
-    final impl = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final impl = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (impl == null) return false;
     return await impl.areNotificationsEnabled() ?? false;
   }
 
   /// Повторно запрашивает разрешение (показывается системный диалог).
   static Future<void> requestPermission() async {
-    final impl = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final impl = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     await impl?.requestNotificationsPermission();
   }
 
-  /// Пересоздаёт расписание для всех продуктов холодильника.
-  static Future<void> reschedule(List<FridgeItem> items,
-      Map<int, Ingredient> byId) async {
-    if (!_ready) return;
-    await _plugin.cancelAll();
+  // Stable identity for a one-shot expired alert, including the expiry date
+  // so edits or replacement fridge rows do not keep stale alarms.
+  static String? _expiredKey(FridgeItem item) {
+    final expiry = item.expiresOn;
+    if (item.id == null || expiry == null) return null;
+    return 'karoto:expired:v1:${item.id}:${item.ingredientId}:'
+        '${item.addedOn.millisecondsSinceEpoch}:${expiry.millisecondsSinceEpoch}';
+  }
 
-    final now = DateTime.now();
+  /// Обновляет расписание, сохраняя ещё не доставленные оповещения об истечении.
+  static Future<void> reschedule(
+    List<FridgeItem> items,
+    Map<int, Ingredient> byId, {
+    DateTime? now,
+  }) {
+    if (!_ready) return Future.value();
+    final next = _rescheduling.then((_) => _reconcile(items, byId, now));
+    // A failed refresh must not prevent the next refresh from running.
+    _rescheduling = next.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return next;
+  }
+
+  static Future<void> _reconcile(
+    List<FridgeItem> items,
+    Map<int, Ingredient> byId,
+    DateTime? now,
+  ) async {
+    final pending = await _plugin.pendingNotificationRequests();
+    final keys = items.map(_expiredKey).nonNulls.toSet();
+    final kept = <String>{};
+    final reservedIds = {for (final request in pending) request.id};
+    for (final request in pending) {
+      final key = request.payload;
+      // Even after 10:00 an inexact alarm may still be waiting for Android.
+      if (key != null && keys.contains(key) && kept.add(key)) continue;
+      await _plugin.cancel(request.id);
+    }
+
+    final currentTime = now ?? DateTime.now();
     var id = 0;
     for (final item in items) {
       final expiry = item.expiresOn;
       if (expiry == null) continue;
 
       final name = byId[item.ingredientId]?.name ?? 'Продукт';
-      for (final reminder in remindersFor(item, now)) {
+      for (final reminder in remindersFor(item, currentTime)) {
+        final key = reminder.kind == ReminderKind.expired
+            ? _expiredKey(item)
+            : null;
+        if (key != null && !kept.add(key)) continue;
+        // Do not overwrite an alarm that was pending when refresh began.
+        while (reservedIds.contains(id)) {
+          id++;
+        }
         await _plugin.zonedSchedule(
           id++,
           reminderTitle(reminder.kind),
@@ -91,6 +140,7 @@ class Notifications {
             ),
           ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          payload: key,
         );
       }
     }

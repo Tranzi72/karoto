@@ -1,0 +1,90 @@
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:karoto/models.dart';
+import 'package:karoto/notifications.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final pending = <int, Map<dynamic, dynamic>>{};
+  final scheduled = <int>[];
+
+  setUpAll(() async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      switch (call.method) {
+        case 'initialize':
+        case 'requestNotificationsPermission':
+          return true;
+        case 'pendingNotificationRequests':
+          return pending.values.toList();
+        case 'cancelAll':
+          pending.clear();
+        case 'cancel':
+          pending.remove((call.arguments as Map)['id']);
+        case 'zonedSchedule':
+          final args = call.arguments as Map;
+          final id = args['id'] as int;
+          pending[id] = args;
+          scheduled.add(id);
+        default:
+          throw UnsupportedError(call.method);
+      }
+      return null;
+    });
+    await Notifications.init();
+  });
+  tearDownAll(() {
+    messenger.setMockMethodCallHandler(channel, null);
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  test(
+    'refresh preserves an unchanged overdue pending alert, but not stale ones',
+    () async {
+      final today = DateTime.now();
+      final day = DateTime(today.year, today.month, today.day + 1);
+      final cutoff = DateTime(day.year, day.month, day.day, 10);
+      final before = cutoff.subtract(const Duration(hours: 1));
+      final after = cutoff.add(const Duration(minutes: 15));
+      FridgeItem item(int id, DateTime expiry) => FridgeItem(
+        id: id,
+        ingredientId: 1,
+        qty: 1,
+        unit: 'шт',
+        addedOn: day.subtract(const Duration(days: 2)),
+        expiresOn: expiry,
+      );
+      final yesterday = DateTime(day.year, day.month, day.day - 1);
+      final items = [
+        item(1, yesterday),
+        item(2, yesterday),
+        item(3, yesterday),
+      ];
+      await Notifications.reschedule(items, {}, now: before);
+      expect(pending, hasLength(3));
+      final delayed = pending.values.first;
+      await Notifications.reschedule(
+        [items.first, item(2, day)],
+        {},
+        now: after,
+      );
+      expect(pending[delayed['id']], same(delayed));
+      expect(pending.values.where((n) => n['body'] == delayed['body']), [
+        delayed,
+      ]);
+      expect(scheduled.where((id) => id == delayed['id']), hasLength(1));
+
+      pending.remove(
+        delayed['id'],
+      ); // Android has now delivered the one-shot alarm.
+      await Notifications.reschedule([items.first], {}, now: after);
+      expect(pending, isEmpty); // No replay of the delivered alert.
+    },
+  );
+}
