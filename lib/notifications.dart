@@ -15,6 +15,44 @@ class Notifications {
   static bool _ready = false;
   static Future<void> _rescheduling = Future.value();
 
+  static const diagnosticsEnabled = bool.fromEnvironment(
+    'KAROTO_NOTIFICATION_DIAGNOSTICS',
+  );
+  static const _diagnosticKey = 'karoto:diagnostic:expired:v1';
+  // Reserved for diagnostics; fridge alarm IDs are allocated from zero.
+  static const _diagnosticId = 0x7fffffff;
+
+  static Future<void> startExpiryDiagnostic() => _serialize(() async {
+    if (!diagnosticsEnabled || !_ready || !await areEnabled()) {
+      throw StateError('Notification diagnostics unavailable');
+    }
+    final now = DateTime.now();
+    final expiry = DateTime(now.year, now.month, now.day - 2);
+    const kind = ReminderKind.expired;
+    await _plugin.cancel(_diagnosticId);
+    await _schedule(
+      _diagnosticId,
+      kind,
+      expiry,
+      'Тестовый продукт',
+      now.add(const Duration(seconds: 30)),
+      _diagnosticKey,
+    );
+  });
+
+  static Future<void> cancelExpiryDiagnostic() => _serialize(() async {
+    if (diagnosticsEnabled && _ready) await _plugin.cancel(_diagnosticId);
+  });
+
+  static Future<bool> expiryDiagnosticPending() async {
+    if (!diagnosticsEnabled || !_ready) return false;
+    await _rescheduling;
+    return (await _plugin.pendingNotificationRequests()).any(
+      (request) =>
+          request.id == _diagnosticId && request.payload == _diagnosticKey,
+    );
+  }
+
   static const _channelId = 'karoto_expiry';
 
   static Future<void> init() async {
@@ -82,7 +120,11 @@ class Notifications {
     DateTime? now,
   }) {
     if (!_ready) return Future.value();
-    final next = _rescheduling.then((_) => _reconcile(items, byId, now));
+    return _serialize(() => _reconcile(items, byId, now));
+  }
+
+  static Future<void> _serialize(Future<void> Function() action) {
+    final next = _rescheduling.then((_) => action());
     // A failed refresh must not prevent the next refresh from running.
     _rescheduling = next.then<void>(
       (_) {},
@@ -98,6 +140,7 @@ class Notifications {
   ) async {
     final pending = await _plugin.pendingNotificationRequests();
     final keys = items.map(_expiredKey).nonNulls.toSet();
+    if (diagnosticsEnabled) keys.add(_diagnosticKey);
     final kept = <String>{};
     final reservedIds = {for (final request in pending) request.id};
     for (final request in pending) {
@@ -123,26 +166,34 @@ class Notifications {
         while (reservedIds.contains(id)) {
           id++;
         }
-        await _plugin.zonedSchedule(
-          id++,
-          reminderTitle(reminder.kind),
-          reminderBody(reminder.kind, expiry, name),
-          tz.TZDateTime.from(reminder.when, tz.local),
-          const NotificationDetails(
-            android: AndroidNotificationDetails(
-              _channelId,
-              'Сроки годности',
-              channelDescription:
-                  'Напоминания о продуктах, которые скоро испортятся',
-              icon: 'ic_notification',
-              importance: Importance.defaultImportance,
-              priority: Priority.defaultPriority,
-            ),
-          ),
-          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          payload: key,
-        );
+        await _schedule(id++, reminder.kind, expiry, name, reminder.when, key);
       }
     }
   }
+
+  static Future<void> _schedule(
+    int id,
+    ReminderKind kind,
+    DateTime expiry,
+    String name,
+    DateTime when,
+    String? payload,
+  ) => _plugin.zonedSchedule(
+    id,
+    reminderTitle(kind),
+    reminderBody(kind, expiry, name),
+    tz.TZDateTime.from(when, tz.local),
+    const NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        'Сроки годности',
+        channelDescription: 'Напоминания о продуктах, которые скоро испортятся',
+        icon: 'ic_notification',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+    ),
+    androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    payload: payload,
+  );
 }

@@ -20,6 +20,7 @@ void main() {
       switch (call.method) {
         case 'initialize':
         case 'requestNotificationsPermission':
+        case 'areNotificationsEnabled':
           return true;
         case 'pendingNotificationRequests':
           return pending.values.toList();
@@ -87,4 +88,34 @@ void main() {
       expect(pending, isEmpty); // No replay of the delivered alert.
     },
   );
+
+  test('diagnostic survives a refresh and can be cancelled without touching real alerts', () async {
+    pending.clear();
+    scheduled.clear();
+    await Notifications.startExpiryDiagnostic();
+    expect(await Notifications.expiryDiagnosticPending(), isTrue);
+    final diagnostic = pending.values.single;
+    await Notifications.reschedule([], {});
+    expect(pending.values.single, same(diagnostic));
+    final item = FridgeItem(
+      id: 12,
+      ingredientId: 1,
+      qty: 1,
+      unit: 'шт',
+      addedOn: DateTime.now(),
+      expiresOn: DateTime.now().add(const Duration(days: 3)),
+    );
+    await Notifications.reschedule([item], {});
+    final real = pending.values.where((n) => n != diagnostic).toList();
+    expect(real, hasLength(2));
+    await Notifications.cancelExpiryDiagnostic();
+    expect(await Notifications.expiryDiagnosticPending(), isFalse);
+    expect(pending.values, unorderedEquals(real));
+  }, skip: !Notifications.diagnosticsEnabled);
+  test('normal build cannot schedule a diagnostic alarm', () async {
+    pending.clear();
+    await expectLater(Notifications.startExpiryDiagnostic(), throwsStateError);
+    expect(await Notifications.expiryDiagnosticPending(), isFalse);
+    expect(pending, isEmpty);
+  }, skip: Notifications.diagnosticsEnabled);
 }

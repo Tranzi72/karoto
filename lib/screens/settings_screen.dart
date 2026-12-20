@@ -68,10 +68,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (enabled) {
       final items = await _db.fridgeItems();
       final ingredients = await _db.ingredients();
-      await Notifications.reschedule(
-        items,
-        {for (final i in ingredients) i.id!: i},
-      );
+      await Notifications.reschedule(items, {
+        for (final i in ingredients) i.id!: i,
+      });
     }
   }
 
@@ -385,10 +384,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
     final items = await _db.fridgeItems();
     final ingredients = await _db.ingredients();
-    await Notifications.reschedule(
-      items,
-      {for (final i in ingredients) i.id!: i},
-    );
+    await Notifications.reschedule(items, {
+      for (final i in ingredients) i.id!: i,
+    });
   }
 
   Future<bool?> _confirm({
@@ -666,6 +664,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SizedBox(height: 24),
         _section(S.about),
         Text(S.aboutText, style: Theme.of(context).textTheme.bodySmall),
+        if (Notifications.diagnosticsEnabled)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Диагностика уведомлений'),
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => const _NotificationDiagnosticsScreen(),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -684,4 +692,85 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Color(0xFF00695C),
     Color(0xFFEF6C00),
   ];
+}
+
+class _NotificationDiagnosticsScreen extends StatefulWidget {
+  const _NotificationDiagnosticsScreen();
+
+  @override
+  State<_NotificationDiagnosticsScreen> createState() =>
+      _NotificationDiagnosticsState();
+}
+
+class _NotificationDiagnosticsState
+    extends State<_NotificationDiagnosticsScreen> {
+  bool _busy = false;
+  String _status = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  Future<void> _run(Future<String> Function() action) async {
+    setState(() => _busy = true);
+    String status;
+    try {
+      status = await action();
+    } catch (_) {
+      status =
+          'Не удалось выполнить проверку. Проверьте разрешение на уведомления.';
+    }
+    if (!mounted) return;
+    setState(() {
+      _status = status;
+      _busy = false;
+    });
+  }
+
+  Future<void> _check() => _run(
+    () async => await Notifications.expiryDiagnosticPending()
+        ? 'Тестовое уведомление ещё в очереди Android.'
+        : 'В очереди нет тестового уведомления. Если тест запущен, проверьте шторку уведомлений.',
+  );
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Диагностика уведомлений')),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        const Text(
+          'Запустите тест, затем сразу откройте холодильник. '
+          'Вернитесь сюда, чтобы проверить очередь. Android может показать '
+          'тестовое уведомление позже чем через 30 секунд.',
+        ),
+        const SizedBox(height: 12),
+        Text(_status),
+        FilledButton(
+          onPressed: _busy
+              ? null
+              : () => _run(() async {
+                  await Notifications.startExpiryDiagnostic();
+                  return 'Тест запущен. Откройте холодильник сейчас.';
+                }),
+          child: const Text('Проверить просроченное уведомление'),
+        ),
+        TextButton(
+          onPressed: _busy ? null : _check,
+          child: const Text('Проверить очередь'),
+        ),
+        TextButton(
+          onPressed: _busy
+              ? null
+              : () => _run(() async {
+                  await Notifications.cancelExpiryDiagnostic();
+                  return 'Тест отменён.';
+                }),
+          child: const Text('Отменить тест'),
+        ),
+      ],
+    ),
+  );
 }

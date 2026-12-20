@@ -122,7 +122,17 @@ jobs:
         run: flutter pub get
 
       - name: Build release APKs
-        run: flutter build apk --release --split-per-abi
+        env:
+          KAROTO_DIAGNOSTICS_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+        run: |
+          if [ "$KAROTO_DIAGNOSTICS_DRY_RUN" = true ] &&
+             [ "$GITHUB_REF" = 'refs/heads/test/karoto-notification-diagnostics-20261220' ] &&
+             [ "$GITHUB_REPOSITORY" = 'Tranzi72/karoto' ]; then
+            echo 'Building with notification diagnostics enabled'
+            flutter build apk --release --split-per-abi --dart-define=KAROTO_NOTIFICATION_DIAGNOSTICS=true
+          else
+            flutter build apk --release --split-per-abi
+          fi
 
       - name: Collect artifacts
         id: artifacts
