@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'db/database.dart';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -106,10 +110,10 @@ class Notifications {
 
   // Stable identity for a one-shot expired alert, including the expiry date
   // so edits or replacement fridge rows do not keep stale alarms.
-  static String? _expiredKey(FridgeItem item) {
+  static String? _reminderKey(FridgeItem item, ReminderKind kind) {
     final expiry = item.expiresOn;
     if (item.id == null || expiry == null) return null;
-    return 'karoto:expired:v1:${item.id}:${item.ingredientId}:'
+    return 'karoto:${kind.name}:v1:${item.id}:${item.ingredientId}:'
         '${item.addedOn.millisecondsSinceEpoch}:${expiry.millisecondsSinceEpoch}';
   }
 
@@ -138,8 +142,23 @@ class Notifications {
     Map<int, Ingredient> byId,
     DateTime? now,
   ) async {
+    if (!await areEnabled()) return;
     final pending = await _plugin.pendingNotificationRequests();
-    final keys = items.map(_expiredKey).nonNulls.toSet();
+    final soonKeys = items
+        .map((item) => _reminderKey(item, ReminderKind.expiringSoon))
+        .nonNulls
+        .toSet();
+    final keys = {
+      ...soonKeys,
+      ...items.map((item) => _reminderKey(item, ReminderKind.expired)).nonNulls,
+    };
+    const setting = 'scheduled_expiry_soon_v1';
+    final db = AppDatabase.instance;
+    final previous = await db.getSetting(setting);
+    final scheduledSoon = previous == null
+        ? <String>{}
+        : (jsonDecode(previous) as List).whereType<String>().toSet();
+    scheduledSoon.retainAll(soonKeys);
     if (diagnosticsEnabled) keys.add(_diagnosticKey);
     final kept = <String>{};
     final reservedIds = {for (final request in pending) request.id};
@@ -158,17 +177,26 @@ class Notifications {
 
       final name = byId[item.ingredientId]?.name ?? 'Продукт';
       for (final reminder in remindersFor(item, currentTime)) {
-        final key = reminder.kind == ReminderKind.expired
-            ? _expiredKey(item)
-            : null;
-        if (key != null && !kept.add(key)) continue;
+        final key = _reminderKey(item, reminder.kind);
+        final soon = reminder.kind == ReminderKind.expiringSoon;
+        if (key != null &&
+            (kept.contains(key) || (soon && scheduledSoon.contains(key)))) {
+          continue;
+        }
         // Do not overwrite an alarm that was pending when refresh began.
         while (reservedIds.contains(id)) {
           id++;
         }
         await _schedule(id++, reminder.kind, expiry, name, reminder.when, key);
+        if (key != null) {
+          kept.add(key);
+          if (soon) scheduledSoon.add(key);
+        }
       }
     }
+    scheduledSoon.addAll(kept.where(soonKeys.contains));
+    final updated = jsonEncode(scheduledSoon.toList()..sort());
+    if (updated != (previous ?? '[]')) await db.setSetting(setting, updated);
   }
 
   static Future<void> _schedule(

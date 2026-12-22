@@ -1,3 +1,8 @@
+import 'dart:io';
+
+import 'package:karoto/db/database.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -5,7 +10,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:karoto/models.dart';
 import 'package:karoto/notifications.dart';
 
+class _FakePaths extends PathProviderPlatform {
+  _FakePaths(this.dir);
+  final String dir;
+  @override
+  Future<String?> getApplicationDocumentsPath() async => dir;
+}
+
 void main() {
+  late Directory dir;
+  late PathProviderPlatform previousPaths;
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('dexterous.com/flutter/local_notifications');
   final messenger =
@@ -14,6 +28,11 @@ void main() {
   final scheduled = <int>[];
 
   setUpAll(() async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    dir = await Directory.systemTemp.createTemp('karoto_notifications');
+    previousPaths = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _FakePaths(dir.path);
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     AndroidFlutterLocalNotificationsPlugin.registerWith();
     messenger.setMockMethodCallHandler(channel, (call) async {
@@ -40,7 +59,10 @@ void main() {
     });
     await Notifications.init();
   });
-  tearDownAll(() {
+  tearDownAll(() async {
+    await AppDatabase.instance.closeForTest();
+    PathProviderPlatform.instance = previousPaths;
+    await dir.delete(recursive: true);
     messenger.setMockMethodCallHandler(channel, null);
     debugDefaultTargetPlatformOverride = null;
   });
@@ -118,4 +140,42 @@ void main() {
     expect(await Notifications.expiryDiagnosticPending(), isFalse);
     expect(pending, isEmpty);
   }, skip: Notifications.diagnosticsEnabled);
+
+  test(
+    'adding an expired item does not replay two delivered soon alerts',
+    () async {
+      pending.clear();
+      scheduled.clear();
+      final now = DateTime(2026, 12, 22, 17);
+      FridgeItem item(int id, int day) => FridgeItem(
+        id: id,
+        ingredientId: id,
+        qty: 1,
+        unit: 'шт',
+        addedOn: now,
+        expiresOn: DateTime(2026, 12, day),
+      );
+      final items = [item(20, 23), item(21, 23)];
+      final byId = {
+        20: const Ingredient(name: 'Ананас', unit: 'шт', affordability: 7),
+        21: const Ingredient(name: 'Апельсин', unit: 'шт', affordability: 7),
+        23: const Ingredient(name: 'Груша', unit: 'шт', affordability: 7),
+      };
+      bool soon(Map n) => n['title'] == 'У продукта истекает срок годности';
+      await Notifications.reschedule(items, byId, now: now);
+      expect(pending.values.where(soon), hasLength(2));
+      pending.removeWhere((_, n) => soon(n)); // Delivered and dismissed.
+      await AppDatabase.instance
+          .closeForTest(); // Read history from disk on refresh.
+      await Notifications.reschedule([...items, item(22, 21)], byId, now: now);
+      expect(pending.values.where(soon), isEmpty);
+      expect(pending, hasLength(2)); // Future expired alerts remain pending.
+      await Notifications.reschedule(
+        [...items, item(22, 21), item(23, 22)],
+        byId,
+        now: now,
+      );
+      expect(pending.values.where(soon).single['body'], contains('Груша'));
+    },
+  );
 }
