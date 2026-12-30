@@ -1,3 +1,5 @@
+import 'package:karoto/logic/reminders.dart';
+
 import 'dart:io';
 
 import 'package:karoto/db/database.dart';
@@ -17,6 +19,11 @@ class _FakePaths extends PathProviderPlatform {
   Future<String?> getApplicationDocumentsPath() async => dir;
 }
 
+DateTime futureAfternoon() {
+  final today = DateTime.now();
+  return DateTime(today.year, today.month, today.day + 3, 17);
+}
+
 void main() {
   late Directory dir;
   late PathProviderPlatform previousPaths;
@@ -26,6 +33,7 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final pending = <int, Map<dynamic, dynamic>>{};
   final scheduled = <int>[];
+  final active = <int, Map<dynamic, dynamic>>{};
 
   setUpAll(() async {
     sqfliteFfiInit();
@@ -41,6 +49,8 @@ void main() {
         case 'requestNotificationsPermission':
         case 'areNotificationsEnabled':
           return true;
+        case 'getActiveNotifications':
+          return active.values.toList();
         case 'pendingNotificationRequests':
           return pending.values.toList();
         case 'cancelAll':
@@ -146,16 +156,16 @@ void main() {
     () async {
       pending.clear();
       scheduled.clear();
-      final now = DateTime(2026, 12, 22, 17);
+      final now = futureAfternoon();
       FridgeItem item(int id, int day) => FridgeItem(
         id: id,
         ingredientId: id,
         qty: 1,
         unit: 'шт',
         addedOn: now,
-        expiresOn: DateTime(2026, 12, day),
+        expiresOn: DateTime(now.year, now.month, now.day + day),
       );
-      final items = [item(20, 23), item(21, 23)];
+      final items = [item(20, 1), item(21, 1)];
       final byId = {
         20: const Ingredient(name: 'Ананас', unit: 'шт', affordability: 7),
         21: const Ingredient(name: 'Апельсин', unit: 'шт', affordability: 7),
@@ -167,15 +177,63 @@ void main() {
       pending.removeWhere((_, n) => soon(n)); // Delivered and dismissed.
       await AppDatabase.instance
           .closeForTest(); // Read history from disk on refresh.
-      await Notifications.reschedule([...items, item(22, 21)], byId, now: now);
+      await Notifications.reschedule([...items, item(22, -1)], byId, now: now);
       expect(pending.values.where(soon), isEmpty);
       expect(pending, hasLength(2)); // Future expired alerts remain pending.
       await Notifications.reschedule(
-        [...items, item(22, 21), item(23, 22)],
+        [...items, item(22, -1), item(23, 0)],
         byId,
         now: now,
       );
       expect(pending.values.where(soon).single['body'], contains('Груша'));
+    },
+  );
+
+  test(
+    'a newly delivered reminder does not replace an already visible one',
+    () async {
+      pending.clear();
+      active.clear();
+      addTearDown(active.clear);
+      final now = futureAfternoon();
+      FridgeItem item(int id, int day) => FridgeItem(
+        id: id,
+        ingredientId: id,
+        qty: 1,
+        unit: 'шт',
+        addedOn: now,
+        expiresOn: DateTime(now.year, now.month, now.day + day),
+      );
+      final first = item(30, 0);
+      final second = item(31, 1);
+      final ingredients = {
+        30: const Ingredient(name: 'Груша', unit: 'шт', affordability: 7),
+        31: const Ingredient(name: 'Яблоко', unit: 'шт', affordability: 7),
+      };
+      void deliverSoon() {
+        final alarm = pending.entries.singleWhere(
+          (e) => e.value['title'] == 'У продукта истекает срок годности',
+        );
+        active[alarm.key] = pending.remove(alarm.key)!;
+      }
+
+      await Notifications.reschedule([first], ingredients, now: now);
+      deliverSoon();
+      await Notifications.reschedule([first, second], ingredients, now: now);
+      deliverSoon();
+      expect(
+        active.values.map((n) => n['body']),
+        unorderedEquals([
+          allOf(
+            contains(formatReminderDate(first.expiresOn!)),
+            contains('Груша'),
+          ),
+          allOf(
+            contains(formatReminderDate(second.expiresOn!)),
+            contains('Яблоко'),
+          ),
+        ]),
+      );
     },
   );
 }

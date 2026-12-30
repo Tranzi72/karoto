@@ -161,7 +161,14 @@ class Notifications {
     scheduledSoon.retainAll(soonKeys);
     if (diagnosticsEnabled) keys.add(_diagnosticKey);
     final kept = <String>{};
-    final reservedIds = {for (final request in pending) request.id};
+    // Read active after pending so an alarm that fires during refresh is
+    // still covered by at least one snapshot.
+    final active = await _plugin.getActiveNotifications();
+    final reservedIds = {
+      _diagnosticId,
+      for (final request in pending) request.id,
+      ...active.map((notification) => notification.id).nonNulls,
+    };
     for (final request in pending) {
       final key = request.payload;
       // Even after 10:00 an inexact alarm may still be waiting for Android.
@@ -183,7 +190,7 @@ class Notifications {
             (kept.contains(key) || (soon && scheduledSoon.contains(key)))) {
           continue;
         }
-        // Do not overwrite an alarm that was pending when refresh began.
+        // Never replace a pending alarm or a visible notification.
         while (reservedIds.contains(id)) {
           id++;
         }
